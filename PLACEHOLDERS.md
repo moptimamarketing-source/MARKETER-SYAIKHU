@@ -1,26 +1,33 @@
-# Senarai placeholder (versi pertama)
+# Senarai placeholder dan cara menerbitkan
 
-Semua item kuning bertanda `[ ... ]` dalam `index.html` ialah nota dalaman. Gantikan sebelum diterbitkan.
+Semua nilai yang belum disahkan diisi dalam objek `CONFIG` di hujung `index.html`, atau bertanda kuning `[ ... ]` dalam halaman.
 
-**Wajib sebelum pelancaran awam**
-- Nama cawangan pertama, alamat, peta (`BRANCHES` dalam skrip)
-- Nombor WhatsApp pasukan (`WA_NUMBER`)
-- Harga semasa: yuran bulanan, bilangan kelas, buku, pendaftaran, tawaran percubaan
-- Kekosongan dan tarikh mula kelas (tiada dipaparkan setakat ini)
-- Masa respons pasukan di WhatsApp
-- Foto kelas, guru dan murid yang mempunyai kebenaran pemasaran
-- Video testimoni utama, petikan testimoni dan konteks perkembangan anak
-- Teks persetujuan PDPA dan pautan Dasar Privasi
-- Logo rasmi, kod warna dan fon jenama
+## Mod paparan
+- `CONFIG.mode = 'draft'`: tunjuk placeholder dan nota dalaman.
+- `CONFIG.mode = 'publish'` dan `CONFIG.previewBar = false`: semua nota dalaman, placeholder dan bahagian kosong disembunyikan.
+- Bar semakan di atas halaman ada butang "Pratonton versi terbit" untuk melihat rupa versi terbit tanpa mengubah fail.
+- Ujian pantas pada pelayan sendiri: `?mode=publish`, `?v=darjah1`, `?cawangan=online`.
 
-**Boleh menyusul**
-- Tempoh giliran dan sesi kelas fizikal, kekerapan mingguan
-- Kelayakan dan latihan guru
-- Senarai 16 cawangan
-- Halaman The Victoria Readers dan Program Cuti Sekolah
+## Wajib sebelum pelancaran awam
+| Item | Di mana | Jika kosong dalam versi terbit |
+|---|---|---|
+| Nombor WhatsApp pasukan | `CONFIG.waNumber` | Butang masih guna nombor sementara. Jangan terbit tanpa ini |
+| Nama dan alamat cawangan pertama | `CONFIG.branches`, dropdown cawangan dalam borang | Guna nama sementara "Cawangan Pertama" |
+| Foto sebenar (guru bersama anak, suasana kelas, aktiviti menunggu, kelas fizikal, sesi online) | `CONFIG.photos` | Slot foto disembunyikan. Hero menjadi satu lajur jika foto utama tiada |
+| Video testimoni dan petikan sebenar | `CONFIG.video`, `CONFIG.testimonials` | Seksyen testimoni disembunyikan |
+| Yuran bulanan, bilangan sesi, kekerapan kelas setiap pakej | `CONFIG.packages` | Perbandingan pakej diganti ayat ringkas dan CTA |
+| Kos bulan pertama dan bulan seterusnya | `CONFIG.fees` | Sama seperti di atas |
+| Teks persetujuan PDPA dan pautan Dasar Privasi | Dalam borang dan footer | Nota disembunyikan. Teks asas kekal |
+| Logo rasmi | `CONFIG.logo` | Wordmark sementara digunakan |
 
-**Teknikal**
-- Tetapkan `PREVIEW = false` untuk menyembunyikan bar semakan dalaman.
-- Sambungkan `track()` kepada GTM / Meta Pixel.
-- Variasi iklan Tahun 1: `?v=tahun1`. Kelas online: `?cawangan=online`. UTM (`utm_source`, `utm_campaign`, `utm_content`) dimasukkan ke dalam mesej WhatsApp sebagai `[Ref: ...]`.
-- Pertanyaan yang benar-benar diterima, booking, kehadiran intro dan enrolment direkod oleh pasukan. Klik WhatsApp sahaja bukan lead.
+## Perlu disahkan dalaman
+- 1 jam 30 minit, 3 pusingan dan sekitar 12 minit (kelas online): ditanda "sahkan" dalam mod draf.
+- Tempoh sesi fizikal, kekerapan seminggu dan tempoh giliran individu fizikal: baris disembunyikan dalam versi terbit.
+- Julat umur 4 tahun 6 bulan hingga 10 tahun.
+- Anggaran tempoh pakej (6–7, 3–4 dan 1–2 bulan).
+- Kelayakan dan latihan guru, masa respons pasukan di WhatsApp.
+
+## Teknikal
+- Sambungkan fungsi `track()` kepada GTM atau Meta Pixel.
+- UTM (`utm_source`, `utm_campaign`, `utm_content`) dimasukkan dalam mesej WhatsApp sebagai `[Ref: ...]`.
+- Klik WhatsApp bukan lead. Pertanyaan yang benar-benar diterima, booking, kehadiran intro dan enrolment direkod oleh pasukan.
