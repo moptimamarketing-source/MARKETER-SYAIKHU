@@ -165,6 +165,62 @@ Ranking fizikal **sama** dengan jadual 2.2 dan 2.3, sebab semua winning keyword 
 | **Testimoni + lokasi** | WSTP, WGT, MOI5, MOT8, AMT10 | Bukti sosial dari parent kawasan sama |
 | **Poster untuk lokasi** | SEKSYEN7, KAJANG, SELAYANG, STP, MSP | Poster cukup untuk "cawangan dibuka". Murah untuk dihasilkan |
 
+### 3.3 Analisis mendalam: WINNING lawan KALAH
+
+**(a) Nada hook ialah faktor paling besar**
+
+| Jenis hook | Contoh ad | ENROL | RM/enrol |
+|---|---|---|---|
+| 🟢 Terangkan punca: "INI SEBAB KENAPA / MASALAH SEBENAR / INI TANDA AWAL" | FWR 13, FWR 8, FWR 12, FWR 10 | 83 / 54 / 25 / 7 | 225–268 |
+| 🟢 Positif: "BELAJAR SERONOK", "Tak perlu risau lagi" | DIRECT WHATSFORM, WSTP, WAT | 90 / 8 / 7 | 179–291 |
+| 🟢 Lokasi: "📍[KAWASAN]❗" | SEKSYEN7, WPJ, KAJANG, SELAYANG, WSP | 21 / 29 / 10 / 6 / 30 | **90–214** |
+| 🔴 Desak / takut: "PARENTS WAJIB RISAU", "SANGGUP KE", "TUNGGU APA LAGI" | FWR 63, FWR 60, FWR 45 | 3 / 2 / 2 | 590–890 |
+| 🔴 Bandingkan dengan kawan | WFM 36 | 1 | 3,532 |
+| 🔴 Dakwaan nombor besar: "Lebih 50,000 pelajar" | FWR 45 | 2 | 873 |
+| 🔴 Hook terlalu umum / "macam lagu" | FWR 4 ("lancar bercakap & ikut lagu") | 18 | 481 |
+
+**(b) CTR tinggi ≠ enrol**
+- FWR 3: CTR **17.6%**, purata tonton **19s**, ThruPlay 47%. Tapi cuma **1 enrol** (RM1,573).
+- Engagement tinggi tak bermakna parent yang serius. Jadi **jangan pilih winner ikut CTR atau ThruPlay**.
+
+**(c) Panjang video**
+- Juara volume yang retention paling tinggi semuanya 30–43s:
+  - FWR 8: 30s, ThruPlay 15.8%
+  - FWR 12: 36s, ThruPlay 13.7%
+  - DIRECT WHATSFORM: 43s, ThruPlay 13.7%
+- Video 50–65s purata tonton cuma 3–4s.
+- Tapi video pendek dengan hook salah (WFM 36, 23s) tetap kalah. **Hook dulu, baru panjang video.**
+
+**(d) Destinasi lead**
+- Testimoni yang guna WhatsApp (MOT8, MOI5, AMT10) murah per chat, tapi kadar enrol 2–6%.
+- Testimoni yang guna WhatsForm (WSTP, WGT, WAT) kadar enrol **9–11%**.
+
+**(e) Format**
+- Poster lokasi (SEKSYEN7, KAJANG, SELAYANG, STP, MSP) setanding, malah lebih murah daripada video lokasi.
+- Untuk cawangan, poster yang bagus pun cukup.
+
+**(f) Umur sasaran ikut hook**
+- Hook "dah sekolah" (FWR 13, FWR 8, SEKSYEN7) sesuai untuk 7–9 tahun.
+- Hook "persediaan Tahun 1" (FWR 12) sesuai untuk 5–7 tahun.
+- Kedua-dua menang. Teruskan **dua sudut ni secara berasingan**.
+
+### 3.4 Ringkasan error keyword
+
+Senarai penuh ada dalam `senarai-error-keyword-MO2-2026.csv`.
+
+| Jenis error | Bil | Paling besar |
+|---|---|---|
+| A. Keyword dalam CC2 tak padan dengan mana-mana ad MO2 | 137 | "No keyword" (267 lead, **60 enrol**) · "W" (1,510 lead, 44 enrol) · mesej "Hello! can I get more info on this?" (110 lead, 11 enrol) · DM IG / DM FB |
+| B. Ad belanja tapi keyword tiada dalam CC2 | 12 | WIN 5 (RM7,471) · WIN 3 (RM4,696) · WIN 17 (RM2,268) · TEST 17 (RM1,438) |
+| C. Keyword dalam nama ad ≠ link WhatsForm | 16 | (WKJ) Kajang guna link /wkg · WFM88 guna /wfm86 · WFM89 guna /wfm88 · FWR 1–7 guna ID rawak |
+| D. Ejaan keyword tak seragam dalam CC2 | 22 | "FWR 13" vs "FWR13" vs "FWR1 3" · "FWR 9" vs "FWR  9" |
+| E. Satu keyword dipakai banyak kreatif | 14 | SSV (16 kreatif) · WKG (16) · WSP (15) · WSG (14) · PCS 26 (13) |
+| F. Status kosong dalam CC2 | 11 bulan | **10,041 lead FB tiada status** (April paling banyak: 2,209) |
+
+**Kesan kepada analisis:**
+- Ada **60 enrol "No keyword"** dan **44 enrol "W"** yang tak dapat dikreditkan kepada mana-mana ad.
+- Error jenis E pula buat kita tak tahu kreatif mana yang sebenarnya menang. Contoh: dalam SSV, kreatif mana yang bawa 31 enrol tu?
+
 ---
 
 ## 4. Struktur Skrip Winning Fizikal (Pantas Baca)
@@ -297,13 +353,19 @@ Panjang ideal: **20–30 saat**.
 
 ---
 
-## 7. Masih perlu kau sahkan
+## 7. Keputusan yang dah disahkan & yang masih tinggal
 
-1. **Keyword WIN 5 / WIN 3 / WIN 17 / TEST 17 / TEST 33 / TEST 6** (WhatsApp, RM16k). Dalam CC2 ditulis apa?
-   - Keyword **"W"** ada 1,510 lead dan 44 enrol. Itu ke?
-   - Keyword **"HELLOCANIGETMOREINFOONTHIS"** ada 110 lead dan 11 enrol. Itu mesej default WhatsApp.
-2. **Keyword dikongsi dengan MO4 / MO5?** Kalau MO4/MO5 pun guna keyword yang sama (contoh FWR 13), enrol dalam laporan ni mungkin terlebih kira untuk MO2.
-3. **BOOKING TCE** dikira sebagai booking ke? Buat masa ni aku campur dengan BOOKING.
-4. **Tab Sept 26:** header kolum H dalam CC2 tertulis "COLUMN 8", bukan "STATUS". Aku anggap kolum tu masih status.
+**Dah disahkan:**
+- **BOOKING TCE = BOOKING.** TCE ialah Booking Trial Kelas Eksklusif, hasil follow-up dan promo team sales. Dalam laporan ni ia dikira sama macam booking biasa.
+- **MO4 / MO5 tidak dimasukkan.** Akaun tu baru 1–2 bulan.
+- **Keyword:** ambil dari nama ad. Kalau tiada, dari adset. Kalau tiada lagi, dari hujung link WhatsForm.
+
+**Masih tinggal:**
+1. **Keyword WIN 5 / WIN 3 / WIN 17 / TEST 17 / TEST 33 / TEST 6** (WhatsApp, RM16k). Dalam CC2 ditulis apa? Mungkin **"W"** (1,510 lead, 44 enrol)?
+2. **Tab Sept 26:** header kolum H tertulis "COLUMN 8", bukan "STATUS". Aku anggap kolum tu masih status.
+
+Fail lain:
+- `storyboard-winning-MO2.md`: 13 storyboard untuk winning ads.
+- `senarai-error-keyword-MO2-2026.csv`: senarai penuh error keyword.
 
 Fail sokongan: `keyword-meta-MO2-2026.csv`. Ada 212 keyword dengan belanja, result Meta, lead CC2, ENROL, BOOKING, RM/enrol dan kadar enrol.

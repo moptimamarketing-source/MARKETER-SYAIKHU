@@ -1,0 +1,213 @@
+jenis_error,keyword,contoh / ejaan dalam CC2 / ad,lead_CC2,ENROL,BOOKING,belanja_meta_RM,catatan
+A. CC2 keyword tak padan,NOKEYWORD,No keyword(267),267,60,14,,TIADA KEYWORD diisi
+A. CC2 keyword tak padan,W,W(1508); w(2),1510,44,8,,Keyword tak lengkap / terlalu pendek
+A. CC2 keyword tak padan,HELLOCANIGETMOREINFOONTHIS,Hello! can i get more info on this?(109); Hello! Can I get more info on this?(1),110,11,3,,Mesej WhatsApp ditulis sebagai keyword (bukan kod)
+A. CC2 keyword tak padan,DMIG,DM IG(89),89,11,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,DMFB,DM FB(120),120,8,7,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,MINDAOPTIMA,MINDAOPTIMA(25),25,5,2,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,BSD,BSD(76),76,4,1,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,HAIBOLEHSAYATAHUINFOPROGRAMKELASPANTASBACA,"Hai, boleh saya tahu info program Kelas Pantas Baca(19); Hai, boleh saya tahu info program Kelas Pantas Baca?(1)",20,3,1,,Mesej WhatsApp ditulis sebagai keyword (bukan kod)
+A. CC2 keyword tak padan,T,T(134),134,2,2,,Keyword tak lengkap / terlalu pendek
+A. CC2 keyword tak padan,HELOBOLEHSAYADAPATKANMAKLUMATLANJUTTENTANGINI,Helo! Boleh saya dapatkan maklumat lanjut tentang ini?(5),5,2,0,,Mesej WhatsApp ditulis sebagai keyword (bukan kod)
+A. CC2 keyword tak padan,PAKARKELASMEMBACA,PAKAR KELAS MEMBACA(26),26,1,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,SRKM,SRKM(15),15,1,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,THREADS,Threads(10),10,1,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,HAIBOLEHSAYATAHUINFOPROGRAMKELASONLINEPANTASBACA,"Hai, boleh saya tahu info program Kelas Online Pantas Baca?(7)",7,1,0,,Mesej WhatsApp ditulis sebagai keyword (bukan kod)
+A. CC2 keyword tak padan,MOT10,MOT10(5),5,1,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,BACAONLINE,BACAONLINE(3),3,1,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,IGMINDAOPTIMA,IGMINDAOPTIMA(2),2,1,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,GBT10,GBT10(2),2,1,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,MOF16,MOF16(1); MOF 16(1),2,1,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,COMMENTIG,COMMENT IG(2),2,1,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,SKG6,SKG6(1),1,1,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,STW29,STW29(1),1,1,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,KENALAN,kenalan(1),1,1,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,FWR67,FWR67(1),1,1,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FWR65,FWR65(1),1,1,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,MO15,MO15(94),94,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,WPCS2,WPCS2(51),51,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,AMPG,AMPG(21),21,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,PANTASBACA5,PANTASBACA5(19),19,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,INSTAGRAM,Instagram(9); INSTAGRAM(3),12,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,LTMINDAOPTIMAFIZIKAL,(LT)MINDAOPTIMAFIZIKAL(11),11,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,PBMO,PBMO(10),10,0,1,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,FACEBOOK,FACEBOOK(6); Facebook(3),9,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,COMMENTFB,COMMENT FB(4); Comment FB(3),7,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,WPCS1,WPCS1(7),7,0,1,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,KELASMEMBACA,KELASMEMBACA(6),6,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,PANTASBACACOMMENT,PANTASBACACOMMENT(5),5,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,MOT9,MOT9(4),4,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WA31,WA 31(2); WA31(2),4,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WA30,WA30(4),4,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WA35,WA35(4),4,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,MOT5,MOT5(3),3,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,STT10,STT10(3),3,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WA26,WA26(2); WA 26(1),3,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,CALL,Call(2),2,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,PANTASBACA,PANTASBACA(2),2,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,HIBOLEHSAYATAHUDETAILS,"Hi, boleh saya tahu details(2)",2,0,0,,Mesej WhatsApp ditulis sebagai keyword (bukan kod)
+A. CC2 keyword tak padan,DMTIKTOK,DM TIKTOK(2),2,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,FWR,FWR(2),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,KMO1,KMO1(2),2,0,1,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,AMT1,AMT1(2),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WH,WH(2),2,0,0,,Keyword tak lengkap / terlalu pendek
+A. CC2 keyword tak padan,WA27,WA 27(1); WA27(1),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WA28,WA28(2),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WA36,WA36(2),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WEBSITE,WEBSITE(2),2,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,FWR66,FWR66(2),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FWR68,FWR68(2),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM62,WFM62(2),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,LTMINDAOPTIMAONLINE,(LT)MINDAOPTIMAONLINE(2),2,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,WFM72,WFM72(2),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM67,WFM67(2),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,ON9,ON9(2),2,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,PCS2026,PCS 2026(2),2,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,MOFP5,MOFP5(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,SGK,SGK(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,BACA4,BACA4(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,LINKTREEFIZIKAL,Linktree Fizikal(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,MO14,MO14(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,WHATSFORM,whatsform(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,SELAYANGPB1,SELAYANGPB1(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,PANTASBACA9,PANTASBACA9(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,TTGFIZIKAL1,TTGFizikal1(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,COMENTFB,COMENT FB(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,MSP4,MSP4(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,PAKARKELASMEMBACAONLINE,PAKAR KELAS MEMBACA ONLINE(1),1,0,0,,Mesej WhatsApp ditulis sebagai keyword (bukan kod)
+A. CC2 keyword tak padan,TTGONLINE1,TTGOnline1(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,AMPGPB3,AMPGPB3(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,TTGONLINE5,TTGOnline5(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,TTGFIZIKAL5,TTGFizikal5(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,BANNER,Banner(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,CUSTOMERLAMA,Customer Lama(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,FW10,FW 10(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,,(1),1,0,0,,TIADA KEYWORD diisi
+A. CC2 keyword tak padan,KM09,KM09(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,AMT1O,AMT1O(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,FWR42,FWR 42(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FWR55,FWR 55(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FWR50,FWR50(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,HIBOLEHSAYATAHUDETAILSTENTANGPROGRAMPANTASBACA,Hi boleh saya tahu details tentang program Pantas Baca?(1),1,0,0,,Mesej WhatsApp ditulis sebagai keyword (bukan kod)
+A. CC2 keyword tak padan,WA37,WA37(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WA38,WA38(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FWR49,FWR49(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WA34,WA34(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WA33,WA33(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FWR62,FWR62(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FWR69,FWR69(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FWR61,FWR61(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FWR81,FWR81(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM4,WFM4(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FWR98,FWR98(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM9,WFM9(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM8,WFM8(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM23,WFM23(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM37,WFM37(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM43,WFM43(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM50,WFM50(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM48,WFM48(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM60,WFM 60(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,KENA,KENA(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,WFM64,WFM64(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM66,WFM 66(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM75,WFM 75(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM74,WFM 74(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,PCS2,PCS2(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM70,WFM 70(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM65,WFM 65(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,ONL4,ONL 4(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,ONL6,ONL 6(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,ONL10,ONL 10(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,ONL14,ONL 14(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FBBACA3,FBBACA3(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,BACAFIZIKAL,BACAFIZIKAL(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,ONL24,ONL 24(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,SEKSEYN7,SEKSEYN 7(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,ONL27,ONL 27(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,BANDARSERIPUTRA,BANDAR SERI PUTRA(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,LPONLINE,LPOnline(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,SRIDAM,SRIDAM(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,BDS,BDS(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,00J,00J(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,SEKSYE7,SEKSYE 7(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,WFL6,WFL 6(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,WFM97,WFM 97(1),1,0,0,,Keyword ada dalam MO2 tapi ad belanja < RM78 / bukan 2026 / MO4-MO5
+A. CC2 keyword tak padan,FMO5,FMO5(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,KLTSPB2,KLTSPB2(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+A. CC2 keyword tak padan,AMPGPB2,AMPGPB2(1),1,0,0,,Keyword tak wujud dalam MO2 (salah taip / akaun lain / organik)
+B. Ad belanja tapi keyword tiada dalam CC2,WIN5,061125 WIN 5,0,0,0,7471.05,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,WIN3,061125 WIN 3,0,0,0,4695.61,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,WIN17,051225 WIN 17 - 1684391022626237,0,0,0,2268.04,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,TEST17,211125 TEST 17 - FEB NINA H7v2 Fizikal,0,0,0,1437.66,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,TEST33,171225 TEST 33 - nina H2-2-Body2 fizikal,0,0,0,209.76,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,FMO11,251126 / FMO11 / Fatty H16-1-Body1,0,0,0,173.62,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,FWR94,020726  / FWR 94 / FEB KFTY H1B1 LATEST fizikal,0,0,0,139.05,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,TEST6,071125 TEST 6 - FEB NINA H5v3 FIZIKAL - Copy,0,0,0,126.13,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,WFM89,141026 / WFM89 / UP-tim  fizikal (1),0,0,0,120.58,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,FMO12,251126 / FMO12 / 08 KFTY H11-B4-C2,0,0,0,89.93,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,VPMT,121026 / VID MELAWATI / Angle 3 Fomo(Aina) melawati,0,0,0,85.21,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+B. Ad belanja tapi keyword tiada dalam CC2,DIRECT,161126 / DIRECT FORM / kfty feb h19-4-b4 - 1774642276934444,0,0,0,81.07,Lead tak direkod dengan keyword ni (cth WhatsApp tanpa kod) atau keyword salah
+C. Nama ad ≠ link WhatsForm,nama=WKJ / link=WKG,280826 - (WKJ) - UP-Tim 11 kajang,171,21,1,972.23,Keyword dalam nama ad berbeza dengan link
+C. Nama ad ≠ link WhatsForm,nama=PCS 26 / link=WPCS2,231126 / RTG PCS / poster-pcs-compact-notebook-v7,51,0,0,313.92,Keyword dalam nama ad berbeza dengan link
+C. Nama ad ≠ link WhatsForm,nama=WFM 88 / link=WFM86,141026 / WFM88 / SA- Marketing Core 2 fizikal new,19,0,0,265.64,Keyword dalam nama ad berbeza dengan link
+C. Nama ad ≠ link WhatsForm,nama=ASH / link=OLD,"140926 / LEAD  / OLD/ JALAN JEM, ANAK ADA KELAS (ASH) ONLINE",12,0,0,392.99,Keyword dalam nama ad berbeza dengan link
+C. Nama ad ≠ link WhatsForm,nama=AINA / link=OLD,140926 / LEAD / OLD /kita pindahAi lates3(Aina) ONLINE lates,12,0,0,131.19,Keyword dalam nama ad berbeza dengan link
+C. Nama ad ≠ link WhatsForm,nama=AINA / link=OEG,140926 / ENG / OEG /kita pindahAi lates3(Aina) ONLINE latest,11,0,0,283.56,Keyword dalam nama ad berbeza dengan link
+C. Nama ad ≠ link WhatsForm,nama=ENG / link=OEW,140926 / ENG / OEW / Wan nur qistina feedack online new,8,0,0,328.8,Keyword dalam nama ad berbeza dengan link
+C. Nama ad ≠ link WhatsForm,nama=PCS 26 / link=WPCS1,231126 / PCS ZON A / PCS 3 (2026),7,0,1,419.4,Keyword dalam nama ad berbeza dengan link
+C. Nama ad ≠ link WhatsForm,nama=FWR 4 / link=VOKUFX,070426  / FWR 4 / KFTY DS 3 SEPT FULL,0,0,0,8654.7,"NOTA (bukan error besar): link WhatsForm guna ID rawak, bukan keyword. Lead masih direkod ikut nama ad dalam CC2"
+C. Nama ad ≠ link WhatsForm,nama=FWR 7 / link=JWYXOE,070426  / FWR 7 /  KFTY VH1 SEPT FULL fizikal,0,0,0,3460.28,"NOTA (bukan error besar): link WhatsForm guna ID rawak, bukan keyword. Lead masih direkod ikut nama ad dalam CC2"
+C. Nama ad ≠ link WhatsForm,nama=FWR 6 / link=V4DDUA,070426  / FWR 6 / MOF7 V1 final fizikal,0,0,0,2977.73,"NOTA (bukan error besar): link WhatsForm guna ID rawak, bukan keyword. Lead masih direkod ikut nama ad dalam CC2"
+C. Nama ad ≠ link WhatsForm,nama=FWR 1 / link=QHHKQP,020426 / FWR 1 / UP-tim 11,0,0,0,2797.66,"NOTA (bukan error besar): link WhatsForm guna ID rawak, bukan keyword. Lead masih direkod ikut nama ad dalam CC2"
+C. Nama ad ≠ link WhatsForm,nama=FWR 2 / link=8VU0_R,020426 / FWR 2 / AOS-link 1 no CTA fizikal,0,0,0,1354.02,"NOTA (bukan error besar): link WhatsForm guna ID rawak, bukan keyword. Lead masih direkod ikut nama ad dalam CC2"
+C. Nama ad ≠ link WhatsForm,nama=FWR 3 / link=FFDPJN,020426 / FWR 3 / UP-Tim 2,0,0,0,1345.34,"NOTA (bukan error besar): link WhatsForm guna ID rawak, bukan keyword. Lead masih direkod ikut nama ad dalam CC2"
+C. Nama ad ≠ link WhatsForm,nama=FWR 5 / link=NUBDQD,070426  / FWR 5 / FEB NINA H7v2 Fizikal,0,0,0,683.96,"NOTA (bukan error besar): link WhatsForm guna ID rawak, bukan keyword. Lead masih direkod ikut nama ad dalam CC2"
+C. Nama ad ≠ link WhatsForm,nama=WFM 89 / link=WFM88,141026 / WFM89 / UP-tim  fizikal (1),0,0,0,120.58,Keyword dalam nama ad berbeza dengan link
+D. Ejaan keyword tak seragam dalam CC2,FWR13,FWR 13(662); FWR13(73); FWR1 3(2),737,83,12,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR8,FWR 8(406); FWR8(17),423,54,8,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR9,FWR 9(690); FWR9(32); FWR  9(1),723,40,8,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR12,FWR 12(242); FWR12(24); FWR1 2(1),267,25,11,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,PCS26,PCS 26(330); pcs 26(1),331,19,9,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR4,FWR 4(345); FWR4(17),362,18,9,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR6,FWR 6(121); FWR6(5),126,10,5,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR52,FWR52(30); FWR 52(29),59,5,0,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR5,FWR 5(43); FWR5(2),45,5,1,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR43,FWR43(57); FWR 43(31),88,4,2,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR77,FWR77(26); FWR 77(2),28,4,2,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR63,FWR63(47); FWR 63(13),60,3,0,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR28,FWR 28(21); FWR28(5),26,3,0,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR60,FWR60(51); FWR 60(8),59,2,1,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR45,FWR45(41); FWR 45(13),54,2,2,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR14,FWR 14(40); FWR14(2),42,2,0,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,WFM36,WFM 36(94); WFM36(17),111,1,0,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR3,FWR 3(69); FWR3(1),70,1,3,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,WFM87,WFM 87(32); WFM  87(1),33,1,1,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,FWR18,FWR 18(23); FWR  18(1),24,1,0,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,WA15,WA15(28); WA 15(2),30,0,1,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+D. Ejaan keyword tak seragam dalam CC2,WA23,WA23(21); WA 23(9),30,0,0,,"Sama keyword, tulis berbeza. Aku dah gabungkan, tapi formula CC2/pivot mungkin kira berasingan"
+E. Satu keyword guna banyak kreatif,SSV,16 kreatif berbeza,565,31,7,14803.82,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,WSP,15 kreatif berbeza,203,30,6,6417.95,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,FWR12,4 kreatif berbeza,267,25,11,6701.79,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,WSG,14 kreatif berbeza,241,22,6,5661.91,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,WKG,16 kreatif berbeza,171,21,1,6542.01,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,PCS26,13 kreatif berbeza,331,19,9,6573.3,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,WBG,8 kreatif berbeza,127,17,2,6094.32,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,FWR6,4 kreatif berbeza,126,10,5,3697.36,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,WAP,9 kreatif berbeza,116,10,3,3406.49,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,BSP,4 kreatif berbeza,116,9,3,3185.18,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,WMO,5 kreatif berbeza,143,8,4,2398.39,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,WMX,5 kreatif berbeza,47,5,0,1818.12,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,WSK,7 kreatif berbeza,103,3,3,2680.59,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+E. Satu keyword guna banyak kreatif,WMJ,5 kreatif berbeza,15,3,0,926.24,Tak boleh tahu kreatif mana yang bawa enrol. Beri keyword unik setiap kreatif
+F. Status kosong dalam CC2,April 26,,2209,,,,Lead tiada status: tak tahu jadi enrol atau tidak
+F. Status kosong dalam CC2,Jun 26,,1350,,,,Lead tiada status: tak tahu jadi enrol atau tidak
+F. Status kosong dalam CC2,Mei 26,,1226,,,,Lead tiada status: tak tahu jadi enrol atau tidak
+F. Status kosong dalam CC2,Julai 26,,1184,,,,Lead tiada status: tak tahu jadi enrol atau tidak
+F. Status kosong dalam CC2,Jan 26,,865,,,,Lead tiada status: tak tahu jadi enrol atau tidak
+F. Status kosong dalam CC2,Feb 26,,785,,,,Lead tiada status: tak tahu jadi enrol atau tidak
+F. Status kosong dalam CC2,Mac 26,,741,,,,Lead tiada status: tak tahu jadi enrol atau tidak
+F. Status kosong dalam CC2,Okt 2026,,657,,,,Lead tiada status: tak tahu jadi enrol atau tidak
+F. Status kosong dalam CC2,Sept 26,,551,,,,Lead tiada status: tak tahu jadi enrol atau tidak
+F. Status kosong dalam CC2,Ogos 26,,268,,,,Lead tiada status: tak tahu jadi enrol atau tidak
+F. Status kosong dalam CC2,Nov 26,,205,,,,Lead tiada status: tak tahu jadi enrol atau tidak
