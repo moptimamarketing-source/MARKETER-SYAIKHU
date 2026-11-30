@@ -1,0 +1,520 @@
+
+<title>Storyboard Winning Fizikal</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800;900&family=Lato:wght@400;700&display=swap">
+<style>
+/* Layout: papan produksi — ringkasan di atas, setiap storyboard ialah jalur skrin telefon yang boleh diskrol mendatar */
+:root{
+  --bg:#F2F5FA; --panel:#FFFFFF; --ink:#14213D; --muted:#5A6478; --line:#DCE3EE;
+  --accent:#1F6FD1; --accent-soft:#E3EEFC;
+  --hook:#E9A800; --hook-soft:#FFF4D1; --body:#0F9A78; --body-soft:#DDF5EE; --cta:#E8591A; --cta-soft:#FFE7DA;
+  --win:#12935A; --lose:#C93636;
+  --phone:#0B0F17; --phone-ink:#FFFFFF; --cap-y:#FFD43B;
+  --display:"Poppins",ui-sans-serif,system-ui,sans-serif; --text:"Lato",ui-sans-serif,system-ui,sans-serif;
+  --r:14px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0E1420; --panel:#172032; --ink:#E9EEF7; --muted:#9BA7BC; --line:#29364B;
+  --accent:#6AA5F5; --accent-soft:#1B2C47;
+  --hook:#F5C542; --hook-soft:#3A3214; --body:#33C79F; --body-soft:#123A31; --cta:#FF8A4E; --cta-soft:#3D2416;
+  --win:#43C584; --lose:#F07272; --phone:#05070B; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0E1420; --panel:#172032; --ink:#E9EEF7; --muted:#9BA7BC; --line:#29364B;
+  --accent:#6AA5F5; --accent-soft:#1B2C47;
+  --hook:#F5C542; --hook-soft:#3A3214; --body:#33C79F; --body-soft:#123A31; --cta:#FF8A4E; --cta-soft:#3D2416;
+  --win:#43C584; --lose:#F07272; --phone:#05070B; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--text);font-size:15px;line-height:1.55}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 64px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.2}
+h1{font-size:clamp(1.7rem,4vw,2.6rem);font-weight:900;letter-spacing:-.01em}
+h2{font-size:1.35rem;font-weight:800}
+h3{font-size:1.02rem;font-weight:700}
+p{margin:0}
+a{color:var(--accent)}
+.eyebrow{font-family:var(--display);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.muted{color:var(--muted)}
+/* nav */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--panel);border-bottom:1px solid var(--line)}
+.nav .in{max-width:1120px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:10px;display:flex;gap:8px;align-items:center;overflow-x:auto;scrollbar-width:thin}
+.nav .grp{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-left:6px;white-space:nowrap}
+.chip{font-family:var(--display);font-weight:700;font-size:.82rem;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);text-decoration:none;white-space:nowrap}
+.chip[aria-current="page"]{background:var(--accent);border-color:var(--accent);color:#fff}
+.chip:focus-visible,button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+section{display:grid;gap:16px;margin-top:40px}
+.hero{display:grid;gap:12px;padding-top:28px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pill{font-size:.8rem;font-weight:700;padding:4px 10px;border-radius:8px;background:var(--accent-soft);color:var(--ink)}
+.pill.ok{background:var(--body-soft)} .pill.no{background:var(--cta-soft)}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+/* wins vs losses */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.vs .col{display:grid;gap:10px;align-content:start}
+.vs .lab{font-family:var(--display);font-weight:800;font-size:.95rem}
+.vs .lab.w{color:var(--win)} .vs .lab.l{color:var(--lose)}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.thumb{display:grid;gap:6px;min-width:0}
+.thumb img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:3px solid var(--line);display:block}
+.thumb.w img{border-color:var(--win)} .thumb.l img{border-color:var(--lose)}
+.thumb b{font-size:.82rem;line-height:1.3} .thumb span{font-size:.76rem;color:var(--muted);line-height:1.3}
+/* duration bars */
+.bars{display:grid;gap:8px}
+.bar{display:grid;grid-template-columns:110px 1fr 70px;gap:10px;align-items:center;font-size:.85rem}
+.bar .tr{height:14px;background:var(--bg);border-radius:7px;overflow:hidden}
+.bar .fill{height:100%;background:var(--accent);border-radius:7px}
+.bar .fill.best{background:var(--win)}
+.bar .v{font-variant-numeric:tabular-nums;font-weight:700;text-align:right}
+.bar.na .v{color:var(--muted);font-weight:400}
+.dur-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px}
+.rec{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:10px}
+.rec div{border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.rec b{font-family:var(--display);font-size:1.15rem}
+/* phases */
+.phases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px}
+.phase{border-top:4px solid var(--accent);background:var(--panel);border-radius:0 0 12px 12px;padding:12px 14px;display:grid;gap:6px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.phase.p2{border-top-color:var(--body)} .phase.p3{border-top-color:var(--cta)} .phase.ps{border-top-color:var(--muted)}
+.phase ul{margin:0;padding-left:18px;font-size:.88rem}
+/* sb grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{display:grid;grid-template-columns:76px 1fr;gap:12px;text-decoration:none;color:inherit;background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:12px;align-items:start}
+.card:hover{border-color:var(--accent)}
+.card .mini{width:76px;max-width:100%;aspect-ratio:9/16;border-radius:8px;background-color:var(--phone);background-position:center;background-size:cover;background-repeat:no-repeat;text-shadow:0 1px 0 #000;display:grid;place-items:center;color:var(--phone-ink);font-family:var(--display);font-weight:900;font-size:.62rem;text-align:center;padding:4px;text-transform:uppercase;line-height:1.15}
+.card .code{font-family:var(--display);font-weight:900;color:var(--accent);font-size:.8rem}
+.card .meta{font-size:.8rem;color:var(--muted)}
+ul.rules{margin:0;padding-left:20px;display:grid;gap:6px}
+/* storyboard view */
+.sbhead{display:grid;gap:10px;padding-top:24px}
+.back{font-size:.88rem;font-weight:700;text-decoration:none}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.fact{border-left:3px solid var(--line);padding:2px 0 2px 10px;display:grid;gap:2px;min-width:0}
+.fact b{font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.why{background:var(--accent-soft);border-radius:12px;padding:12px 14px;font-size:.92rem}
+/* timeline */
+.tl{display:grid;gap:6px}
+.tl .row{display:flex;height:34px;border-radius:10px;overflow:hidden;border:1px solid var(--line)}
+.tl .seg{display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:.78rem;color:var(--ink);min-width:0;white-space:nowrap;overflow:hidden}
+.seg.hook{background:var(--hook-soft);box-shadow:inset 0 -4px 0 var(--hook)}
+.seg.body{background:var(--body-soft);box-shadow:inset 0 -4px 0 var(--body)}
+.seg.cta{background:var(--cta-soft);box-shadow:inset 0 -4px 0 var(--cta)}
+.tl .ticks{display:flex;justify-content:space-between;font-size:.72rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:.8rem}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+/* variant switch */
+.switch{display:flex;gap:8px;flex-wrap:wrap}
+.switch button{font-family:var(--display);font-weight:700;font-size:.85rem;padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.switch button[aria-pressed="true"]{background:var(--hook);border-color:var(--hook);color:#1a1300}
+/* strip */
+.strip{display:flex;gap:16px;overflow-x:auto;padding:4px 2px 12px;scroll-snap-type:x proximity}
+.shot{flex:0 0 196px;display:grid;gap:8px;align-content:start;scroll-snap-align:start}
+.phone{position:relative;width:196px;aspect-ratio:9/16;max-width:100%;border-radius:18px;background:var(--phone);overflow:hidden;border:5px solid var(--phone);box-shadow:0 1px 0 var(--line)}
+.phone .scene{position:absolute;inset:0;background-size:cover;background-position:center}
+.phone .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.35),rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.55))}
+.phone .loc{position:absolute;top:8px;left:8px;right:56px;font-size:.62rem;font-weight:700;color:var(--phone-ink);opacity:.9;line-height:1.2}
+.phone .who{position:absolute;top:8px;right:8px;font-size:.58rem;font-weight:800;letter-spacing:.06em;background:rgba(255,255,255,.18);color:var(--phone-ink);padding:2px 6px;border-radius:6px;text-transform:uppercase}
+.phone .top{position:absolute;top:30px;left:8px;right:8px;text-align:center;font-family:var(--display);font-weight:900;font-size:.72rem;line-height:1.15;color:var(--cap-y);text-transform:uppercase;text-shadow:0 2px 0 #000,0 0 6px rgba(0,0,0,.6)}
+.phone .cap{position:absolute;left:8px;right:8px;top:44%;transform:translateY(-50%);text-align:center;font-family:var(--display);font-weight:900;font-size:1.02rem;line-height:1.08;color:var(--phone-ink);text-transform:uppercase;text-shadow:0 2px 0 #000,0 0 8px rgba(0,0,0,.7);overflow-wrap:anywhere}
+.phone .cap .y{color:var(--cap-y)}
+.phone .paper{position:absolute;left:12%;right:12%;top:30%;background:#FBFBF7;color:#1d1d1d;border-radius:4px;padding:10px 8px;font-family:"Comic Sans MS","Chalkboard SE","Marker Felt",var(--display);font-weight:700;font-size:.86rem;line-height:1.2;text-align:center;transform:rotate(-2deg);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.phone .paper.note{background:#FFE36A;left:20%;right:20%}
+.phone .card2{position:absolute;left:14%;right:14%;top:34%;background:#111;color:#FFE36A;border-radius:8px;padding:10px 6px;font-family:var(--display);font-weight:900;font-size:1.25rem;text-align:center;letter-spacing:.06em}
+.phone .sub{position:absolute;left:8px;right:8px;bottom:10px;background:rgba(10,12,18,.82);color:var(--phone-ink);font-size:.66rem;line-height:1.3;padding:6px 8px;border-radius:8px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.phone .logo{position:absolute;left:0;right:0;bottom:46px;text-align:center;font-family:var(--display);font-weight:900;font-size:.72rem;color:var(--phone-ink);letter-spacing:.04em}
+.phone .btn{position:absolute;left:18%;right:18%;bottom:64px;background:var(--cta);color:#fff;font-family:var(--display);font-weight:800;font-size:.7rem;text-align:center;padding:6px;border-radius:8px}
+.meta-shot{display:grid;gap:4px;font-size:.84rem}
+.meta-shot .h{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-family:var(--display);font-weight:800;font-size:.82rem}
+.badge{font-size:.66rem;font-weight:800;letter-spacing:.05em;text-transform:uppercase;padding:2px 7px;border-radius:6px}
+.badge.hook{background:var(--hook-soft);color:var(--ink);box-shadow:inset 0 -2px 0 var(--hook)}
+.badge.body{background:var(--body-soft);color:var(--ink);box-shadow:inset 0 -2px 0 var(--body)}
+.badge.cta{background:var(--cta-soft);color:var(--ink);box-shadow:inset 0 -2px 0 var(--cta)}
+.badge.k{background:var(--accent-soft);color:var(--ink)}
+.say{font-style:italic}
+/* scenes (warna latar video olok-olok) */
+.s-road{background-image:linear-gradient(160deg,#9fb2c6,#556678 60%,#3b4654)}
+.s-night{background-image:radial-gradient(120% 80% at 50% 30%,#3a4764,#121826 70%)}
+.s-school{background-image:linear-gradient(170deg,#9ad1f0 0,#9ad1f0 40%,#3f9a62 40%,#2f7a4c)}
+.s-class{background-image:linear-gradient(170deg,#f4dcb0,#d8b37a)}
+.s-card{background-image:linear-gradient(170deg,#fff6df,#f0d79a)}
+.s-shop{background-image:linear-gradient(170deg,#e9eef5 0,#e9eef5 35%,#c7432f 35%,#a83322 52%,#7f8b99 52%)}
+.s-street{background-image:linear-gradient(175deg,#a8c8e8 0,#a8c8e8 38%,#d9d2c4 38%,#8f8a80)}
+.s-end{background-image:linear-gradient(170deg,#1F6FD1,#0d3f86)}
+.s-pole{background-image:linear-gradient(160deg,#cfe7f7,#7fb07c)}
+.s-car{background-image:linear-gradient(170deg,#c9d6e3,#6a7787)}
+/* ad preview */
+.adwrap{display:grid;grid-template-columns:minmax(0,360px) minmax(0,1fr);gap:20px;align-items:start}
+.ad{background:var(--panel);border:1px solid var(--line);border-radius:12px;overflow:hidden;font-size:.88rem}
+.ad .hd{display:flex;gap:8px;align-items:center;padding:10px 12px}
+.ad .av{width:32px;height:32px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;font-family:var(--display);font-weight:900;font-size:.7rem}
+.ad .pt{padding:0 12px 10px;white-space:pre-wrap}
+.ad .media{background-color:var(--phone);height:200px;display:grid;place-items:center;color:var(--phone-ink);font-family:var(--display);font-weight:900;text-transform:uppercase;text-align:center;padding:16px;background-size:cover;background-position:center;position:relative}
+.ad .media span{position:relative;text-shadow:0 2px 0 #000}
+.ad .ft{display:flex;gap:10px;align-items:center;justify-content:space-between;padding:10px 12px;border-top:1px solid var(--line);background:var(--bg)}
+.ad .ft b{display:block;font-family:var(--display)}
+.ad .ft .cb{font-family:var(--display);font-weight:800;font-size:.8rem;border:1px solid var(--line);background:var(--panel);border-radius:8px;padding:6px 12px;white-space:nowrap}
+.checks{display:grid;gap:8px}
+.checks label{display:flex;gap:10px;align-items:flex-start;font-size:.92rem;cursor:pointer}
+.checks input{margin-top:4px;width:18px;height:18px;accent-color:var(--body)}
+.name{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.82rem;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 10px;overflow-x:auto;white-space:nowrap}
+.refs{display:flex;gap:12px;flex-wrap:wrap}
+.refs figure{margin:0;display:grid;gap:6px;width:130px}
+.refs img{width:130px;aspect-ratio:9/16;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.refs figcaption{font-size:.74rem;color:var(--muted);line-height:1.3}
+.qs{margin:0;padding-left:20px;display:grid;gap:6px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:32px}
+.pager a{font-family:var(--display);font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--panel);padding:10px 14px;border-radius:12px}
+.sechead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.copy{font-family:var(--display);font-weight:800;font-size:.88rem;padding:9px 16px;border-radius:10px;border:1px solid var(--accent);background:var(--accent);color:#fff;cursor:pointer}
+.script{display:grid;gap:14px}
+.blk{background:var(--panel);border:1px solid var(--line);border-left:7px solid var(--hook);border-radius:12px;padding:14px 16px;display:grid;gap:14px}
+.blk.body{border-left-color:var(--body)} .blk.cta{border-left-color:var(--cta)}
+.bh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.bh .n{font-family:var(--display);font-weight:900;font-size:1.15rem;letter-spacing:.05em}
+.bh .rg{font-weight:700;font-variant-numeric:tabular-nums}
+.vh{font-family:var(--display);font-weight:800;font-size:.92rem;padding-top:10px;border-top:1px dashed var(--line)}
+.ln{display:grid;grid-template-columns:70px minmax(0,1fr);gap:12px}
+.ln .t{font-variant-numeric:tabular-nums;font-weight:700;color:var(--muted);font-size:.86rem;padding-top:3px}
+.ln .c{display:grid;gap:4px;min-width:0}
+.ln .w{font-size:.72rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+.ln .s{font-family:var(--display);font-weight:700;font-size:1.08rem;line-height:1.4}
+.ln .s.i{font-family:var(--text);font-weight:400;font-style:italic;font-size:.98rem}
+.ln .r{font-size:.88rem;color:var(--muted)} .ln .r b{color:var(--ink);font-weight:700}
+@media (max-width:720px){.ln{grid-template-columns:1fr;gap:4px}.vs{grid-template-columns:1fr}.adwrap{grid-template-columns:1fr}.bar{grid-template-columns:86px 1fr 62px}}
+@media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+</style>
+<style>
+.orig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.orig .panel{display:grid;gap:6px;align-content:start}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(7.5em,1fr));gap:8px;margin-top:4px}
+.kpi div{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;display:grid}
+.kpi b{font-family:var(--display);font-size:1.15rem;white-space:nowrap}
+.kpi span{font-size:.78rem;color:var(--muted)}
+.hookorig{font-weight:700;border-left:4px solid var(--hook);padding-left:10px}
+.warn{background:var(--cta-soft);border:1px solid var(--cta);border-radius:10px;padding:10px 12px}
+.tcard{display:grid;grid-template-columns:84px minmax(0,1fr);gap:14px;align-items:center}
+.vs .thumbs{grid-template-columns:minmax(0,1fr)}
+.tcard .mini{width:84px;aspect-ratio:9/16;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;text-align:center;font-family:var(--display);font-weight:800;font-size:.6rem;line-height:1.15;color:#fff;padding:4px;border-radius:8px;text-shadow:0 1px 2px #000}
+@media(max-width:640px){.orig{grid-template-columns:minmax(0,1fr)}}
+</style>
+<nav class="nav" aria-label="Storyboard"><div class="in" id="nav"></div></nav>
+<main class="wrap" id="app"></main>
+<script>
+{
+const AM=id=>`https://www.facebook.com/adsmanager/manage/ads/edit?act=863467445706037&selected_ad_ids=${id}`;
+const K5="Slot terhad. Tekan butang di bawah untuk tanya slot.";
+const BODY_STD="Kami faham perasaan ibu ayah. Baru beberapa minit ajak membaca, anak dah mula meragam.\nJangan risau, ibu ayah bukan seorang ❤️\n\nProgram \"Pantas Baca\" Minda Optima, sejak 1995, untuk kanak-kanak seawal 4 tahun 6 bulan. Langkah demi langkah, ikut kemampuan setiap anak.\n\n✅ Pembelajaran 1-to-1 secara bergilir\n✅ Lancar membaca tanpa mengeja\n✅ Kaedah santai dan menarik\n✅ Tak kenal huruf pun boleh mula\n✅ Kelas kecil, maksimum 8 orang";
+const SHOOT_STD=["Rakam 9:16, cahaya dari depan","Kelas sebenar: guru beri giliran seorang demi seorang (wide + close-up)","Close-up kad bacaan dan jari anak ikut perkataan","Papan tanda centre (luar) untuk end card","Borang kebenaran ibu bapa untuk setiap anak yang nampak muka"];
+
+const SB_ALL=[
+{id:"sb1",fiz:true,code:"SB1",name:"Belajar Seronok",kind:"iklan",fmt:"Montaj kelas + reaksi ibu",target:"TOFU · WhatsForm",test:"Winning #1 volume",dur:27,
+ orig:{kw:"DIRECT WHATSFORM",ad:"090326 kfty feb h19-4-b4 fizikal",adid:"120239436500140618",len:"43 s",enrol:90,booking:29,cpe:291,conv:"7.4%",lead:1220,sp:26145,ctr:"3.68%",watch:"6 s",hook:"[BELAJAR SERONOK❗] Tiada Lagi Menangis – Anak Suka Hadir Kelas, Suka Belajar Baca!"},
+ why:"Paling banyak enrol (90) dan booking (29) dalam MO2. Nada positif: parent nampak anak gembira, bukan anak bermasalah. CTR 3.68% dan retention antara tertinggi (ThruPlay 13.7%).",
+ facts:{Bakat:"1 guru + 3–4 murid (consent) + 1 ibu",Lokasi:"Dalam kelas cawangan + pintu masuk",Prop:"Kad bacaan besar, buku cerita pendek",Bunyi:"Bunyi ketawa anak, muzik ceria lembut, VO tenang"},
+ variants:[
+  {key:"H1",label:"H1 · Asal (menangis → ajak)",shots:[
+   {t:[0,3],seg:"hook",who:"Tiada (visual)",scene:"class",loc:"Pintu kelas",cap:[["DULU MENANGIS.",""],["SEKARANG DIA YANG AJAK","y"]],vis:"Anak senyum, berlari masuk kelas, sapa guru",say:"(muzik)"}]},
+  {key:"H2",label:"H2 · Tunggu giliran",shots:[
+   {t:[0,3],seg:"hook",who:"Tiada (visual)",scene:"class",loc:"Dalam kelas",cap:[["DULU MENGELAK BUKU,",""],["SEKARANG TUNGGU GILIRAN","y"]],vis:"Anak angkat tangan, tak sabar tunggu giliran membaca",say:"(muzik)"}]},
+  {key:"H3",label:"H3 · Tak sabar nak pergi",shots:[
+   {t:[0,3],seg:"hook",who:"Tiada (visual)",scene:"car",loc:"Dalam kereta, depan centre",cap:[["KELAS MEMBACA YANG",""],["ANAK TAK SABAR NAK PERGI","y"]],vis:"Anak buka pintu kereta sendiri, tarik tangan ibu ke centre",say:"(muzik)"}]}],
+ shots:[
+  {t:[3,8],seg:"body",who:"VO",scene:"class",loc:"Pintu kelas",cap:[["BELAJAR","y"],["SERONOK ❗",""]],vis:"Ibu tengok dari pintu, senyum lega",say:"Ramai ibu ayah cerita, anak liat sangat nak belajar membaca."},
+  {t:[8,16],seg:"body",who:"VO",scene:"class",loc:"Kelas, 3–4 murid",cap:[["1-TO-1","y"],["SECARA BERGILIR",""]],vis:"Guru beri giliran seorang demi seorang, anak baca kad",say:"Di kelas membaca fizikal Pantas Baca, setiap anak dapat giliran 1-to-1 secara bergilir dengan guru."},
+  {t:[16,22],seg:"body",who:"VO",scene:"card",loc:"Close-up kad",card:"BU · KU",cap:[["TANPA","y"],["MENGEJA",""]],vis:"Anak baca ayat pendek tanpa mengeja, guru high-five",say:"Tanpa mengeja, langkah demi langkah, ikut kemampuan anak."},
+  {t:[22,27],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Logo + papan tanda centre",say:K5}],
+ ad:{text:"[BELAJAR SERONOK❗] Dulu menangis, sekarang anak sendiri yang ajak pergi kelas 📚\n\n"+BODY_STD+"\n\n"+K5,headline:"Kelas Membaca 1-to-1 Secara Bergilir",note:"Headline asal \"22 Sesi\" dibuang (peraturan brand: tiada janji hasil/tempoh)."},
+ shoot:["Hook H1–H3: 3 take setiap satu",...SHOOT_STD,"Reaksi ibu di pintu (senyum, tanpa dialog)"],adname:"DDMMYY / SB1-H1 / BELAJAR SERONOK / 27S"},
+
+{id:"sb2",fiz:true,code:"SB2",name:"Ini Sebab Kenapa: Susah di Sekolah",kind:"iklan",fmt:"Situasi rumah + kelas",target:"TOFU · WhatsForm",test:"Winning #2 volume",dur:28,
+ orig:{kw:"FWR 13",ad:"080426 / FWR 13 / FEB KFTY H12V3 fizikal",adid:"120241205823470618",len:"52 s",enrol:83,booking:12,cpe:225,conv:"11.3%",lead:737,sp:18700,ctr:"1.06%",watch:"3 s",hook:"[💥INI SEBAB KENAPA 💥] anak mula rasa susah belajar di sekolah 📚… sebab bacaan masih belum lancar walaupun dah 6 tahun❗"},
+ why:"83 enrol pada RM225/enrol, kadar enrol 11.3%. Hook terangkan PUNCA. Parent rasa \"oh, sebab tu rupanya\", bukan rasa ditakutkan. Umur sasaran 7–9 tahun.",
+ facts:{Bakat:"1 anak 7–8 tahun + ibu + guru",Lokasi:"Meja belajar rumah + kelas",Prop:"Buku latihan sekolah, pensel, kad bacaan",Bunyi:"VO tenang, muzik lembut"},
+ shots:[
+  {t:[0,3],seg:"hook",who:"Tiada (visual)",scene:"night",loc:"Meja belajar, malam",cap:[["INI SEBAB KENAPA","y"],["SEKOLAH TERASA SUSAH 📚",""]],vis:"Buku latihan terbuka, pensel anak berhenti",say:"(muzik)"},
+  {t:[3,9],seg:"body",who:"VO",scene:"night",loc:"Meja belajar",cap:[["BACAAN = ASAS","y"],["SEMUA SUBJEK",""]],vis:"Jari anak ikut baris, baca tersekat-sekat",say:"Selalunya bukan sebab malas. Bila bacaan belum lancar, semua subjek jadi lambat."},
+  {t:[9,17],seg:"body",who:"VO",scene:"class",loc:"Kelas Pantas Baca",cap:[["1-TO-1","y"],["SECARA BERGILIR",""]],vis:"Guru beri giliran 1-to-1, anak baca",say:"Pantas Baca bantu anak bina asas membaca tanpa mengeja, secara 1-to-1 bergilir, ikut kemampuan anak."},
+  {t:[17,23],seg:"body",who:"VO",scene:"night",loc:"Meja belajar",cap:[["LEBIH YAKIN","y"],["MEMBACA 😍",""]],vis:"Anak sama baca petikan dengan yakin, ibu di sebelah",say:"Ramai ibu ayah perasan anak mula lebih yakin di sekolah."},
+  {t:[23,28],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Logo + alamat cawangan",say:K5}],
+ ad:{text:"[💥INI SEBAB KENAPA💥] anak rasa susah belajar di sekolah 📚… bila bacaan masih tersekat-sekat\n\n"+BODY_STD+"\n\n"+K5,headline:"Lancar Membaca Tanpa Mengeja, Ikut Kemampuan Anak"},
+ shoot:[...SHOOT_STD,"Shot meja belajar malam (lampu meja)","Buku latihan sekolah (tutup nama sekolah)"],adname:"DDMMYY / SB2 / INI SEBAB KENAPA / 28S"},
+
+{id:"sb3",fiz:true,code:"SB3",name:"Tak Faham Apa yang Dibaca",kind:"iklan",fmt:"Close-up bacaan",target:"TOFU · WhatsForm",test:"Winning · retention tertinggi",dur:30,
+ orig:{kw:"FWR 8",ad:"070426 / FWR 8 / KFTY DS 5 SEPT FULL fizikal",adid:"120241153265170618",len:"30 s",enrol:54,booking:8,cpe:233,conv:"12.8%",lead:423,sp:12562,ctr:"2.36%",watch:"5 s",hook:"[INI SEBAB KENAPA ❗] anak tak faham apa yang dibaca 😣 bila bacaan masih tersekat-sekat 📚"},
+ why:"54 enrol, kadar enrol 12.8%, ThruPlay 15.8% (tertinggi antara winning). Pendek (30 s), satu masalah jelas, terus ke penyelesaian.",
+ facts:{Bakat:"1 anak 7–8 tahun + guru",Lokasi:"Kelas",Prop:"Buku bergambar, kad perkataan",Bunyi:"Suara anak membaca + VO"},
+ shots:[
+  {t:[0,3],seg:"hook",who:"Anak",scene:"card",loc:"Close-up buku",card:"I-BU... MA-SAK...",cap:[["ANAK TAK FAHAM","y"],["APA YANG DIBACA?",""]],vis:"Anak baca satu ayat, berhenti, muka keliru",say:"(suara anak membaca tersekat)"},
+  {t:[3,8],seg:"body",who:"VO",scene:"card",loc:"Close-up huruf",cap:[["EJA ≠","y"],["FAHAM",""]],vis:"Anak eja huruf satu-satu",say:"Bila masih mengeja satu-satu, otak penat sebelum sempat faham."},
+  {t:[8,18],seg:"body",who:"VO",scene:"class",loc:"Kelas",cap:[["TANPA MENGEJA","y"],["1-TO-1 BERGILIR",""]],vis:"Guru Pantas Baca, teknik artikulasi, anak ikut",say:"Di Pantas Baca, anak belajar membaca tanpa mengeja, dengan giliran 1-to-1 secara bergilir."},
+  {t:[18,25],seg:"body",who:"Tiada",scene:"class",loc:"Kelas",cap:[["BACA. FAHAM.","y"],["YAKIN.",""]],vis:"Anak baca ayat penuh, tunjuk gambar yang betul",say:"(muzik)"},
+  {t:[25,30],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Logo",say:K5}],
+ ad:{text:"[INI SEBAB KENAPA ❗] anak tak faham apa yang dibaca 😣 bila bacaan masih tersekat-sekat 📚\n\n"+BODY_STD+"\n\n"+K5,headline:"Baca. Faham. Yakin. Kelas 1-to-1 Bergilir"},
+ shoot:[...SHOOT_STD,"Buku bergambar dengan ayat pendek + gambar padanan"],adname:"DDMMYY / SB3 / TAK FAHAM / 30S"},
+
+{id:"sb4",fiz:true,code:"SB4",name:"Persediaan Tahun 1",kind:"iklan",fmt:"Checklist ibu + anak",target:"TOFU · WhatsForm",test:"Winning · booking tinggi",dur:32,
+ orig:{kw:"FWR 12",ad:"080426 / FWR 12 / SKB1 V1 fizikal",adid:"120241205415520618",len:"36 s",enrol:25,booking:11,cpe:268,conv:"9.4%",lead:267,sp:6702,ctr:"1.80%",watch:"5 s",hook:"[INI TANDA AWAL 💥] umur 6 tahun anak masih belum boleh membaca 📚 jangan tunggu lagi💥"},
+ why:"25 enrol + 11 booking (booking ke-2 tertinggi). ThruPlay 13.7%. Sudut persediaan Tahun 1, umur sasaran 5–7. \"Jangan tunggu lagi\" dilembutkan (nada takut).",
+ facts:{Bakat:"1 anak 6 tahun + ibu + guru",Lokasi:"Rumah + kelas",Prop:"Beg & kasut sekolah baru, kad checklist",Bunyi:"VO tenang"},
+ shots:[
+  {t:[0,3],seg:"hook",who:"Tiada",scene:"school",loc:"Rumah, beg sekolah baru",cap:[["TAHUN 1 DAH DEKAT.",""],["DAH SEDIA MEMBACA? 📚","y"]],vis:"Beg sekolah baru, kasut sekolah, anak 6 tahun",say:"(muzik)"},
+  {t:[3,10],seg:"body",who:"VO",scene:"card",loc:"Meja rumah",cap:[["✅ CHECKLIST","y"],["SEBELUM TAHUN 1",""]],vis:"Ibu buat checklist ringkas dengan anak",say:"Kenal huruf? Boleh sebut suku kata? Baca ayat pendek?"},
+  {t:[10,20],seg:"body",who:"VO",scene:"class",loc:"Kelas",cap:[["UNTUK UMUR","y"],["5–7 TAHUN",""]],vis:"Anak 6 tahun dapat giliran dengan guru",say:"Pantas Baca untuk kanak-kanak seawal 4 tahun 6 bulan. 1-to-1 secara bergilir, ikut kemampuan anak."},
+  {t:[20,27],seg:"body",who:"VO",scene:"class",loc:"Kelas",cap:[["LAGI AWAL MULA,",""],["LAGI SELESA","y"]],vis:"Anak baca buku cerita pendek, senyum",say:"Lagi awal mula, lagi selesa anak masuk Tahun 1."},
+  {t:[27,32],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Logo",say:K5}],
+ ad:{text:"[INI TANDA AWAL 💥] Tahun 1 dah dekat. Dah sedia membaca? 📚\n\n"+BODY_STD+"\n\n"+K5,headline:"Persediaan Membaca Sebelum Tahun 1"},
+ shoot:[...SHOOT_STD,"Beg/kasut sekolah baru (tiada logo sekolah)"],adname:"DDMMYY / SB4 / TAHUN 1 / 32S"},
+
+{id:"sb5",fiz:true,code:"SB5",name:"Masalah Sebenar & Masih Merangkak",kind:"iklan",fmt:"Situasi + kelas",target:"TOFU · WhatsForm",test:"Winning · kadar enrol 10–11%",dur:28,
+ orig:{kw:"FWR 10 / FWR 7",ad:"070426 / FWR 10 / nina H2-2-Body2 · FWR 7 / KFTY VH1 SEPT FULL",adid:"120241153320900618",len:"49 s / 50 s",enrol:23,booking:3,cpe:"240 / 256",conv:"9.6% / 11.0%",lead:218,sp:5768,ctr:"1.37% / 1.13%",watch:"4 s",hook:"[MASALAH SEBENAR 💥] anak rasa membaca itu susah… bukan sebab tak pandai · [PARENTS PERASAN TAK 💥] masih merangkak-rangkak"},
+ why:"Dua winning dengan sudut sama: bukan salah anak, tapi cara belajar. FWR 10: 7 enrol RM240. FWR 7: 16 enrol RM256. Gabung jadi satu storyboard dengan 2 hook.",
+ facts:{Bakat:"1 anak + ibu + guru",Lokasi:"Rumah + kelas",Prop:"Flashcard eja, kad bacaan",Bunyi:"VO tenang"},
+ variants:[
+  {key:"H1",label:"H1 · Masalah sebenar (FWR 10)",shots:[{t:[0,3],seg:"hook",who:"Tiada",scene:"night",loc:"Rumah",cap:[["BUKAN SEBAB",""],["DIA TAK PANDAI","y"]],vis:"Anak tutup buku, mengeluh",say:"(muzik)"}]},
+  {key:"H2",label:"H2 · Masih merangkak (FWR 7)",shots:[{t:[0,3],seg:"hook",who:"Anak",scene:"card",loc:"Close-up buku",card:"BO… LA…",cap:[["PARENTS PERASAN TAK?",""],["MASIH MERANGKAK","y"]],vis:"Anak baca perlahan, jari ikut setiap huruf",say:"(suara anak tersekat)"}]}],
+ shots:[
+  {t:[3,10],seg:"body",who:"VO",scene:"night",loc:"Rumah",cap:[["ANDA BUKAN","y"],["SEORANG ❤️",""]],vis:"Montaj flashcard eja, anak bosan; ibu sabar",say:"Ramai ibu ayah lalui situasi sama. Kadang-kadang cara belajar yang buat anak cepat bosan."},
+  {t:[10,20],seg:"body",who:"VO",scene:"class",loc:"Kelas",cap:[["SANTAI ·","y"],["TANPA MENGEJA",""]],vis:"Kelas santai, guru 1-to-1 bergilir, anak gelak",say:"Pantas Baca guna kaedah santai, tanpa eja, tanpa hafal. Giliran 1-to-1 secara bergilir, ikut kemampuan anak."},
+  {t:[20,24],seg:"body",who:"Tiada",scene:"class",loc:"Kelas",cap:[["LANGKAH","y"],["DEMI LANGKAH 📚",""]],vis:"Anak baca lebih lancar",say:"(muzik)"},
+  {t:[24,28],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Logo",say:K5}],
+ ad:{text:"[MASALAH SEBENAR 💥] anak rasa membaca itu susah 😣 bukan sebab tak pandai… tapi cara belajar\n\n"+BODY_STD+"\n\n"+K5,headline:"Kaedah Santai, Tanpa Mengeja"},
+ shoot:["Hook H1 & H2: 3 take setiap satu",...SHOOT_STD],adname:"DDMMYY / SB5-H1 / MASALAH SEBENAR / 28S"},
+
+{id:"sb6",fiz:true,code:"SB6",name:"Video Lokasi: Dekat Je",kind:"iklan",fmt:"Lokasi centre (template)",target:"TOFU · WhatsForm",test:"Winning · kos enrol terendah (video)",dur:30,
+ orig:{kw:"WPJ / WSP",ad:"220426 (WPJ) V2 / LOCATION- putrajaya 3 · 110626 (WSP) LOCATION KLTS 8 setapak",adid:"120241989126840618",len:"53 s / 43 s",enrol:59,booking:8,cpe:"103 / 214",conv:"14.9% / 14.8%",lead:397,sp:9397,ctr:"1.05% / 0.92%",watch:"3 s",hook:"[PARENTS PUTRAJAYA 💥] Anak Masih Belum Lancar Membaca 😔 Walaupun Dah Cuba Ajar · [SETAPAK ❗] Nak Anak Lebih Yakin Membaca"},
+ why:"Hook lokasi ada kadar enrol tertinggi dalam akaun (~15%). WPJ RM103/enrol. Video lokasi lain yang turut winning: WSG Sri Gombak (22 enrol), WKG Kajang (21), SSV Shah Alam (31, volume), AMP Ampang (10), SMV Semenyih (6). Ulang template ini untuk setiap centre: tukar nama kawasan, alamat dan visual centre.",
+ facts:{Bakat:"Guru centre + murid (consent) + 1 ibu",Lokasi:"Luar centre (papan tanda + landmark kawasan) + dalam kelas",Prop:"Papan tanda Minda Optima",Bunyi:"VO tenang, muzik lembut"},
+ shots:[
+  {t:[0,3],seg:"hook",who:"Tiada",scene:"street",loc:"Luar centre",cap:[["📍 PARENTS [KAWASAN]❗","y"],["KELAS MEMBACA FIZIKAL DEKAT JE",""]],vis:"Papan tanda Minda Optima + landmark kawasan",say:"(muzik)"},
+  {t:[3,8],seg:"body",who:"VO",scene:"night",loc:"Rumah",cap:[["WALAUPUN",""],["DAH CUBA AJAR…","y"]],vis:"Ibu di rumah cuba ajar anak, anak mengelak",say:"Dah cuba ajar sendiri, tapi anak masih belum lancar?"},
+  {t:[8,18],seg:"body",who:"VO",scene:"class",loc:"Kelas centre ni",cap:[["1-TO-1 BERGILIR","y"],["MAKS 8 ORANG",""]],vis:"Guru + 3–4 anak bergilir",say:"Di Minda Optima [kawasan], setiap anak dapat giliran 1-to-1 secara bergilir. Maksimum 8 orang sekelas."},
+  {t:[18,24],seg:"body",who:"VO",scene:"class",loc:"Kelas",cap:[["SEJAK","y"],["1995",""]],vis:"Anak baca, guru puji",say:"Pantas Baca, tanpa mengeja, sejak 1995."},
+  {t:[24,30],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir + peta ringkas",cap:[["📍 [ALAMAT]","y"],["SLOT TERHAD",""]],btn:true,logo:true,vis:"Alamat + peta ringkas",say:K5}],
+ ad:{text:"[📍 PARENTS [KAWASAN]❗] Dah cuba ajar sendiri, tapi anak masih belum lancar membaca? 📚\n\n"+BODY_STD+"\n\n📍 KELAS MEMBACA FIZIKAL [KAWASAN]\n[alamat penuh]\n\n"+K5,headline:"[KAWASAN]! Kelas Membaca 1-to-1 Secara Bergilir Kini Dibuka",note:"Template: buat satu versi untuk setiap centre, dengan keyword WhatsForm unik (contoh /wpj, /wsp)."},
+ shoot:[...SHOOT_STD,"Landmark kawasan yang orang kenal (5 s B-roll)","Pintu masuk centre + tangga/lif"],adname:"DDMMYY / SB6 / LOKASI [KAWASAN] / 30S"},
+
+{id:"sb7",code:"SB7",name:"Testimoni Lokasi: Tak Perlu Risau Lagi",kind:"iklan",fmt:"Talking head ibu",target:"TOFU/MOFU · WhatsForm",test:"Winning · CTR tertinggi TOFU",dur:30,
+ orig:{kw:"WSTP / WAT / WGT",ad:"WSTP testimoni 3 · (WAT) TESTIMONI · WGT testimoni 3",adid:"120245088269200618",len:"55–65 s",enrol:23,booking:9,cpe:"179–207",conv:"9–11%",lead:239,sp:4336,ctr:"2.1–2.95%",watch:"4–5 s",hook:"[📍PARENTS SETAPAK❗] \"Tak Perlu Risau Lagi, Anak Dah Boleh Baca!\" ✨"},
+ why:"Testimoni + lokasi + WhatsForm: kadar enrol 9–11%. Sama testimoni guna WhatsApp cuma 2–6%. Stok testimoni baru dari kau akan masuk di sini (consent bertulis).",
+ facts:{Bakat:"1 ibu sebenar (izin bertulis) + anak",Lokasi:"Depan centre (papan tanda nampak)",Prop:"Buku bacaan anak",Bunyi:"Mikrofon klip pada ibu, muzik sangat perlahan"},
+ shots:[
+  {t:[0,3],seg:"hook",who:"Ibu",scene:"street",loc:"Depan centre",cap:[["📍 PARENTS [KAWASAN]❗","y"],["\"TAK PERLU RISAU LAGI\"",""]],vis:"Ibu di depan papan tanda centre",say:"Tak perlu risau lagi…"},
+  {t:[3,12],seg:"body",who:"Ibu",scene:"street",loc:"Depan centre",cap:[["DULU…","y"],["",""]],vis:"Ibu cerita keadaan sebelum ni (ayat sendiri)",say:"Arahan: ibu cerita dengan ayat sendiri. Jangan sebut tempoh (\"dalam X sesi\").",inst:true},
+  {t:[12,20],seg:"body",who:"Ibu (VO)",scene:"class",loc:"Kelas (B-roll)",cap:[["1-TO-1","y"],["SECARA BERGILIR",""]],vis:"Anak dalam kelas, giliran 1-to-1",say:"…sekarang dia sendiri ambil buku."},
+  {t:[20,26],seg:"body",who:"Tiada",scene:"class",loc:"Rumah / kelas",cap:[["\"SERONOK TENGOK ANAK",""],["MAKIN YAKIN\"","y"]],vis:"Anak baca untuk ibu",say:"(muzik)"},
+  {t:[26,30],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir",cap:[["KELAS MEMBACA FIZIKAL","y"],["[KAWASAN]",""]],btn:true,logo:true,vis:"Alamat centre",say:K5}],
+ ad:{text:"[📍 PARENTS [KAWASAN]❗] \"Tak perlu risau lagi, anak dah boleh baca!\" ✨\n\n💬 \"[testimoni sebenar]\" – Puan [nama]\n\n"+BODY_STD+"\n\n📍 KELAS MEMBACA FIZIKAL [KAWASAN]\n\n"+K5,headline:"Kelas Membaca 1-to-1 Secara Bergilir",note:"Testimoni mesti benar, dengan izin bertulis. Potong apa-apa sebutan tempoh/janji hasil."},
+ shoot:["Borang izin bertulis ibu (testimoni + muka anak)",...SHOOT_STD,"Mikrofon klip, rakam 3–5 minit, pilih 10 s terbaik"],adname:"DDMMYY / SB7 / TESTI [KAWASAN] / 30S"},
+
+{id:"sb8",code:"SB8",name:"Momen Pertama: Baca Menu",kind:"iklan",fmt:"Momen harian (siri)",target:"Retargeting (MOFU)",test:"Winning · retargeting",dur:20,
+ orig:{kw:"MOI5 / WHI",ad:"050525 / (MOI5) · 080626 / 5 (WHI)",adid:"120223942436740618",len:"41 s",enrol:20,booking:6,cpe:"145 / 218",conv:"3.2% / 6.5%",lead:512,sp:3413,ctr:"2.78%",watch:"4 s",hook:"[MOMEN PALING SIMPLE, TAPI BERMAKNA❗] Anak Pandai Baca Menu – Rasa Usaha Selama Ni Berbaloi! 💖"},
+ why:"MOI5 RM145/enrol, CTR 2.78% (antara tertinggi). Momen kecil yang bermakna. Buat jadi siri satu momen satu video. Cadang uji guna WhatsForm sebab WhatsApp convert rendah.",
+ facts:{Bakat:"Keluarga sebenar (izin) – anak + ibu/ayah",Lokasi:"Kedai makan / pasar / jalan",Prop:"Menu kedai, papan tanda, label",Bunyi:"Suara anak membaca, bunyi kedai"},
+ shots:[
+  {t:[0,3],seg:"hook",who:"Anak",scene:"shop",loc:"Kedai makan",cap:[["MOMEN SIMPLE,",""],["TAPI BERMAKNA 💖","y"]],vis:"Anak tunjuk & baca menu kuat-kuat",say:"(suara anak baca menu)"},
+  {t:[3,8],seg:"body",who:"Ibu",scene:"shop",loc:"Kedai makan",cap:[["\"RASA USAHA SELAMA NI",""],["BERBALOI\"","y"]],vis:"Ibu terharu, pandang ayah",say:"Rasa usaha selama ni berbaloi."},
+  {t:[8,16],seg:"body",who:"VO",scene:"class",loc:"Kelas (flashback)",cap:[["1-TO-1","y"],["SECARA BERGILIR",""]],vis:"Anak dalam kelas Pantas Baca",say:"Langkah demi langkah, ikut kemampuan anak."},
+  {t:[16,20],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Logo",say:K5}],
+ ad:{text:"[MOMEN PALING SIMPLE, TAPI BERMAKNA❗] Anak pandai baca menu – rasa usaha selama ni berbaloi! 💖\n\n"+BODY_STD+"\n\n"+K5,headline:"Momen Kecil, Rasa Bermakna",note:"Siri seterusnya: baca papan tanda jalan · baca label susu · bacakan buku untuk adik · baca doa makan."},
+ shoot:["Izin bertulis keluarga",...SHOOT_STD.slice(0,1),"Menu / papan tanda sebenar","Reaksi ibu (3 take)"],adname:"DDMMYY / SB8 / MOMEN MENU / 20S"},
+
+{id:"sb9",code:"SB9",name:"Testimoni \"Saya Lega\"",kind:"iklan",fmt:"Talking head ibu + anak membaca",target:"Retargeting (MOFU)",test:"Winning · RM98–149/enrol",dur:22,
+ orig:{kw:"MOT8 / AMT10",ad:"191224/ (MOT8) TESTIMONI · 230524 / (AMT10) TESTIMONI recommend",adid:"120214038745590618",len:"60 s / 55 s",enrol:17,booking:8,cpe:"149 / 98",conv:"2.3% / 5.5%",lead:592,sp:2226,ctr:"2.59% / 1.70%",watch:"3 s",hook:"[BANYAK IMPROVEMENT❗] Darjah 1 Dah Boleh Kenal Huruf Dan Membaca, Saya Lega❗ · [MAK AYAH REKOMEN❗] Dulu Takut, Sekarang Tak Sabar Ke Sekolah"},
+ why:"Kos enrol antara terendah (AMT10 RM98, MOT8 RM149). Video asal 55–60 s tapi orang tonton 3 s, jadi potong ke 22 s dengan anak membaca di saat 0.",
+ facts:{Bakat:"Ibu sebenar (izin) + anak",Lokasi:"Rumah / depan centre",Prop:"Buku teks Darjah 1",Bunyi:"Mikrofon klip"},
+ shots:[
+  {t:[0,3],seg:"hook",who:"Anak",scene:"card",loc:"Rumah",card:"SA-YA SU-KA BA-CA",cap:[["\"BANYAK IMPROVEMENT.",""],["SAYA LEGA.\"","y"]],vis:"Anak Darjah 1 baca ayat lancar (klip terbaik)",say:"(suara anak membaca)"},
+  {t:[3,12],seg:"body",who:"Ibu",scene:"street",loc:"Depan centre",cap:[["– PARENT","y"],["",""]],vis:"Ibu cerita keadaan sebelum ni",say:"Arahan: ibu cerita dengan ayat sendiri. Tiada tempoh/janji hasil.",inst:true},
+  {t:[12,18],seg:"body",who:"VO",scene:"class",loc:"Kelas",cap:[["TANPA MENGEJA","y"],["SEJAK 1995",""]],vis:"Guru dan anak bergilir",say:"1-to-1 secara bergilir, tanpa mengeja."},
+  {t:[18,22],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Logo",say:K5}],
+ ad:{text:"[BANYAK IMPROVEMENT❗] \"Darjah 1 dah boleh kenal huruf dan membaca, saya lega\" – Parent\n\n"+BODY_STD+"\n\n"+K5,headline:"\"Saya Lega\" – Parent Pantas Baca"},
+ shoot:["Izin bertulis ibu",...SHOOT_STD],adname:"DDMMYY / SB9 / TESTI LEGA / 22S"},
+
+{id:"sb10",fiz:true,code:"SB10",name:"Homework Malam (W)",kind:"iklan",fmt:"Situasi rumah",target:"TOFU · WhatsApp (uji WhatsForm)",test:"Winning volume · W",dur:26,
+ orig:{kw:"W (WIN 5 / 3 / 17)",ad:"061125 WIN 5",adid:"120234404153340618",len:"46 s",enrol:44,booking:8,cpe:328,conv:"2.9%",lead:1510,sp:14435,ctr:"1.33%",watch:"3 s",hook:"[PARENTS❗ ANAK MASIH TAK BOLEH BUAT HOMEWORK SENDIRI] Sebab Tak Boleh Baca❗"},
+ why:"44 enrol (volume ke-4). Tapi kadar enrol cuma 2.9% sebab lead melalui WhatsApp. Hook asal \"anak + masalah\" berisiko kena polisi Meta, jadi diubah ke \"ramai ibu ayah cerita\". Umur sasaran 7–9.",
+ facts:{Bakat:"1 anak 7–9 tahun + ibu + guru",Lokasi:"Meja makan malam + kelas",Prop:"Buku latihan, lampu meja",Bunyi:"VO tenang"},
+ shots:[
+  {t:[0,3],seg:"hook",who:"Tiada",scene:"night",loc:"Meja makan, malam",cap:[["HOMEWORK JADI LAMBAT",""],["SETIAP MALAM?","y"]],vis:"Meja homework malam, anak termenung, ibu di sebelah",say:"(muzik)"},
+  {t:[3,8],seg:"body",who:"VO",scene:"night",loc:"Meja makan",cap:[["BUKAN SEBAB","y"],["MALAS",""]],vis:"Close-up jari anak atas buku, tak bergerak",say:"Selalunya bukan sebab malas. Bila bacaan belum lancar, homework pun jadi berat."},
+  {t:[8,16],seg:"body",who:"VO",scene:"class",loc:"Kelas",cap:[["1-TO-1","y"],["SECARA BERGILIR",""]],vis:"Guru beri giliran 1-to-1",say:"Pantas Baca bantu anak membaca tanpa mengeja, 1-to-1 secara bergilir, ikut kemampuan anak."},
+  {t:[16,22],seg:"body",who:"Tiada",scene:"night",loc:"Meja makan",cap:[["LEBIH YAKIN","y"],["BUAT SENDIRI 😍",""]],vis:"Anak sama buat homework sendiri, ibu senyum",say:"(muzik)"},
+  {t:[22,26],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Logo",say:K5}],
+ ad:{text:"[PARENTS❗] Ramai ibu ayah cerita: homework jadi lambat setiap malam 📚 bila bacaan masih tersekat-sekat\n\n"+BODY_STD+"\n\n"+K5,headline:"Kelas Membaca 1-to-1 Secara Bergilir",note:"Kekalkan mesej auto WhatsApp \"(W) Boleh saya tahu detail tentang program Pantas Baca?\". Uji juga versi WhatsForm dengan keyword unik."},
+ shoot:[...SHOOT_STD,"Lampu meja malam, buku latihan (tutup nama sekolah)"],adname:"DDMMYY / SB10 / HOMEWORK W / 26S"},
+
+{id:"sb11",fiz:true,code:"SB11",name:"Poster Lokasi",kind:"poster",fmt:"Poster imej (1080×1350)",target:"TOFU · WhatsForm/WhatsApp",test:"Winning · RM90–180/enrol",dur:0,
+ orig:{kw:"SEKSYEN7 / KAJANG / SELAYANG / STP / MSP",ad:"130826 / SEKSYEN7 – shahalam 6 · poster ads kajang 3 · poster selayang 5 · (STP) · (MSP) EP3",adid:"120247731483160618",len:"Poster",enrol:80,booking:15,cpe:"90–180",conv:"4.7–15%",lead:1032,sp:11538,ctr:"1.1–1.3%",watch:"–",hook:"💥 [SHAH ALAM SEKSYEN 7❗] ANAK DAH SEKOLAH TAPI MASIH TERSEKAT-SEKAT MEMBACA?"},
+ why:"Format paling murah ikut enrol. SEKSYEN7 RM90 (terendah dalam akaun), KAJANG RM128, SELAYANG RM154, STP RM167, MSP RM180. Untuk cawangan, poster yang bagus pun cukup.",
+ facts:{Atas:"📍 [KAWASAN]! Kelas Membaca Fizikal 1-to-1 Secara Bergilir (nama kawasan warna menonjol)",Tengah:"Foto kelas sebenar di centre tu: guru dan anak bergilir (consent)",Bawah:"✅ Tanpa mengeja ✅ Sejak 1995 ✅ Maks 8 orang sekelas",Footer:"Alamat ringkas · Slot terhad · logo"},
+ shots:[
+  {t:[0,1],seg:"hook",who:"Poster",scene:"street",loc:"Versi A · Shah Alam",cap:[["📍 SHAH ALAM","y"],["SEKSYEN 7❗",""]],vis:"Poster: tajuk lokasi + foto kelas",say:"(poster)"},
+  {t:[1,2],seg:"body",who:"Poster",scene:"class",loc:"Versi B · Kajang",cap:[["📍 KAJANG❗","y"],["KELAS MEMBACA FIZIKAL",""]],vis:"Poster: foto kelas Kajang",say:"(poster)"},
+  {t:[2,3],seg:"cta",who:"Poster",scene:"end",loc:"Butang",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Butang Contact us",say:"(poster)"}],
+ ad:{text:"[📍 [KAWASAN]❗] Anak dah sekolah tapi bacaan masih tersekat-sekat? 📚\n\n"+BODY_STD+"\n\n📍 KELAS MEMBACA FIZIKAL [KAWASAN]\n[alamat]\n\n"+K5,headline:"[KAWASAN]! Kelas Membaca 1-to-1 Secara Bergilir Kini Dibuka",note:"Copy asal guna \"50,000 kanak-kanak\", \"dijamin\", \"ribuan\": dibuang. Headline \"22 Sesi\" dibuang."},
+ shoot:["Foto kelas sebenar setiap centre (landscape + portrait)","Foto luar centre (papan tanda)","Izin bertulis ibu bapa","Satu poster setiap centre, keyword WhatsForm unik"],adname:"DDMMYY / SB11 / POSTER [KAWASAN]"},
+
+{id:"sb12",fiz:true,code:"SB12",name:"Keluar Gelap, Balik Gelap",kind:"iklan",fmt:"Talking head cikgu",target:"TOFU · WhatsForm",test:"Winning · tontonan tertinggi",dur:30,
+ orig:{kw:"FWR 1",ad:"020426 / FWR 1 / UP-tim 11",adid:"120240868793490618",len:"46 s",enrol:10,booking:2,cpe:295,conv:"6.5%",lead:154,sp:2947,ctr:"13.38%",watch:"14 s",hook:"[BAYANGKAN PARENTS 💥] keluar gelap, balik gelap 😔 anak masih tak kenal huruf⁉️ bukan tak nak ajar… tapi badan dah terlalu penat"},
+ why:"CTR 13.4%, purata tonton 14 s dan ThruPlay 35.7%: paling tinggi dalam akaun. 10 enrol pada RM295 (bawah purata). Sakit yang spesifik (ibu bapa bekerja, penat) buat orang berhenti scroll. Nota: tontonan tinggi tak semestinya enrol tinggi, jadi uji bersama hook lain.",
+ facts:{Bakat:"1 cikgu (pakaian kemas, mikrofon klip)",Lokasi:"Tepi jalan petang/malam + dalam kelas",Prop:"Kad suku kata besar",Bunyi:"Suara cikgu jelas, muzik lembut"},
+ variants:[
+  {key:"H1",label:"H1 · Asal (keluar gelap)",shots:[
+   {t:[0,2],seg:"hook",who:"Cikgu",scene:"road",loc:"Tepi jalan sesak, petang",cap:[["KELUAR GELAP,",""],["BALIK GELAP","y"]],vis:"Close-up cikgu, kereta bergerak perlahan di belakang",say:"Keluar gelap, balik pun gelap."},
+   {t:[2,4],seg:"hook",who:"Cikgu",scene:"road",loc:"Tepi jalan sesak",cap:[["BUKAN TAK NAK",""],["AJAR ANAK","y"]],vis:"Cikgu angguk perlahan",say:"Bukan tak nak ajar anak membaca…"},
+   {t:[4,6],seg:"hook",who:"Cikgu",scene:"road",loc:"Tepi jalan sesak",cap:[["BADAN DAH","y"],["TERLALU PENAT",""]],vis:"Cikgu senyum faham",say:"…tapi badan dah terlalu penat."}]},
+  {key:"H2",label:"H2 · Malam kerja sekolah",shots:[
+   {t:[0,2],seg:"hook",who:"Cikgu",scene:"night",loc:"Meja makan, malam",cap:[["PUKUL 9","y"],["MALAM",""]],vis:"Buku sekolah atas meja, lampu malam",say:"Pukul sembilan malam."},
+   {t:[2,4],seg:"hook",who:"Cikgu",scene:"night",loc:"Meja makan, malam",cap:[["KERJA SEKOLAH",""],["BELUM SIAP","y"]],vis:"Cikgu tunjuk buku latihan terbuka",say:"Kerja sekolah belum siap."},
+   {t:[4,6],seg:"hook",who:"Cikgu",scene:"night",loc:"Meja makan, malam",cap:[["BACA PUN",""],["TERSEKAT-SEKAT","y"]],vis:"Cikgu pandang kamera, tenang",say:"Baca satu ayat pun tersekat-sekat."}]}],
+ shots:[
+  {t:[6,12],seg:"body",who:"Cikgu",scene:"class",loc:"Dalam kelas",cap:[["ANDA BUKAN","y"],["SEORANG ❤️",""]],vis:"Medium shot cikgu dalam kelas",say:"Ramai ibu ayah lalui benda yang sama. Sebab tu kami ada kelas membaca fizikal."},
+  {t:[12,18],seg:"body",who:"Cikgu (VO)",scene:"card",loc:"Close-up kad",card:"BU · KU",cap:[["TANPA","y"],["MENGEJA",""]],vis:"Close-up kad, jari ikut suku kata, tangan anak sahaja",say:"Anak bunyikan, terus baca. Tak perlu mengeja."},
+  {t:[18,25],seg:"body",who:"Cikgu",scene:"class",loc:"Kelas, 2–3 murid",cap:[["1-TO-1","y"],["SECARA BERGILIR",""]],vis:"Cikgu duduk sebelah murid, dengar anak baca seorang demi seorang",say:"Setiap anak dapat giliran 1-to-1 secara bergilir, ikut kemampuan dia."},
+  {t:[25,30],seg:"cta",who:"Cikgu",scene:"end",loc:"Kad akhir",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Cikgu tunjuk ke bawah skrin, logo muncul",say:K5}],
+ ad:{text:"[BAYANGKAN PARENTS 💥] Keluar gelap, balik gelap 😔 Bukan tak nak ajar anak membaca… tapi badan dah terlalu penat.\n\n"+BODY_STD+"\n\n"+K5,headline:"Kelas Membaca Fizikal 1-to-1 Secara Bergilir"},
+ shoot:["H1 tepi jalan petang: 3 baris, 3 take setiap baris","H2 meja makan, lampu malam",...SHOOT_STD],adname:"DDMMYY / SB12-H1 / KELUAR GELAP / 30S"},
+
+{id:"sb13",fiz:true,code:"SB13",name:"Mula Awal, Lebih Selesa",kind:"iklan",fmt:"Situasi + kelas",target:"TOFU · WhatsForm",test:"Winning volume · 40 enrol",dur:28,
+ orig:{kw:"FWR 9",ad:"070426 / FWR 9 / KFTY DS 1 SEPT FULL fizikal",adid:"120241153300300618",len:"30 s",enrol:40,booking:8,cpe:358,conv:"5.5%",lead:723,sp:14326,ctr:"1.26%",watch:"3 s",hook:"[PARENTS WAJIB TAHU 💥] anak mula membaca terlalu lewat 😔 tunggu umur 7 tahun baru nak mula … bila masuk sekolah terus struggle ikut cikgu‼️"},
+ why:"40 enrol (volume ke-5), tapi kos RM358 (atas purata) dan kadar enrol 5.5%. Sudut \"mula awal\" bawa volume. Hook asal \"WAJIB TAHU\" bernada desak, jadi dilembutkan ke versi positif. Umur sasaran 5–6 tahun.",
+ facts:{Bakat:"1 anak 5–6 tahun + ibu + guru",Lokasi:"Rumah + kelas",Prop:"Buku cerita pendek, kad suku kata",Bunyi:"VO tenang"},
+ shots:[
+  {t:[0,3],seg:"hook",who:"Tiada",scene:"school",loc:"Rumah, anak 5 tahun",cap:[["NAK MULA MEMBACA,",""],["BILA SEBENARNYA? 📚","y"]],vis:"Anak 5 tahun belek buku cerita",say:"(muzik)"},
+  {t:[3,9],seg:"body",who:"VO",scene:"school",loc:"Rumah",cap:[["LAGI AWAL MULA,",""],["LAGI SELESA","y"]],vis:"Ibu duduk dengan anak, anak tunjuk huruf",say:"Ramai ibu ayah pilih mulakan awal, supaya anak lebih selesa bila masuk sekolah."},
+  {t:[9,18],seg:"body",who:"VO",scene:"class",loc:"Kelas",cap:[["SEAWAL","y"],["4 TAHUN 6 BULAN",""]],vis:"Guru beri giliran 1-to-1 kepada anak kecil",say:"Pantas Baca untuk kanak-kanak seawal 4 tahun 6 bulan. 1-to-1 secara bergilir, tanpa mengeja."},
+  {t:[18,24],seg:"body",who:"Tiada",scene:"class",loc:"Kelas",cap:[["IKUT KEMAMPUAN","y"],["ANAK",""]],vis:"Anak baca suku kata, guru senyum",say:"(muzik)"},
+  {t:[24,28],seg:"cta",who:"VO",scene:"end",loc:"Kad akhir",cap:[["SLOT TERHAD","y"],["TANYA SLOT",""]],btn:true,logo:true,vis:"Logo",say:K5}],
+ ad:{text:"[PARENTS 💥] Nak mula anak membaca, bila sebenarnya? 📚 Lagi awal mula, lagi selesa anak bila masuk sekolah.\n\n"+BODY_STD+"\n\n"+K5,headline:"Kelas Membaca Seawal 4 Tahun 6 Bulan",note:"Hook asal \"WAJIB TAHU… terus struggle\" dilembutkan (nada desak tak digalakkan)."},
+ shoot:[...SHOOT_STD,"Anak 5 tahun dengan buku cerita (consent)"],adname:"DDMMYY / SB13 / MULA AWAL / 28S"}
+];
+
+const BOARD="fiz";
+const SB=SB_ALL.filter(s=>BOARD==="all"||s.fiz);
+
+const WINS=[
+ {b:"Terangkan punca",s:"FWR 13 · 83 enrol · RM225",c:[["INI SEBAB KENAPA",""],["SEKOLAH TERASA SUSAH","y"]],sc:"night"},
+ {b:"Nada positif",s:"DIRECT WHATSFORM · 90 enrol",c:[["DULU MENANGIS.",""],["SEKARANG DIA AJAK","y"]],sc:"class"},
+ {b:"Nama kawasan",s:"SEKSYEN7 · RM90/enrol",c:[["📍 SHAH ALAM","y"],["SEKSYEN 7❗",""]],sc:"street"}];
+const LOSES=[
+ {b:"Bandingkan dengan kawan",s:"WFM 36 · RM3,532 / 1 enrol",c:[["KAWAN-KAWAN",""],["DAH LANCAR…","y"]],sc:"school"},
+ {b:"Desak / takut",s:"FWR 60/63/45 · RM590–890",c:[["PARENTS",""],["WAJIB RISAU 💥","y"]],sc:"night"},
+ {b:"Chat murah, 0 enrol",s:"WA 23 · RM5.90/chat · 0 enrol",c:[["DAH",""],["SURRENDER?","y"]],sc:"car"}];
+const GRP=[["Retargeting / Testimoni",196],["Lokasi / Cawangan",272],["Kelas Petang",331],["Testing 2 WhatsForm",335],["PCS 26",346],["WhatsApp TOFU (W, WA, TEST)",402],["Online",1001]];
+
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const secs=t=>`${t[0]}–${t[1]} s`;
+const SEGN={hook:"Hook",body:"Body",cta:"CTA"};
+const isPoster=sb=>sb.kind==="poster";
+
+function phone(s){
+  let inner=`<div class="scene s-${s.scene||"class"}"></div><div class="shade"></div><div class="loc">${esc(s.loc||"")}</div><div class="who">${esc(s.who||"")}</div>`;
+  if(s.card) inner+=`<div class="card2">${esc(s.card)}</div>`;
+  if(s.cap) inner+=`<div class="cap" ${s.card?'style="top:72%"':""}>${s.cap.filter(c=>c[0]).map(c=>`<span class="${c[1]}">${esc(c[0])}</span>`).join("<br>")}</div>`;
+  if(s.logo) inner+=`<div class="logo">MINDA OPTIMA · PANTAS BACA</div>`;
+  if(s.btn) inner+=`<div class="btn">Contact us</div>`;
+  if(s.say&&!s.inst&&!/^\(/.test(s.say)&&s.seg!=="cta") inner+=`<div class="sub">${esc(s.say)}</div>`;
+  return `<div class="phone" role="img" aria-label="${esc((s.cap||[]).map(c=>c[0]).join(" ")||s.vis)}">${inner}</div>`;
+}
+function shotCard(s,i,sb){
+  const lab=isPoster(sb)?"Versi":"Shot";
+  return `<div class="shot">${phone(s)}<div class="meta-shot"><div class="h">${lab} ${i}${isPoster(sb)?"":` <span class="muted">· ${secs(s.t)}</span>`}<span class="badge ${s.seg}">${SEGN[s.seg]}</span></div><div>${esc(s.vis)}</div>${s.say&&!/^\(/.test(s.say)?`<div class="say">${s.inst?esc(s.say):`“${esc(s.say)}”`}</div>`:""}</div></div>`;
+}
+function timeline(shots,dur){
+  const parts=[];shots.forEach(s=>{const l=parts[parts.length-1];if(l&&l.seg===s.seg)l.t[1]=s.t[1];else parts.push({seg:s.seg,t:[s.t[0],s.t[1]]});});
+  return `<div class="tl"><div class="row">${parts.map(p=>`<div class="seg ${p.seg}" style="flex:${p.t[1]-p.t[0]} 1 0">${SEGN[p.seg]} ${p.t[0]}–${p.t[1]}s</div>`).join("")}</div><div class="ticks"><span>0 s</span><span>${Math.round(dur/2)} s</span><span>${dur} s</span></div>
+  <div class="legend"><span><i style="background:var(--hook)"></i>Hook: tarik perhatian</span><span><i style="background:var(--body)"></i>Body: masalah → cara → bukti</span><span><i style="background:var(--cta)"></i>CTA: apa penonton buat</span></div></div>`;
+}
+function origPanel(sb){
+  const o=sb.orig;
+  return `<section><h2>Ad winning asal (untuk disahkan)</h2><div class="orig"><div class="panel"><span class="code">Keyword: ${esc(o.kw)}</span><b>${esc(o.ad)}</b>
+  <div class="kpi"><div><b>${o.enrol}</b><span>ENROL</span></div><div><b>${o.booking}</b><span>BOOKING (+TCE)</span></div><div><b>RM${esc(o.cpe)}</b><span>kos / enrol</span></div><div><b>${esc(o.conv)}</b><span>lead → enrol</span></div></div>
+  <span class="muted">Lead CC2 ${o.lead.toLocaleString()} · belanja RM${o.sp.toLocaleString()} · CTR ${esc(o.ctr)} · purata tonton ${esc(o.watch)} · panjang ${esc(o.len)}</span>
+  <a href="${AM(o.adid)}" target="_blank" rel="noopener">Buka ad ini dalam Ads Manager →</a></div>
+  <div class="panel"><b>Hook asal (primary text baris 1)</b><div class="hookorig">${esc(o.hook)}</div><div class="warn"><b>Nota:</b> video asal belum ditonton (server video Facebook disekat dalam sesi analisis). Storyboard di bawah dibina dari hook, copy, panjang video dan data tontonan, dan diselaraskan dengan peraturan brand. Sila semak dengan video asal.</div></div></div></section>`;
+}
+function adPreview(sb){
+  const first=(sb.variants?sb.variants[0].shots[0]:sb.shots[0]);
+  return `<section><div class="eyebrow">Teks iklan di Meta (versi patuh brand)</div><div class="adwrap"><div class="ad"><div class="hd"><div class="av">MO</div><div><b>Minda Optima</b><div class="muted" style="font-size:.75rem">Ditaja</div></div></div>
+  <div class="pt">${esc(sb.ad.text)}</div><div class="media s-${first.scene||"class"}"><span>${esc(first.cap?first.cap.map(c=>c[0]).join(" "):"")}</span></div>
+  <div class="ft"><div><span class="muted" style="font-size:.72rem">WHATSFORM.COM</span><b>${esc(sb.ad.headline)}</b></div><span class="cb">Contact us</span></div></div>
+  <div style="display:grid;gap:10px;align-content:start"><div><b>Primary text</b><div class="muted">Salin terus. Isi [KAWASAN]/[alamat] jika ada.</div></div><div><b>Headline</b><div>${esc(sb.ad.headline)}</div></div><div><b>Butang</b><div>Contact us</div></div><div><b>Pautan</b><div>WhatsForm dengan keyword unik (contoh whatsform.com/fwr13)</div></div>${sb.ad.note?`<div class="why">${esc(sb.ad.note)}</div>`:""}</div></div></section>`;
+}
+function checks(sb){
+  const key="mo2fchk-"+sb.id;let st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
+  return `<section><div class="eyebrow">Senarai semak hari rakam</div><div class="panel checks">${sb.shoot.map((x,i)=>`<label for="${sb.id}-c${i}"><input type="checkbox" id="${sb.id}-c${i}" data-key="${key}" data-i="${i}" ${st[i]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div><div class="eyebrow">Nama iklan</div><div class="name">${esc(sb.adname)}</div></section>`;
+}
+const scrText=s=>(s.cap?s.cap.map(c=>c[0]).filter(Boolean).join(" "):"")||s.card||"";
+function sayHtml(s){if(s.inst)return `<div class="s i">${esc(s.say)}</div>`;if(!s.say||/^\(/.test(s.say))return `<div class="s i">Tiada suara ${esc(s.say||"")}</div>`;return `<div class="s">“${esc(s.say)}”</div>`;}
+const lineHtml=s=>`<div class="ln"><div class="t">${secs(s.t)}</div><div class="c"><div class="w">${esc(s.who||"")}</div>${sayHtml(s)}${scrText(s)?`<div class="r"><b>Teks skrin:</b> ${esc(scrText(s))}</div>`:""}<div class="r"><b>Aksi:</b> ${esc(s.vis)}</div></div></div>`;
+const PURPOSE={hook:"Tarik perhatian dalam 3 saat pertama",body:"Masalah → cara → bukti",cta:"Beritahu penonton apa nak buat"};
+const rng=l=>`${Math.min(...l.map(x=>x.t[0]))}–${Math.max(...l.map(x=>x.t[1]))} s`;
+function scriptBlock(sb){
+  let b="";
+  if(sb.variants) b+=`<div class="blk hook"><div class="bh"><span class="n">HOOK</span><span class="rg">${rng(sb.variants[0].shots)}</span><span class="muted">${PURPOSE.hook}. Rakam semua versi; body dan CTA sama.</span></div>${sb.variants.map(v=>`<div class="vh">${esc(v.label)} · ${esc(v.shots[0].loc)}</div>${v.shots.map(lineHtml).join("")}`).join("")}</div>`;
+  ["hook","body","cta"].forEach(seg=>{const L=sb.shots.filter(x=>x.seg===seg);if(L.length)b+=`<div class="blk ${seg}"><div class="bh"><span class="n">${SEGN[seg].toUpperCase()}</span><span class="rg">${rng(L)}</span><span class="muted">${PURPOSE[seg]}</span></div>${L.map(lineHtml).join("")}</div>`;});
+  return `<section><div class="sechead"><h2>Skrip penuh</h2><button type="button" class="copy" data-sb="${sb.id}">Salin skrip</button></div><p class="muted" style="max-width:68ch"><b>Siapa</b> = orang yang bercakap. <b>“Ayat”</b> = apa yang disebut. <b>Teks skrin</b> = tulisan besar dalam video. <b>Aksi</b> = apa yang kamera rakam.</p><div class="script" id="script-${sb.id}">${b}</div></section>`;
+}
+function scriptPlain(sb){
+  const L=s=>{const say=s.inst?s.say:(!s.say||/^\(/.test(s.say))?`Tiada suara ${s.say||""}`:`"${s.say}"`;const t=scrText(s);return `[${secs(s.t)}] ${(s.who||"").toUpperCase()}: ${say}${t?`\n   Teks skrin: ${t}`:""}\n   Aksi: ${s.vis}`;};
+  let out=`${sb.code} · ${sb.name}${sb.dur?` (${sb.dur} s, 9:16)`:""}\n${sb.fmt} · ${sb.target}\n`;
+  if(sb.variants){out+=`\nHOOK (rakam semua versi)\n`;sb.variants.forEach(v=>{out+=`\n${v.label}\n`+v.shots.map(L).join("\n")+"\n";});}
+  ["hook","body","cta"].forEach(seg=>{const X=sb.shots.filter(x=>x.seg===seg);if(X.length)out+=`\n${seg.toUpperCase()} (${rng(X)})\n`+X.map(L).join("\n")+"\n";});
+  return out+`\nTEKS IKLAN\n${sb.ad.text}\nHeadline: ${sb.ad.headline}\nButang: Contact us\n`;
+}
+function viewSB(sb){
+  const i=SB.indexOf(sb),prev=SB[i-1],next=SB[i+1];
+  let h=`<div class="sbhead"><a class="back" href="#">← Semua storyboard</a><div class="eyebrow">${isPoster(sb)?"Poster":"Iklan video"} · ${esc(sb.test)}</div><h1>${sb.code} · ${esc(sb.name)}</h1>
+  <div class="pills"><span class="pill">${esc(sb.fmt)}</span><span class="pill">${esc(sb.target)}</span>${sb.dur?`<span class="pill">${sb.dur} s · 9:16</span>`:`<span class="pill">4:5 · 1080×1350</span>`}</div><div class="why"><b>Kenapa winning:</b> ${esc(sb.why)}</div></div>`;
+  h+=origPanel(sb);
+  h+=`<section><div class="facts">${Object.entries(sb.facts).map(([k,v])=>`<div class="fact"><b>${esc(k)}</b><span>${esc(v)}</span></div>`).join("")}</div></section>`;
+  if(!isPoster(sb)){
+    const all=(sb.variants?sb.variants[0].shots:[]).concat(sb.shots);
+    h+=scriptBlock(sb)+`<section><h2>Bar masa</h2>${timeline(all,sb.dur)}</section>`;
+    if(sb.variants){
+      h+=`<section><h2>Storyboard visual: hook</h2><p class="muted">Pilih hook untuk lihat 3 saat pertama.</p><div class="switch" role="group" aria-label="Pilih hook">${sb.variants.map((v,k)=>`<button type="button" data-v="${k}" aria-pressed="${k===0}">${esc(v.label)}</button>`).join("")}</div><div class="strip" id="hookstrip">${sb.variants[0].shots.map((s,k)=>shotCard(s,k+1,sb)).join("")}</div></section>`;
+      h+=`<section><h2>Storyboard visual: body + CTA</h2><div class="strip">${sb.shots.map((s,k)=>shotCard(s,k+2,sb)).join("")}</div></section>`;
+    } else h+=`<section><h2>Storyboard visual</h2><p class="muted">Skrol ke kanan. Teks dalam skrin = teks yang keluar dalam video.</p><div class="strip">${sb.shots.map((s,k)=>shotCard(s,k+1,sb)).join("")}</div></section>`;
+  } else h+=`<section><h2>Contoh versi poster</h2><div class="strip">${sb.shots.map((s,k)=>shotCard(s,k+1,sb)).join("")}</div></section>`;
+  h+=adPreview(sb)+checks(sb);
+  h+=`<div class="pager">${prev?`<a href="#${prev.id}">← ${prev.code} ${esc(prev.name)}</a>`:"<span></span>"}${next?`<a href="#${next.id}">${next.code} ${esc(next.name)} →</a>`:""}</div>`;
+  return h;
+}
+function bars(list){
+  const max=Math.max(...list.map(x=>x[1])),min=Math.min(...list.map(x=>x[1]));
+  return `<div class="bars">${list.map(([l,v])=>`<div class="bar"><span>${esc(l)}</span><div class="tr"><div class="fill${v===min?" best":""}" style="width:${(v/max*100).toFixed(1)}%"></div></div><span class="v">RM${v}</span></div>`).join("")}</div>`;
+}
+const tcard=(w,cls)=>`<div class="thumb ${cls} tcard"><div class="mini s-${w.sc}" style="border:3px solid var(--${cls==="w"?"win":"lose"})">${w.c.map(c=>`<span>${esc(c[0])}</span>`).join(" ")}</div><div style="display:grid;gap:2px"><b>${esc(w.b)}</b><span class="muted" style="font-size:.8rem">${esc(w.s)}</span></div></div>`;
+function viewHome(){
+  const card=sb=>{const f=sb.variants?sb.variants[0].shots[0]:sb.shots[0];
+    return `<a class="card" href="#${sb.id}"><div class="mini s-${f.scene||"class"}">${esc(f.cap?f.cap.map(c=>c[0]).join(" "):"")}</div><div style="display:grid;gap:3px"><span class="code">${sb.code} · ${esc(sb.orig.kw)}</span><h3>${esc(sb.name)}</h3><span class="meta">${sb.orig.enrol} enrol · RM${esc(sb.orig.cpe)}/enrol</span><span class="meta">${esc(sb.fmt)}${sb.dur?` · ${sb.dur} s`:""}</span></div></a>`;};
+  return `<div class="hero"><div class="eyebrow">Minda Optima 2 · Pantas Baca · ${BOARD==="all"?"KESELURUHAN (semua campaign)":"KELAS FIZIKAL SAHAJA"} · Jan–Nov 2026</div><h1>${BOARD==="all"?"Storyboard winning: keseluruhan":"Storyboard winning: kelas fizikal"}</h1>
+  <p class="muted" style="max-width:64ch">${SB.length} storyboard daripada ${BOARD==="all"?"31 keyword winning dalam MO2 (semua campaign, termasuk retargeting testimoni)":"23 keyword winning dalam campaign kelas fizikal MO2 (Testing 2 Fizikal, WINNING Fizikal, WhatsApp/WhatsForm Fizikal, Lokasi/cawangan). Retargeting, PCS dan online tidak dimasukkan"}.${BOARD==="all"?" Winning diukur ikut ENROL dalam CC2 (bukan kos chat Meta): 880 enrol, purata RM306/enrol.":" Winning diukur ikut ENROL dalam CC2: fizikal 874 enrol, purata RM302/enrol."} Klik mana-mana storyboard untuk lihat data ad asal, shot demi shot, skrip dan teks iklan.</p>
+  <div class="pills"><span class="pill ok">Wajib: 1-to-1 secara bergilir</span><span class="pill no">Jangan guna: "22 sesi", harga, bandingan kawan</span><span class="pill">Status: untuk disahkan, belum dirakam</span></div></div>
+  <section><div class="warn"><b>Penting:</b> video asal belum dapat ditonton (server video Facebook disekat dalam sesi analisis). Setiap storyboard ada link Ads Manager ke ad asal untuk disemak. Storyboard dibina dari hook, copy, panjang video dan data tontonan.</div></section>
+  <section><h2>Hook menentukan enrol</h2><p class="muted" style="max-width:65ch">Kebanyakan orang tonton iklan kita 3–6 saat. Hook yang terangkan punca, positif atau sebut kawasan bawa enrol. Hook yang desak, takut atau bandingkan anak gagal, walaupun chat murah.</p>
+  <div class="vs"><div class="col panel"><span class="lab w">✓ Buka macam ni</span><div class="thumbs">${WINS.map(w=>tcard(w,"w")).join("")}</div></div><div class="col panel"><span class="lab l">✕ Jangan buka macam ni</span><div class="thumbs">${LOSES.map(w=>tcard(w,"l")).join("")}</div></div></div></section>
+  <section><h2>Semua storyboard winning</h2><div class="eyebrow">Video</div><div class="grid">${SB.filter(s=>!isPoster(s)).map(card).join("")}</div><div class="eyebrow" style="margin-top:8px">Poster</div><div class="grid">${SB.filter(isPoster).map(card).join("")}</div></section>
+  <section><h2>Kos per enrol ikut kumpulan campaign</h2><div class="dur-grid"><div class="panel"><h3>RM per enrol (MO2, Jan–Nov 2026)</h3><p class="muted" style="font-size:.8rem;margin-bottom:10px">Lebih pendek = lebih murah. Hijau = paling murah.</p>${bars(GRP)}</div>
+  <div class="panel"><h3>WhatsForm lawan WhatsApp</h3><ul class="rules" style="margin-top:8px"><li>Chat WhatsApp murah (RM3–10) tapi cuma 2–5% jadi enrol.</li><li>WhatsForm RM15–25 setiap submit, 9–15% jadi enrol.</li><li>WA 23 nampak murah (RM5.90/chat) tapi 0 enrol.</li><li>Video winning dengan retention tertinggi: 30–43 s (FWR 8, FWR 12, DIRECT WHATSFORM).</li></ul></div></div></section>
+  <section><h2>Peraturan semua video</h2><div class="panel"><ul class="rules">
+  <li>Rakam 9:16. Eksport juga 4:5 untuk feed. Panjang 20–32 s.</li><li>Hook dalam 0–3 s, boleh difahami tanpa bunyi.</li><li>Wajib sebut atau papar "1-to-1 secara bergilir". Guna "kelas membaca fizikal", bukan "pusat tuisyen".</li>
+  <li>Tiada janji hasil atau tempoh ("22 sesi"). Guna "ikut kemampuan anak", "langkah demi langkah".</li><li>Tiada harga, tawaran atau sesi percuma. "Slot terhad" dibenarkan.</li><li>Tiada bandingan dengan kawan. Tiada statistik tanpa sumber. Tiada "anak anda + masalah".</li>
+  <li>Umur: minimum 4 tahun 6 bulan. Persediaan Tahun 1 = 5–7 tahun. Dah sekolah / homework = 7–9 tahun.</li><li>Keyword unik setiap kreatif, sama dalam nama ad dan link WhatsForm.</li><li>Kanak-kanak hanya dirakam dengan kebenaran bertulis ibu bapa.</li></ul></div></section>`;
+}
+function nav(cur){
+  const chip=(id,l)=>`<a class="chip" href="#${id}" ${cur===id?'aria-current="page"':""}>${l}</a>`;
+  document.getElementById("nav").innerHTML=chip("","Ringkasan")+`<span class="grp">Video</span>`+SB.filter(s=>!isPoster(s)).map(s=>chip(s.id,s.code)).join("")+`<span class="grp">Poster</span>`+SB.filter(isPoster).map(s=>chip(s.id,s.code)).join("");
+}
+function render(){
+  const id=(location.hash||"").replace("#",""),sb=SB.find(s=>s.id===id);
+  document.getElementById("app").innerHTML=sb?viewSB(sb):viewHome();nav(sb?sb.id:"");window.scrollTo(0,0);
+  if(sb&&sb.variants)document.querySelectorAll(".switch button").forEach(b=>b.addEventListener("click",()=>{const v=sb.variants[+b.dataset.v];document.getElementById("hookstrip").innerHTML=v.shots.map((s,k)=>shotCard(s,k+1,sb)).join("");document.querySelectorAll(".switch button").forEach(x=>x.setAttribute("aria-pressed",String(x===b)));}));
+}
+document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.dataset.key)return;try{const st=JSON.parse(localStorage.getItem(t.dataset.key)||"{}");st[t.dataset.i]=t.checked;localStorage.setItem(t.dataset.key,JSON.stringify(st));}catch(err){}});
+document.addEventListener("click",e=>{const b=e.target.closest(".copy");if(!b)return;const sb=SB.find(x=>x.id===b.dataset.sb);if(!sb)return;
+  const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Salin skrip"},2500);};
+  const fb=()=>{const el=document.getElementById("script-"+sb.id);const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);done("Dipilih: tekan Ctrl/⌘+C");};
+  try{navigator.clipboard.writeText(scriptPlain(sb)).then(()=>done("Disalin ✓"),fb);}catch(err){fb();}});
+window.addEventListener("hashchange",render);
+render();
+}
+</script>
