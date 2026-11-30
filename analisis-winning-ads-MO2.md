@@ -24,12 +24,13 @@
 
 | | Nilai |
 |---|---|
-| Belanja yang dapat dipadankan dengan CC2 | **RM255,167** (94%) |
-| Lead CC2 untuk keyword tu | 12,480 |
-| **ENROL** | **836** |
-| BOOKING | 220 |
-| **Kos satu enrol (purata)** | **RM305** |
-| Kadar lead → enrol | 6.7% |
+| Belanja yang dapat dipadankan dengan CC2 | **RM269,602** (99%) |
+| Lead CC2 untuk keyword tu | 13,990 |
+| **ENROL** | **880** |
+| BOOKING (termasuk BOOKING TCE) | 228 |
+| **Kos satu enrol (purata)** | **RM306** |
+| Kadar lead → enrol | 6.3% |
+| Status kosong dalam CC2 | Dikira **tak convert** |
 
 **5 perkara paling penting:**
 
@@ -63,9 +64,9 @@ Enrol dibahagikan ikut bahagian belanja setiap keyword.
 | PCS 26 | 6,573 | 331 | 19 | 9 | 346 | 5.7% |
 | Kelas Petang | 1,653 | 50 | 5 | 2 | 331 | 10.0% |
 | Online | 5,886 | 507 | 6 | 4 | 1,001 | 1.2% |
-| WhatsApp TOFU (WINNING/FIZIKAL/WA) | 21,316 | 320* | 9* | 2* | — | — |
+| WhatsApp TOFU (WIN = keyword **W**, FIZIKAL WA, TESTING) | 21,316 | 1,830 | 53 | 10 | 402 | 2.9% |
 
-\* **Tak lengkap.** WIN 5, WIN 3, WIN 17 dan TEST 17 (RM15.9k) belum dapat dipadankan dengan CC2 sebab keyword WhatsApp belum disahkan. Lihat bahagian 7.
+Keyword WIN 5 / 3 / 17 ialah **W**. Ni disahkan melalui mesej auto WhatsApp: "(W) Boleh saya tahu detail tentang program Pantas Baca?". TEST 17 / 33 / 6 tiada mesej auto dan tiada dalam CC2, jadi dikira **bottom keyword**.
 
 ### 2.2 Top winning keyword ikut KOS / ENROL (minimum 5 enrol)
 
@@ -94,11 +95,24 @@ Enrol dibahagikan ikut bahagian belanja setiap keyword.
 | 21 | FWR 12 | WhatsForm | 6,702 | 267 | 25 | **11** | 268 | 9.4% | SKB1 V1 |
 | 22 | **DIRECT WHATSFORM** | WhatsForm | 26,145 | 1,220 | **90** | **29** | 291 | 7.4% | kfty feb h19-4-b4 |
 
+**Kreatif winning untuk keyword yang dipakai banyak kreatif.** Dipilih ikut result Meta paling banyak:
+
+| Keyword | Bil kreatif | Kreatif winning |
+|---|---|---|
+| SSV | 16 | 120826 / SSV – UP-tim SHAH ALAM |
+| WKG | 16 | 280826 – (WKJ) – UP-Tim 11 kajang |
+| WSP | 15 | 110626 (WSP) – LOCATION KLTS 8 LATEST setapak |
+| WSG | 14 | 240626 (WSG) V9 EP / SA- 1 minit V2 latest Sri Gombak |
+| WMO | 5 | 050626 / testimoni 5 / WMO (TESTIMONI – improvement feedback) |
+| FWR 12 | 4 | 080426 / FWR 12 / SKB1 V1 fizikal |
+| FWR 8 / FWR 7 | 3 | KFTY DS 5 SEPT FULL / KFTY VH1 SEPT FULL |
+
 ### 2.3 Juara VOLUME (paling banyak enrol)
 
 | Keyword | ENROL | BOOKING | RM/enrol |
 |---|---|---|---|
 | DIRECT WHATSFORM | 90 | 29 | 291 |
+| **W** (WIN 5 / 3 / 17, WhatsApp) | 44 | 8 | 328 |
 | FWR 13 | 83 | 12 | 225 |
 | FWR 8 | 54 | 8 | 233 |
 | FWR 9 | 40 | 8 | 358 |
@@ -106,7 +120,29 @@ Enrol dibahagikan ikut bahagian belanja setiap keyword.
 | WSP | 30 | 6 | 214 |
 | WPJ | 29 | 2 | 103 |
 
-### 2.4 Boros: belanja tinggi, enrol rendah (patut stop atau baiki)
+### 2.4 BOTTOM KEYWORD
+
+**(a) Ad belanja tapi keyword tiada dalam CC2:** TEST 17 (RM1,438), TEST 33 (RM210), TEST 6 (RM126), FMO11, FMO12, FWR 94, WFM89, VPMT.
+
+**(b) Ad belanja tapi 0 enrol.** Ada 104 keyword. Yang belanja paling besar:
+
+| Keyword | Belanja | Lead | Ad |
+|---|---|---|---|
+| WFM 86 | 1,005 | 19 | H15-2-Body 2 Latest |
+| FWR 57 | 756 | 24 | W1 H6+B1C-kur |
+| MSV | 666 | 54 | (MSV) EP2 Maxim Sentul |
+| FWR 27 | 597 | 7 | AD+ W1 H3+B3A-kur |
+| WFM 91 | 562 | 15 | AOS-ads 11 repost |
+| WA 15 | 560 | 30 | H18-1-B1 latest |
+| WFM 95 | 537 | 11 | KFTY DS 3 SEPT FULL |
+| OLW / OLD / OEW / OEG (online) | 1,672 | 48 | Feedback online / kita pindah |
+| WFL4 | 494 | 16 | SA- Marketing core 3 |
+| VPPJ | 411 | 8 | Angle 3 Fomo Putrajaya |
+| **Siri WA 1–29 (Jun 2026, 23 keyword)** | 4,676 | 274 | Cuma **8 enrol** keseluruhan (WA 29: 3, WA 7: 2, WA 16/17/19: 1 setiap satu). Yang lain 0 enrol. RM585/enrol |
+
+⚠️ **Pembetulan laporan versi 1:** WA 23 ("Ibu bapa dah surrender?") nampak murah ikut kos chat (RM5.90), tapi **0 enrol** daripada 30 lead. Cadangan scale WA 23 dalam versi 1 **ditarik balik**.
+
+### 2.5 Boros: belanja tinggi, enrol rendah (patut stop atau baiki)
 
 | Keyword | Belanja | Lead | ENROL | RM/enrol | Catatan |
 |---|---|---|---|---|---|
@@ -127,13 +163,13 @@ Campaign online dibuang (ONLINE / KELAS ONLINE / ONL). Fizikal = **98% belanja M
 
 | | Fizikal |
 |---|---|
-| Keyword dipadankan | 187 |
-| Belanja | RM249,181 |
-| Lead CC2 | 11,962 |
-| **ENROL** | **830** |
-| BOOKING | 216 |
-| **RM/enrol** | **RM300** |
-| Lead→Enrol | 6.9% |
+| Keyword dipadankan | 188 |
+| Belanja | RM263,616 |
+| Lead CC2 | 13,472 |
+| **ENROL** | **874** |
+| BOOKING (+TCE) | 224 |
+| **RM/enrol** | **RM302** |
+| Lead→Enrol | 6.5% |
 
 Ranking fizikal **sama** dengan jadual 2.2 dan 2.3, sebab semua winning keyword ialah kelas fizikal.
 
@@ -360,9 +396,15 @@ Panjang ideal: **20–30 saat**.
 - **MO4 / MO5 tidak dimasukkan.** Akaun tu baru 1–2 bulan.
 - **Keyword:** ambil dari nama ad. Kalau tiada, dari adset. Kalau tiada lagi, dari hujung link WhatsForm.
 
+- **WIN 5 / 3 / 17 = W.** Disahkan melalui mesej auto WhatsApp.
+- **TEST 17 / 33 / 6:** tiada mesej auto dan tiada dalam CC2, jadi dikira **bottom**.
+- **Ejaan berbeza** (FWR 13 / FWR13 / FWR1 3) dikira keyword sama.
+- **Status kosong** dikira tak convert.
+- **"No keyword"** diabaikan.
+- **Satu keyword banyak kreatif:** kreatif yang result Meta paling banyak dikira winning.
+
 **Masih tinggal:**
-1. **Keyword WIN 5 / WIN 3 / WIN 17 / TEST 17 / TEST 33 / TEST 6** (WhatsApp, RM16k). Dalam CC2 ditulis apa? Mungkin **"W"** (1,510 lead, 44 enrol)?
-2. **Tab Sept 26:** header kolum H tertulis "COLUMN 8", bukan "STATUS". Aku anggap kolum tu masih status.
+1. **Tab Sept 26:** header kolum H tertulis "COLUMN 8". Aku anggap kolum tu masih status.
 
 Fail lain:
 - `storyboard-winning-MO2.md`: 13 storyboard untuk winning ads.

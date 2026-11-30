@@ -47,6 +47,7 @@
 | SB-11 | MOT8 / AMT10 | Video testimoni 55–60s (retargeting) | 11 / 6 | 6 / 2 | 149 / 98 | 2–6% | [BANYAK IMPROVEMENT❗] Saya Lega |
 | SB-12 | FWR 5 | Video 51s | 5 | 1 | 137 | 11.1% | [PARENTS SEDAR TAK] 27% murid tahun 1 ⚠️ |
 | SB-13 | SEKSYEN7 / KAJANG / SELAYANG / STP / MSP | Poster | 21 / 10 / 6 / 24 / 19 | — | **90–180** | 5–15% | [📍 KAWASAN❗] … |
+| SB-14 | **W** (WIN 5 / 3 / 17) | Video 46s, WhatsApp | **44** | 8 | 328 | 2.9% | [PARENTS❗ ANAK MASIH TAK BOLEH BUAT HOMEWORK SENDIRI] |
 
 ---
 
@@ -277,6 +278,41 @@ Slot terhad. Tekan butang di bawah untuk tanya slot.
 ```
 
 **Headline:** "[KAWASAN]! Kelas Membaca 1-to-1 Secara Bergilir Kini Dibuka" (ganti "22 Sesi")
+
+---
+
+## SB-14 · W (WIN 5 / WIN 3 / WIN 17): WhatsApp TOFU, juara volume
+
+**Data:** keyword W = 44 enrol · 8 booking · RM328/enrol · kadar enrol 2.9%
+**Kreatif winning:** WIN 5 (RM7,471, 762 chat, video 46s). Hook asal: "[PARENTS❗ ANAK MASIH TAK BOLEH BUAT HOMEWORK SENDIRI] Sebab Tak Boleh Baca❗"
+**Umur sasaran:** 7–9 tahun (dah sekolah)
+
+**Nota:**
+- Lead WhatsApp convert rendah (2.9%).
+- Kalau scale, uji versi yang sama guna **WhatsForm** (keyword unik dalam link), sebab WhatsForm convert 9–15%.
+- Kekalkan mesej auto "(W) Boleh saya tahu detail tentang program Pantas Baca?" supaya keyword sentiasa direkod.
+
+| Masa | Visual | Suara / VO | Teks skrin |
+|---|---|---|---|
+| 0–3s | Meja homework malam, anak termenung, ibu di sebelah | — | **Ramai ibu ayah cerita: homework jadi lambat setiap malam** |
+| 3–8s | Close-up jari anak atas buku, tak bergerak | VO: "Selalunya bukan sebab malas. Bila bacaan belum lancar, homework pun jadi berat." | — |
+| 8–16s | Kelas Pantas Baca: guru beri giliran 1-to-1 | VO: "Pantas Baca bantu anak membaca tanpa mengeja, 1-to-1 secara bergilir, ikut kemampuan anak." | 1-to-1 secara bergilir |
+| 16–22s | Anak yang sama buat homework sendiri, ibu senyum | — | Lebih yakin buat sendiri 😍 |
+| 22–26s | End card | VO: "Kelas membaca fizikal. Slot terhad." | 📲 WhatsApp / tanya slot |
+
+**Nota brand:** hook asal "Anak masih tak boleh buat homework" ialah sudut "anak + masalah", dan berisiko kena polisi Meta. Versi di atas guna "ramai ibu ayah cerita".
+
+---
+
+## ❌ Jangan buat storyboard / jangan ulang (bottom)
+
+| Keyword | Kenapa |
+|---|---|
+| WA 23 "Ibu bapa dah surrender?" | Chat murah (RM5.90) tapi **0 enrol** daripada 30 lead. Cadangan scale dalam versi 1 ditarik balik |
+| WFM 36 "kawan-kawan dah lancar" | RM3,532 untuk 1 enrol. Bandingkan anak dengan kawan |
+| FWR 60 / FWR 63 "Darjah 1, 2, 3 masih tak boleh membaca" / "Wajib risau" | RM590–890 setiap enrol. Nada takut |
+| FWR 45 "Tunggu apa lagi / 50,000 pelajar" | RM873 setiap enrol. Desak + dakwaan nombor |
+| TEST 17 / 33 / 6 | Tiada dalam CC2 (bottom) |
 
 ---
 
