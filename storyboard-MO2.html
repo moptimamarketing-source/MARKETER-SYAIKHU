@@ -215,6 +215,11 @@ table.tr td:first-child{white-space:nowrap;color:var(--muted);font-variant-numer
 table.tr td{overflow-wrap:anywhere}
 #nav{display:grid!important;gap:6px;justify-content:start}
 #nav .grp{align-self:center}
+.ilsvg{position:absolute;inset:0;width:100%;height:100%;display:block}
+.phone .ilshade{background:linear-gradient(rgba(0,0,0,.28),transparent 30%,transparent 62%,rgba(0,0,0,.5))}
+.phone .ilcap{top:20%}
+.mini.il{position:relative;overflow:hidden;padding:0}
+.ilmedia{position:relative;overflow:hidden}.ilmedia span{position:relative;z-index:1}
 </style>
 
 <nav class="nav" aria-label="Storyboard"><div class="in" id="nav"></div></nav>
@@ -393,10 +398,122 @@ const OLD=[
 
 const LINK={v1:["sb1",null],v2:["sb2",null],v3:["sb3",null],v4:["sb13",null],v5:["sb4",null],v6:["sb5","H2"],v7:["sb5","H1"]};
 const OSB=id=>OLD.find(x=>x.id===id);
+
+/* ---------- Ilustrasi automatik untuk setiap shot ---------- */
+const IL={skin:"#e9b98f",skin2:"#c98d63",navy:"#22325a",cream:"#efe3cf",pink:"#e7a1b6",grey:"#9aa3ad",blue:"#4a7fc1",teal:"#2f9c8f",yellow:"#ffd43b",orange:"#f08a24",wood:"#b98552",wood2:"#8e6236"};
+const ilEsc=t=>String(t).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+let ilId=0;
+function ilBg(sc){
+  const g=`g${ilId++}`;
+  const grad=(a,b)=>`<defs><linearGradient id="${g}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="90" height="160" fill="url(#${g})"/>`;
+  switch(sc){
+    case "night": return grad("#1d2a45","#2f4168")+`<rect x="56" y="14" width="24" height="30" rx="2" fill="#0f1830" stroke="#5a6d98" stroke-width="1.2"/><circle cx="72" cy="24" r="4.5" fill="#f6e7a8"/><circle cx="16" cy="40" r="16" fill="#ffd98a" opacity=".18"/><rect x="10" y="40" width="10" height="3" fill="#ffd98a"/><rect x="14" y="43" width="2" height="12" fill="#c9a86a"/><rect x="0" y="118" width="90" height="42" fill="#2f9c8f"/><rect x="0" y="114" width="90" height="8" rx="3" fill="#e9eef7"/><path d="M8 130h14M30 140h12M58 132h14" stroke="#ffffff" stroke-opacity=".35" stroke-width="2"/>`;
+    case "road": return grad("#f4b37a","#f7d9a8")+`<rect x="0" y="40" width="22" height="70" fill="#c7b6a0"/><rect x="24" y="52" width="18" height="58" fill="#a99a88"/><rect x="62" y="34" width="28" height="76" fill="#bda98f"/>${[0,1,2,3].map(i=>`<rect x="${66+(i%2)*10}" y="${42+Math.floor(i/2)*14}" width="6" height="8" fill="#fff3d6"/>`).join("")}<rect x="0" y="110" width="90" height="50" fill="#5c6370"/><path d="M0 134h90" stroke="#f2f2f2" stroke-dasharray="8 6" stroke-width="2"/><rect x="6" y="118" width="26" height="10" rx="4" fill="#c94b4b"/><circle cx="12" cy="129" r="3" fill="#222"/><circle cx="27" cy="129" r="3" fill="#222"/>`;
+    case "school": return grad("#9fd3f5","#dff1fb")+`<rect x="8" y="40" width="74" height="60" fill="#f1e2c6"/><path d="M4 42 45 22 86 42z" fill="#c9604a"/><rect x="38" y="70" width="14" height="30" fill="#7a5235"/>${[14,26,58,70].map(x=>`<rect x="${x}" y="52" width="8" height="9" fill="#7fb7dd"/>`).join("")}<rect x="0" y="100" width="90" height="60" fill="#8cc56b"/><rect x="0" y="104" width="90" height="4" fill="#6e6e6e"/>${[4,14,24,34,44,54,64,74,84].map(x=>`<rect x="${x}" y="96" width="2" height="16" fill="#6e6e6e"/>`).join("")}`;
+    case "street": return grad("#cfe6f7","#f5f0e6")+`<rect x="4" y="18" width="82" height="96" fill="#f3efe7"/><rect x="10" y="24" width="70" height="16" rx="3" fill="#fff" stroke="#e6dccb"/><circle cx="20" cy="32" r="5" fill="${IL.orange}"/><text x="28" y="35" font-size="7" font-weight="900" fill="#3c6dc9" font-family="Poppins,Arial">MINDA OPTIMA</text><rect x="14" y="46" width="62" height="52" fill="#bfe0f2" stroke="#9cb8c9"/><path d="M45 46v52" stroke="#9cb8c9"/><rect x="0" y="114" width="90" height="46" fill="#d7d0c4"/>`;
+    case "shop": return grad("#f6dcb0","#f2c98d")+`<rect x="12" y="14" width="66" height="40" rx="3" fill="#3b2a20"/><text x="45" y="26" text-anchor="middle" font-size="6" font-weight="800" fill="#ffd98a" font-family="Poppins,Arial">MENU</text>${[0,1,2].map(i=>`<rect x="18" y="${31+i*7}" width="${30-i*4}" height="2.5" fill="#f2e6cf"/><rect x="60" y="${31+i*7}" width="10" height="2.5" fill="#f2e6cf"/>`).join("")}<rect x="0" y="116" width="90" height="44" fill="#c98b4f"/><rect x="0" y="112" width="90" height="6" fill="#a36d3a"/>`;
+    case "car": return grad("#bfe3f7","#e8f5fc")+`<path d="M0 0h90v70c-20-8-70-8-90 0z" fill="#2c2f36" opacity=".9"/><path d="M8 8h74l-6 50H14z" fill="#bfe3f7"/><rect x="0" y="100" width="90" height="60" fill="#3a3f48"/><circle cx="66" cy="96" r="13" fill="none" stroke="#1d2026" stroke-width="5"/><rect x="0" y="122" width="90" height="38" fill="#565c66"/>`;
+    case "card": return grad("#c99a66","#a8784a")+`<path d="M0 30h90M0 70h90M0 112h90" stroke="#8e6236" stroke-opacity=".35" stroke-width="1.5"/>`;
+    case "end": return grad("#2f6fd1","#163a7a")+`<circle cx="45" cy="56" r="20" fill="#fff"/><path d="M33 52c8-4 16-4 24 0v14c-8-4-16-4-24 0z" fill="${IL.orange}"/><path d="M45 50v14" stroke="#fff" stroke-width="1.5"/><text x="45" y="92" text-anchor="middle" font-size="8" font-weight="900" fill="#fff" font-family="Poppins,Arial">PANTAS BACA</text>`;
+    default: return grad("#f6ecd2","#efdcb3")+`<rect x="12" y="12" width="66" height="32" rx="2" fill="#fff" stroke="#c9b48a" stroke-width="1.5"/><circle cx="8" cy="64" r="5" fill="#f4a261" opacity=".8"/><circle cx="82" cy="58" r="4" fill="#6cc3d5" opacity=".8"/><path d="M76 70l4-6 4 6z" fill="#8fd18f"/><rect x="0" y="118" width="90" height="42" fill="#d9b98a"/><rect x="0" y="112" width="90" height="8" fill="${IL.blue}"/>`;
+  }
+}
+function ilAdult(x,y,k,arm){
+  // k: cikgu | ibu | ayah | guru
+  const top={cikgu:IL.navy,ibu:IL.pink,ayah:"#3f7fbf",guru:"#7d6a8a"}[k]||IL.navy;
+  const hij={cikgu:IL.cream,ibu:"#f3c6d3",guru:"#b9bec6"}[k];
+  let s=`<g transform="translate(${x} ${y})">`;
+  s+=`<path d="M-15 62c0-22 7-30 15-30s15 8 15 30z" fill="${top}"/>`;
+  if(hij) s+=`<path d="M-11 6c0-10 5-15 11-15s11 5 11 15v22c-6 6-16 6-22 0z" fill="${hij}"/><path d="M-12 24c4 10 20 10 24 0l4 12h-32z" fill="${hij}"/>`;
+  s+=`<ellipse cx="0" cy="6" rx="7.5" ry="8.5" fill="${IL.skin}"/>`;
+  if(hij) s+=`<path d="M-8.5 2c1-8 16-8 17 0-3-5-14-5-17 0z" fill="${hij}"/>`;
+  else s+=`<path d="M-8 2c0-9 16-9 16 0-2-3-5-4-8-4s-6 1-8 4z" fill="#2b2420"/>`;
+  s+=`<circle cx="-2.8" cy="6" r=".9" fill="#2b2420"/><circle cx="2.8" cy="6" r=".9" fill="#2b2420"/><path d="M-2.2 10q2.2 2 4.4 0" stroke="#8a4b3a" stroke-width=".9" fill="none"/>`;
+  if(k==="cikgu"||k==="guru") s+=`<rect x="-5.5" y="4.3" width="4.6" height="3.4" rx="1" fill="none" stroke="#333" stroke-width=".6"/><rect x="0.9" y="4.3" width="4.6" height="3.4" rx="1" fill="none" stroke="#333" stroke-width=".6"/>`;
+  if(arm==="up") s+=`<path d="M12 40l10-20" stroke="${top}" stroke-width="6" stroke-linecap="round"/><circle cx="23" cy="18" r="3" fill="${IL.skin}"/>`;
+  else if(arm==="point") s+=`<path d="M12 42l12 4" stroke="${top}" stroke-width="6" stroke-linecap="round"/><circle cx="26" cy="46" r="3" fill="${IL.skin}"/>`;
+  else s+=`<path d="M-12 40l-2 16M12 40l2 16" stroke="${top}" stroke-width="6" stroke-linecap="round"/>`;
+  return s+`</g>`;
+}
+function ilChild(x,y,girl,shirt){
+  let s=`<g transform="translate(${x} ${y})">`;
+  s+=`<path d="M-10 44c0-15 4-20 10-20s10 5 10 20z" fill="${shirt||IL.yellow}"/>`;
+  s+=`<ellipse cx="0" cy="8" rx="7" ry="7.5" fill="${IL.skin}"/>`;
+  s+= girl?`<path d="M-7.5 6c0-10 15-10 15 0v6c-2-6-13-6-15 0z" fill="#3a2a22"/><circle cx="-7" cy="12" r="2.6" fill="#3a2a22"/><circle cx="7" cy="12" r="2.6" fill="#3a2a22"/>`:`<path d="M-7 5c0-8 14-8 14 0-3-2-11-2-14 0z" fill="#2b2420"/>`;
+  s+=`<circle cx="-2.5" cy="8.5" r=".85" fill="#2b2420"/><circle cx="2.5" cy="8.5" r=".85" fill="#2b2420"/><path d="M-2 12q2 2 4 0" stroke="#8a4b3a" stroke-width=".9" fill="none"/>`;
+  return s+`</g>`;
+}
+function ilCard(x,y,w,txt){
+  return `<g transform="translate(${x} ${y})"><rect x="${-w/2}" y="-11" width="${w}" height="22" rx="3" fill="#fff" stroke="#e1d3bd"/><text x="0" y="4" text-anchor="middle" font-size="${Math.min(9,w/ (String(txt).length*0.62+1))}" font-weight="900" fill="#1f3b7a" font-family="Poppins,Arial">${ilEsc(txt)}</text></g>`;
+}
+function ilProps(s,txt){
+  const v=(s.vis+" "+s.loc).toLowerCase();let p="";
+  if(/papan putih/.test(v)) p+=`<rect x="10" y="12" width="70" height="40" rx="2" fill="#fff" stroke="#9aa3ad" stroke-width="1.5"/><text x="45" y="30" text-anchor="middle" font-size="8" font-weight="900" fill="#2f6fd1" font-family="Poppins,Arial">EJA</text><text x="45" y="44" text-anchor="middle" font-size="8" font-weight="900" fill="#d64545" font-family="Poppins,Arial">BU · KU</text>`;
+  if(/kalendar/.test(v)) p+=`<g transform="translate(62 20)"><rect width="22" height="22" rx="2" fill="#fff" stroke="#c9b48a"/><rect width="22" height="7" fill="#d64545"/><text x="11" y="18" text-anchor="middle" font-size="8" font-weight="900" fill="#333" font-family="Poppins,Arial">JAN</text></g>`;
+  if(/beg/.test(v)) p+=`<g transform="translate(66 104)"><rect width="16" height="18" rx="4" fill="#3f7fbf"/><rect x="3" y="-4" width="10" height="6" rx="3" fill="none" stroke="#3f7fbf" stroke-width="2"/></g>`;
+  if(/mic/.test(v)) p+=`<g transform="translate(60 84)"><rect x="-1.5" y="0" width="3" height="14" fill="#222"/><circle cx="0" cy="-1" r="3.5" fill="#333"/></g>`;
+  if(/telefon|tablet|skrin mesej|notifikasi/.test(v)) p+=`<g transform="translate(58 82)"><rect width="16" height="28" rx="3" fill="#1d1f24"/><rect x="2" y="3" width="12" height="20" rx="1" fill="#9fd3f5"/><rect x="3" y="6" width="9" height="3" rx="1" fill="#fff"/><rect x="3" y="11" width="7" height="3" rx="1" fill="#e7f6d9"/></g>`;
+  if(/kerusi/.test(v)) p+=`<g transform="translate(62 100)"><rect width="18" height="4" fill="#e9eef7"/><rect x="0" y="-16" width="4" height="20" fill="#e9eef7"/><rect x="2" y="4" width="2" height="12" fill="#c7cfdc"/><rect x="14" y="4" width="2" height="12" fill="#c7cfdc"/></g>`;
+  if(/timer|jam detik/.test(v)) p+=`<g transform="translate(70 22)"><circle r="10" fill="#fff" stroke="#d64545" stroke-width="2"/><path d="M0 0V-6M0 0l4 3" stroke="#333" stroke-width="1.5"/></g>`;
+  if(/lampu isyarat/.test(v)) p+=`<g transform="translate(68 16)"><rect width="14" height="36" rx="4" fill="#2b2f36"/><circle cx="7" cy="8" r="4" fill="#e04b4b"/><circle cx="7" cy="18" r="4" fill="#f2c230"/><circle cx="7" cy="28" r="4" fill="#3cba6b"/></g>`;
+  if(/menu/.test(v)&&s.scene!=="shop") p+=`<rect x="56" y="80" width="22" height="28" rx="2" fill="#3b2a20"/>`;
+  if(/kotak/.test(v)) p+=`<g transform="translate(30 96)"><rect width="30" height="20" fill="${IL.orange}"/><path d="M0 0l6-6h30l-6 6z" fill="#f6a65a"/><text x="15" y="13" text-anchor="middle" font-size="5" font-weight="900" fill="#fff" font-family="Poppins,Arial">PANTAS BACA</text></g>`;
+  return p;
+}
+function ilWho(s){
+  const w=(s.who||"").toLowerCase(), v=(s.vis||"").toLowerCase();
+  return {
+    teach:/cikgu|guru|presenter/.test(w)||/\bguru\b|cikgu/.test(v),
+    senior:/guru senior/.test(w),
+    mom:/ibu|parent|ibu bapa/.test(w)||/\bibu\b/.test(v),
+    dad:/ayah/.test(w)||/\bayah\b/.test(v),
+    kid:/anak|murid|kanak/.test(w)||/\banak\b|murid|kanak|bayi/.test(v),
+    many:/ibu bapa|grid|3–4|kelas, 3|beberapa|murid lain|2–3/.test(w+" "+v),
+    hands:/tangan|close-up|top-down|tanpa wajah|jari/.test(v)||(w==="tiada"&&s.scene==="card"),
+    vo:/\(vo\)|^vo$/.test(w)
+  };
+}
+function illus(s){
+  ilId++;
+  const W=ilWho(s), v=(s.vis||"").toLowerCase();
+  const arm=/tuding|tunjuk|angkat|isyarat/.test(v)?(/angkat/.test(v)?"up":"point"):"";
+  const capAll=(s.cap||[]).map(c=>c[0]).join(" ");const cardTxt=/A-B-C|ABC/.test(capAll+" "+(s.vis||""))?"A · B · C":/EJA/.test(capAll)&&/BUNYI/.test(capAll)?"BU · KU":s.card||((s.cap||[]).map(c=>c[0]).join(" ").match(/[A-Z]{1,3} ?· ?[A-Z]{1,3}/)||[""])[0]||(/kad|buku|ayat/.test(v)?"BA · CA":"");
+  let out=ilBg(s.scene||"class");
+  out+=ilProps(s,cardTxt);
+  if(s.scene==="end"){ /* brand card only */ }
+  else if(s.scene==="card"||W.hands&&!W.teach){
+    // close-up: book/card + hands
+    out+=`<rect x="14" y="70" width="62" height="40" rx="3" fill="#fffdf6" stroke="#e1d3bd"/><path d="M45 70v40" stroke="#e1d3bd"/>`;
+    out+=ilCard(45,62,52,cardTxt||"BU · KU");
+    out+=`<path d="M58 112c4-14 10-18 14-14l-6 18z" fill="${IL.skin}"/><path d="M63 98l-6-14" stroke="${IL.skin}" stroke-width="4" stroke-linecap="round"/>`;
+    if(W.teach) out+=`<path d="M18 120c-2-12 4-18 10-14l-2 16z" fill="${IL.skin2}"/><path d="M24 104l10-18" stroke="#f2c230" stroke-width="2.5" stroke-linecap="round"/>`;
+  } else {
+    const adultK=W.senior?"guru":W.dad&&!W.teach?"ayah":W.mom&&!W.teach?"ibu":"cikgu";
+    const hasAdult=W.teach||W.mom||W.dad||W.vo&&!W.kid;
+    if(W.many&&s.scene!=="night"&&s.scene!=="car"){
+      out+=ilChild(18,92,true,"#f4a261")+ilChild(72,92,false,"#6cc3d5");
+    }
+    if(hasAdult&&W.kid){
+      out+=ilAdult(30,64,adultK,arm)+ilChild(64,86,/perempuan|girl|anak 5/.test(v),IL.yellow);
+      if(/kad|buku|baca/.test(v)) out+=ilCard(52,108,30,cardTxt||"BA · CA");
+    } else if(hasAdult){
+      out+=ilAdult(45,58,adultK,arm);
+      if(W.mom&&W.dad) out+=ilAdult(70,62,"ayah","");
+      if(/kad|buku/.test(v)&&!/papan putih/.test(v)) out+=ilCard(66,104,30,cardTxt||"BU · KU");
+    } else if(W.kid){
+      out+=ilChild(45,80,/perempuan|anak 5|girl/.test(v),IL.yellow);
+      if(/baca|buku|kad|menu|papan tanda/.test(v)) out+=ilCard(45,120,40,cardTxt||"BA · CA");
+    } else {
+      out+=/kerusi/.test(v)?"":`<g opacity=".9">${ilCard(45,90,46,cardTxt||"PANTAS BACA")}</g>`;
+    }
+  }
+  return `<svg class="ilsvg" viewBox="0 0 90 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${out}</svg>`;
+}
+
 function ophone(s){
-  let inner=`<div class="scene s-${s.scene||"class"}"></div><div class="shade"></div><div class="loc">${esc(s.loc||"")}</div><div class="who">${esc(s.who||"")}</div>`;
+  let inner=`${illus(s)}<div class="shade ilshade"></div><div class="loc">${esc(s.loc||"")}</div><div class="who">${esc(s.who||"")}</div>`;
   if(s.card) inner+=`<div class="card2">${esc(s.card)}</div>`;
-  if(s.cap) inner+=`<div class="cap" ${s.card?'style="top:72%"':""}>${s.cap.filter(c=>c[0]).map(c=>`<span class="${c[1]}">${esc(c[0])}</span>`).join("<br>")}</div>`;
+  if(s.cap) inner+=`<div class="cap ilcap">${s.cap.filter(c=>c[0]).map(c=>`<span class="${c[1]}">${esc(c[0])}</span>`).join("<br>")}</div>`;
   if(s.logo) inner+=`<div class="logo">MINDA OPTIMA · PANTAS BACA</div>`;
   if(s.btn) inner+=`<div class="btn">Contact us</div>`;
   if(s.say&&!s.inst&&!/^\(/.test(s.say)&&s.seg!=="cta") inner+=`<div class="sub">${esc(s.say)}</div>`;
@@ -467,7 +584,7 @@ const kwd=n=>n.code.replace("N","NB");
 const vOf=k=>V.find(v=>v.id===k);
 const NFOR=k=>N.filter(n=>n.src===k);
 const capLine=s=>(s.cap||[]).map(c=>c[0]).filter(Boolean).join(" ");
-const mini=s=>`<div class="mini s-${s.scene}" title="${esc(secs(s.t)+' · '+s.vis)}">${esc(capLine(s))}</div>`;
+const mini=s=>`<div class="mini il" title="${esc(secs(s.t)+' · '+s.vis)}">${illus(s)}</div>`;
 function segSummary(v){
   const segs=["hook","body","cta"].map(g=>{const L=v.shots.filter(s=>s.seg===g);if(!L.length)return null;return {g,t:[L[0].t[0],L[L.length-1].t[1]],n:L.length,fl:L.filter(s=>s.fl.length).length,ex:L.map(s=>s.say).join(" ")};}).filter(Boolean);
   const proof=v.shots.filter(s=>/Anak/.test(s.who)).length, guru=v.shots.filter(s=>/Cikgu|Presenter/.test(s.who)).length;
@@ -502,7 +619,7 @@ function viewN(n){
   h+=`<section><div class="facts">${Object.entries(n.facts).map(([k,x])=>`<div class="fact"><b>${esc(k)}</b><span>${esc(x)}</span></div>`).join("")}</div></section>`;
   h+=`<section><h2>Storyboard visual</h2><p class="muted">Skrol ke kanan. Teks dalam skrin = teks yang keluar dalam video.</p><div class="strip">${n.sh.map((s,k)=>oshot(s,k+1)).join("")}</div>${timeline(n.sh,n.dur)}</section>`;
   h+=`<section><div class="sechead"><h2>Skrip penuh</h2><button type="button" class="copy" data-n="${n.id}">Salin skrip + teks iklan</button></div><div class="panel scroll"><table class="tr" id="script-${n.id}">${n.sh.map(s=>`<tr><td>${secs(s.t)}</td><td><b>${esc(s.who)}</b> · ${SEGN[s.seg]}<br>${/^\(/.test(s.say)?`<span class="muted">Tiada suara ${esc(s.say)}</span>`:s.inst?`<i>${esc(s.say)}</i>`:`“${esc(s.say)}”`}${capLine(s)?`<br><span class="muted">Teks skrin: ${esc(capLine(s))}</span>`:""}<br><span class="muted">Lokasi: ${esc(s.loc)} · Aksi: ${esc(s.vis)}</span></td></tr>`).join("")}</table></div></section>`;
-  h+=`<section><div class="eyebrow">Teks iklan di Meta</div><div class="adwrap"><div class="ad"><div class="hd"><div class="av">MO</div><div><b>Minda Optima</b><div class="muted" style="font-size:.75rem">Ditaja</div></div></div><div class="pt">${esc(nAd(n))}</div><div class="media s-${n.sh[0].scene}"><span>${esc(capLine(n.sh[0]))}</span></div><div class="ft"><div><span class="muted" style="font-size:.72rem">WHATSFORM.COM</span><b>${esc(n.headline)}</b></div><span class="cb">Contact us</span></div></div>
+  h+=`<section><div class="eyebrow">Teks iklan di Meta</div><div class="adwrap"><div class="ad"><div class="hd"><div class="av">MO</div><div><b>Minda Optima</b><div class="muted" style="font-size:.75rem">Ditaja</div></div></div><div class="pt">${esc(nAd(n))}</div><div class="media ilmedia">${illus(n.sh[0])}<span>${esc(capLine(n.sh[0]))}</span></div><div class="ft"><div><span class="muted" style="font-size:.72rem">WHATSFORM.COM</span><b>${esc(n.headline)}</b></div><span class="cb">Contact us</span></div></div>
   <div style="display:grid;gap:10px;align-content:start"><div><b>Headline</b><div>${esc(n.headline)}</div></div><div><b>Butang</b><div>Contact us</div></div><div><b>Keyword cadangan</b><div><code>${kwd(n)}</code> · whatsform.com/${kwd(n).toLowerCase()} (sama dalam nama ad dan link)</div></div><div class="why">Semak brand: ✓ 1-to-1 secara bergilir · ✓ tiada "22 hari" / tempoh · ✓ tiada harga/tawaran · ✓ tiada 50,000/ribuan · ✓ tiada bandingan kawan</div></div></div></section>`;
   const key="nbchk-"+n.id;let st={};try{st=JSON.parse(localStorage.getItem(key)||"{}")}catch(e){}
   h+=`<section><div class="eyebrow">Senarai semak hari rakam</div><div class="panel checks">${n.shoot.concat(["Borang izin ibu bapa untuk setiap kanak-kanak","Rakam 9:16, eksport juga 4:5"]).map((x,k)=>`<label for="${n.id}-c${k}"><input type="checkbox" id="${n.id}-c${k}" data-key="${key}" data-i="${k}" ${st[k]?"checked":""}><span>${esc(x)}</span></label>`).join("")}</div><div class="eyebrow">Nama iklan</div><div class="name">DDMMYY / ${kwd(n)} / ${esc(n.name.toUpperCase())} / ${n.dur}S</div></section>`;
