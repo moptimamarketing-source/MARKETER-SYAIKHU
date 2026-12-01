@@ -1,0 +1,13 @@
+{
+  "name": "marketer-syaikhu-dashboard",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Dashboard monitoring lead Minda Optima - baca terus dari Google Sheet, dideploy di Cloudflare Pages.",
+  "scripts": {
+    "dev": "wrangler pages dev public",
+    "deploy": "wrangler pages deploy public"
+  },
+  "devDependencies": {
+    "wrangler": "^3.90.0"
+  }
+}

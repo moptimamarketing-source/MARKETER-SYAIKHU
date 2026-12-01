@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ms">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard Monitoring Lead - Minda Optima</title>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Dashboard Monitoring Lead</h1>
+    <p class="subtitle">Minda Optima &middot; Bulan: <span id="bulan">-</span></p>
+  </header>
+
+  <main>
+    <section class="kpi-grid" id="kpi-grid">
+      <div class="kpi-card kpi-blue">
+        <div class="kpi-label">Lead Borang</div>
+        <div class="kpi-value" id="kpi-lead-borang">-</div>
+      </div>
+      <div class="kpi-card kpi-red">
+        <div class="kpi-label">Bocor (Timsel Tak Dapat)</div>
+        <div class="kpi-value" id="kpi-bocor">-</div>
+      </div>
+      <div class="kpi-card kpi-orange">
+        <div class="kpi-label">% Bocor</div>
+        <div class="kpi-value" id="kpi-pct-bocor">-</div>
+      </div>
+      <div class="kpi-card kpi-grey">
+        <div class="kpi-label">Keyword Baru</div>
+        <div class="kpi-value" id="kpi-keyword-baru">-</div>
+      </div>
+    </section>
+
+    <section class="chart-grid">
+      <div class="chart-card">
+        <h2>Lead ikut Cawangan</h2>
+        <canvas id="chart-cawangan"></canvas>
+      </div>
+      <div class="chart-card">
+        <h2>Lead ikut Keyword</h2>
+        <canvas id="chart-keyword"></canvas>
+      </div>
+    </section>
+
+    <section class="chart-card chart-wide">
+      <h2>Trend Bulanan: Lead Borang vs Bocor</h2>
+      <canvas id="chart-trend"></canvas>
+    </section>
+
+    <section class="list-card">
+      <h2>Senarai 1: Borang ada, Timsel tak dapat</h2>
+      <p class="hint">Nombor telefon disembunyikan sebahagian demi privasi.</p>
+      <div class="table-wrap">
+        <table id="table-s1">
+          <thead>
+            <tr><th>Tarikh masa</th><th>Keyword</th><th>No telefon</th><th>Umur anak</th><th>Cawangan</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="list-card">
+      <h2>Senarai 2: Timsel ada, borang tak catat</h2>
+      <p class="hint">Nombor telefon disembunyikan sebahagian demi privasi.</p>
+      <div class="table-wrap">
+        <table id="table-s2">
+          <thead>
+            <tr><th>Tarikh</th><th>Keyword</th><th>No telefon</th><th>Cawangan</th><th>Status sales</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="links">
+      <p id="status">Memuatkan data...</p>
+      <p>
+        <a id="link-sheet" href="#" target="_blank" rel="noopener">Buka Google Sheet (FORM LEADS)</a>
+        &middot;
+        <a id="link-sheet-dashboard" href="#" target="_blank" rel="noopener">Buka tab DASHBOARD dalam Sheet</a>
+      </p>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+:root {
+  --navy: #1f3864;
+  --red: #cc0000;
+  --orange: #e69138;
+  --grey: #666;
+  --bg: #f4f6fb;
+  --card-bg: #ffffff;
+  --border: #dfe3ec;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: #1a1a1a;
+}
+
+.topbar {
+  background: var(--navy);
+  color: #fff;
+  padding: 20px 24px;
+}
+
+.topbar h1 { margin: 0; font-size: 22px; }
+.subtitle { margin: 4px 0 0; opacity: 0.85; font-size: 14px; }
+
+main {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.kpi-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.kpi-label { font-size: 13px; color: var(--grey); margin-bottom: 6px; }
+.kpi-value { font-size: 28px; font-weight: bold; }
+
+.kpi-blue .kpi-value { color: var(--navy); }
+.kpi-red .kpi-value { color: var(--red); }
+.kpi-orange .kpi-value { color: var(--orange); }
+.kpi-grey .kpi-value { color: #333; }
+
+.chart-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 14px;
+  margin-bottom: 14px;
+}
+
+.chart-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.chart-card h2 { margin: 0 0 10px; font-size: 16px; color: var(--navy); }
+.chart-wide canvas { max-height: 320px; }
+
+.list-card {
+  background: var(--card-bg);
+  border-radius: 10px;
+  padding: 16px;
+  border: 1px solid var(--border);
+  margin-bottom: 14px;
+}
+
+.list-card h2 { margin: 0 0 4px; font-size: 16px; color: var(--navy); }
+.hint { margin: 0 0 10px; font-size: 12px; color: var(--grey); }
+
+.table-wrap { max-height: 320px; overflow: auto; }
+
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+thead th { position: sticky; top: 0; background: #f0f2f8; }
+
+.links { text-align: center; font-size: 13px; color: var(--grey); margin-top: 20px; }
+.links a { color: var(--navy); }
