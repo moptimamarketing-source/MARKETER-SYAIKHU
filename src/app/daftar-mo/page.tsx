@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import Image from "next/image";
 import { Fredoka } from "next/font/google";
 import { BRANCHES } from "@/lib/branches";
 import { CLASS_LANGUAGES } from "@/lib/registration-schema-mo";
@@ -133,8 +134,8 @@ export default function DaftarMoPage() {
             Daftar Kelas Membaca Minda Optima Sekarang!
           </h1>
           <p className="dmHeroCopy">
-            Sejak 1995, kami mengamalkan <strong>Teknik Artikulasi</strong> untuk
-            membantu anak anda mula membaca <strong>seawal 22 hari</strong>.
+            Sejak 1995, Minda Optima mengamalkan <strong>Teknik Artikulasi</strong> yang
+            terbukti membantu beribu-ribu anak celik membaca dengan penuh keyakinan.
           </p>
 
           <div className="dmStats">
@@ -143,8 +144,8 @@ export default function DaftarMoPage() {
               <div className="dmStatValue">1995</div>
             </div>
             <div>
-              <div className="dmStatLabel">Mula Baca</div>
-              <div className="dmStatValue">Seawal 22 hari</div>
+              <div className="dmStatLabel">Kaedah</div>
+              <div className="dmStatValue">Teknik Artikulasi</div>
             </div>
             <div>
               <div className="dmStatLabel">Cawangan</div>
@@ -159,25 +160,15 @@ export default function DaftarMoPage() {
       </div>
 
       <div className={`dmCardWrap dmSidePad`}>
-        <div className="dmProgramCard">
-          <div className={`dmBanner ${fredoka.className}`}>
-            <span>Kad Program</span>
-            <span>Membaca</span>
-          </div>
-          <div className="dmBody">
-            <div className="dmBaca">
-              <span className={`dmBaBlock ${fredoka.className}`}>ba</span>
-              <span className={`dmCaBlock ${fredoka.className}`}>ca</span>
-            </div>
-            <div className="dmKicker">Teknik Artikulasi</div>
-            <div className={`dmDays ${fredoka.className}`}>Bacaan seawal</div>
-            <div className={`dmDays dmTeal ${fredoka.className}`}>22 hari</div>
-            <div className="dmMetaRow">
-              <span>Bersemuka + Online</span>
-              <span>17 cawangan</span>
-            </div>
-            <div className="dmRingDeco" />
-          </div>
+        <div className="dmProgramCard dmProgramCardImg">
+          <Image
+            src="/minda-optima-banner.webp"
+            alt="Selamat datang ke Minda Optima"
+            width={1760}
+            height={893}
+            className="dmBannerImg"
+            priority
+          />
         </div>
       </div>
 
