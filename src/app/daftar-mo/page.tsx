@@ -123,8 +123,8 @@ export default function DaftarMoPage() {
             <Image
               src="/minda-optima-logo.webp"
               alt="Minda Optima"
-              width={56}
-              height={56}
+              width={96}
+              height={96}
               className="dmBrandLogo"
               priority
             />
