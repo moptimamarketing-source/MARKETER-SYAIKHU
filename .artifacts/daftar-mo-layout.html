@@ -91,6 +91,15 @@ button.submit:hover { filter: brightness(.95); }
   text-decoration: none; border-radius: .5rem; padding: .65rem 1.1rem; font-size: .9rem;
 }
 
+.video-box {
+  display: flex; align-items: center; gap: .6rem;
+  width: 100%; padding: .9rem 1rem;
+  border-radius: .5rem;
+  background: #111827; color: #fff;
+  text-decoration: none; font-size: .9rem; font-weight: 500;
+}
+.video-box .play { font-size: 1rem; }
+
 .dev-note {
   margin-top: 1rem;
   font-size: .78rem;
@@ -106,6 +115,13 @@ button.submit:hover { filter: brightness(.95); }
         <h1>Daftar Kelas Membaca Minda Optima Sekarang!</h1>
         <p class="intro">Sejak 1995, kami mengamalkan <strong>Teknik Artikulasi</strong> untuk membantu anak anda mula membaca <strong>seawal 22 hari</strong>.</p>
       </div>
+
+      <div style="display:flex;flex-direction:column;gap:.6rem">
+        <a class="video-box" href="https://www.youtube.com/watch?v=g2EV4_4sNT0" target="_blank" rel="noopener noreferrer"><span class="play">▶</span><span>Video testimoni 1</span></a>
+        <a class="video-box" href="https://www.youtube.com/watch?v=Y5BXWtewBB0" target="_blank" rel="noopener noreferrer"><span class="play">▶</span><span>Video testimoni 2</span></a>
+        <a class="video-box" href="https://www.youtube.com/watch?v=HMdVfIsjZEc" target="_blank" rel="noopener noreferrer"><span class="play">▶</span><span>Video testimoni 3</span></a>
+      </div>
+      <p class="dev-note" style="margin-top:-.5rem">Dalam code sebenar, video dibenam terus (iframe) — viewer artifact ini sekat embed/imej luar, jadi di sini cuma link.</p>
 
       <div>
         <span class="field-label">Cawangan<span class="req"> *</span></span>

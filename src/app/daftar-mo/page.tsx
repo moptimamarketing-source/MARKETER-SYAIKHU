@@ -5,6 +5,9 @@ import { BRANCHES } from "@/lib/branches";
 import { CLASS_LANGUAGES } from "@/lib/registration-schema-mo";
 import { buildWhatsappLink } from "@/lib/whatsapp";
 
+// Testimonial videos from the reference lead form (whatsform.com/fmo11)
+const TESTIMONIAL_VIDEO_IDS = ["g2EV4_4sNT0", "Y5BXWtewBB0", "HMdVfIsjZEc"];
+
 type Status = "idle" | "submitting" | "success" | "error";
 
 export default function DaftarMoPage() {
@@ -118,6 +121,20 @@ export default function DaftarMoPage() {
             Sejak 1995, kami mengamalkan <strong>Teknik Artikulasi</strong>{" "}
             untuk membantu anak anda mula membaca <strong>seawal 22 hari</strong>.
           </p>
+        </div>
+
+        <div className="space-y-3">
+          {TESTIMONIAL_VIDEO_IDS.map((id) => (
+            <div key={id} className="aspect-video w-full overflow-hidden rounded-lg">
+              <iframe
+                src={`https://www.youtube.com/embed/${id}`}
+                title="Testimoni Minda Optima"
+                className="h-full w-full"
+                allow="encrypted-media; fullscreen"
+                referrerPolicy="strict-origin-when-cross-origin"
+              />
+            </div>
+          ))}
         </div>
 
         {/* honeypot field, hidden from real users */}
