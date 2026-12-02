@@ -735,7 +735,8 @@ details.more textarea{margin-top:8px}
   var CONFIG = {
     mode: 'draft',            // 'draft' = tunjuk placeholder. 'publish' = sembunyikan semua nota dalaman dan bahagian kosong
     previewBar: true,         // false pada versi terbit
-    waNumber: '',             // [PERLU DISEDIAKAN] cth. '60123456789'
+    waNumber: '60125426056',  // nombor WhatsApp pasukan (format wa.me, tanpa + dan ruang)
+    waDisplay: '+6012 542 6056',
     logo: '',                 // [PERLU DISEDIAKAN] URL fail logo rasmi
     privacyUrl: '',
     branches: {
@@ -1083,7 +1084,7 @@ details.more textarea{margin-top:8px}
   var pv = $('#pvBranch'); if(pv) pv.addEventListener('change', function(){ state.classEdit = false; applyBranch(pv.value); });
 
   /* ---------- Mula ---------- */
-  if(CONFIG.waNumber){ var fw = $('#footWa'); fw.className = ''; fw.textContent = 'WhatsApp: +' + CONFIG.waNumber; }
+  if(CONFIG.waNumber){ var fw = $('#footWa'); fw.className = ''; fw.textContent = 'WhatsApp: ' + (CONFIG.waDisplay || ('+' + CONFIG.waNumber)); }
   applyLogo(); applyPhotos(); renderTesti(); renderPkgs();
   applyVariant(state.variant); applyBranch(state.branch);
   applyMode(state.mode);
