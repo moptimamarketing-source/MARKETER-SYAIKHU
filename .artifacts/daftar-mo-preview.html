@@ -4,198 +4,345 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Borang Lead Minda Optima — Preview</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #f8fafc;
-  --surface: #ffffff;
-  --border: #e5e7eb;
-  --ink: #171717;
-  --muted: #6b7280;
-  --hint: #9ca3af;
-  --accent: #10b981;
-  --whatsapp: #25D366;
-  --danger: #dc2626;
-}
 * { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
-
-.page { max-width: 560px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
-
-form {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: .75rem;
-  box-shadow: 0 1px 2px rgba(0,0,0,.04);
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  gap: 1.25rem;
-}
-
-h1 { font-size: 1.25rem; font-weight: 700; margin: 0; }
-.intro { font-size: .875rem; color: var(--muted); margin: .25rem 0 0; }
-
-.field-label { display: block; font-size: .875rem; font-weight: 500; color: #374151; }
-.req { color: var(--danger); }
-.hint { display: block; font-size: .75rem; color: var(--hint); margin-top: .1rem; }
-
-.radio-group { display: flex; flex-direction: column; gap: .4rem; }
-.radio-row { display: flex; align-items: center; gap: .5rem; font-size: .875rem; color: #374151; }
-.radio-row input { accent-color: var(--accent); }
-
-.input {
-  width: 100%;
-  border-radius: .5rem;
-  border: 1px solid #d1d5db;
-  padding: .5rem .75rem;
-  font-size: .95rem;
-  background: #fff;
-  color: var(--ink);
-  margin-top: .3rem;
-}
-.input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
-
-button.submit {
-  width: 100%;
-  font: inherit; font-weight: 500;
-  background: var(--whatsapp);
-  color: #fff;
-  border: 0;
-  border-radius: .5rem;
-  padding: .65rem 1rem;
-  cursor: pointer;
-}
-button.submit:hover { filter: brightness(.95); }
-
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+.fredoka { font-family: "Fredoka", Arial, Helvetica, sans-serif; }
 [hidden] { display: none !important; }
 
-.success-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: .75rem;
-  padding: 2rem 1.5rem;
-  text-align: center;
-  display: flex; flex-direction: column; gap: .8rem; align-items: center;
-}
-.success-card h2 { color: #047857; font-size: 1.3rem; margin: 0; }
-.success-card p { color: var(--muted); margin: 0; max-width: 32ch; }
-.wa-btn {
-  display: inline-flex; align-items: center; gap: .4rem;
-  background: var(--whatsapp); color: #fff; font-weight: 500;
-  text-decoration: none; border-radius: .5rem; padding: .65rem 1.1rem; font-size: .9rem;
+.dmRoot {
+  --navy: #12304A;
+  --navy-deep: #0d2439;
+  --gold: #F7C843;
+  --page-bg: #F7FAFB;
+  --card-bg: #ffffff;
+  --field-bg: #F8FAFB;
+  --field-border: #DCE4E9;
+  --ink: #17212B;
+  --muted: #596875;
+  --hero-muted: #B9CCD7;
+  --hero-muted-2: #9FB8C4;
+  --link: #2C6F91;
+  --teal: #1C7A93;
+  background: var(--page-bg);
+  color: var(--ink);
 }
 
-.video-box { width: 100%; aspect-ratio: 16 / 9; border-radius: .5rem; overflow: hidden; background: #000; }
-.video-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+.dmSidePad { padding-left: max(16px, 0px); padding-right: max(16px, 0px); }
 
-.dev-note {
-  margin-top: 1rem;
-  font-size: .78rem;
-  color: var(--hint);
-  text-align: center;
+.dmHero { background: var(--navy); padding-top: 2.25rem; padding-bottom: 5.5rem; }
+.dmHeroInner { max-width: 640px; margin: 0 auto; }
+
+.dmBrand { display: flex; align-items: center; gap: .9rem; }
+.dmBrandIcon {
+  width: 56px; height: 56px; border-radius: 16px; flex: none;
+  background: radial-gradient(circle at 30% 20%, #1c4566, var(--navy-deep));
+  display: flex; align-items: center; justify-content: center;
 }
+.dmBrandIcon span { font-weight: 700; color: var(--gold); font-size: 1.4rem; letter-spacing: .02em; }
+.dmBrandName { font-weight: 700; color: #fff; font-size: 1.2rem; line-height: 1.1; }
+.dmBrandSub { color: var(--hero-muted-2); font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+
+.dmEyebrow {
+  margin-top: 2.1rem; color: #fff; font-weight: 700; font-size: .78rem;
+  letter-spacing: .06em; text-transform: uppercase; padding-bottom: .6rem;
+  border-bottom: 3px solid var(--gold); display: inline-block;
+}
+
+.dmHeadline {
+  color: #fff; font-weight: 700; font-size: clamp(2rem, 9vw, 2.6rem);
+  line-height: 1.08; margin: .9rem 0 .9rem;
+}
+
+.dmHeroCopy { color: var(--hero-muted); max-width: 46ch; margin: 0 0 1.5rem; }
+.dmHeroCopy strong { color: #fff; }
+
+.dmStats {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid rgba(255,255,255,.18); padding-top: 1rem; margin-bottom: 1.75rem;
+}
+.dmStats > div:not(:first-child) { border-left: 1px solid rgba(255,255,255,.18); padding-left: .9rem; }
+.dmStatLabel { color: var(--hero-muted-2); font-size: .68rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.dmStatValue { color: #fff; font-weight: 700; margin-top: .2rem; font-size: .95rem; }
+
+.dmCta {
+  display: inline-block; background: var(--gold); color: var(--navy);
+  font-weight: 700; text-decoration: none; padding: .85rem 1.4rem; border-radius: .8rem; font-size: .95rem;
+}
+
+.dmCardWrap { max-width: 640px; margin: -4.25rem auto 0; }
+.dmProgramCard { background: var(--card-bg); border-radius: 1.25rem; overflow: hidden; box-shadow: 0 18px 40px -12px rgba(13,36,57,.35); }
+.dmProgramCard .dmBanner { background: var(--gold); color: var(--navy); display: flex; justify-content: space-between; align-items: center; padding: .9rem 1.3rem; font-weight: 700; }
+.dmProgramCard .dmBody { padding: 1.4rem 1.3rem 1.6rem; position: relative; }
+.dmBaca { display: flex; gap: .5rem; margin-bottom: 1rem; }
+.dmBaca span { width: 54px; height: 54px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 1.3rem; }
+.dmBaBlock { background: var(--navy); color: #fff; }
+.dmCaBlock { background: var(--gold); color: var(--navy); }
+.dmKicker { color: var(--muted); font-size: .7rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
+.dmDays { font-weight: 700; font-size: 1.3rem; color: var(--navy); margin-top: .15rem; }
+.dmDays.dmTeal { color: var(--teal); }
+.dmMetaRow {
+  position: relative; z-index: 1; background: var(--card-bg);
+  display: flex; justify-content: space-between; align-items: center;
+  margin-top: 1.1rem; padding-top: 1rem; border-top: 2px dashed var(--field-border);
+  font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--muted);
+}
+.dmRingDeco { position: absolute; right: -25px; bottom: -45px; width: 110px; height: 110px; border-radius: 999px; border: 18px solid #FFF3C8; z-index: 0; }
+
+.dmFormSection { max-width: 640px; margin: 0 auto; padding-top: 3rem; padding-bottom: 3rem; }
+.dmStepTag { color: var(--link); font-weight: 700; font-size: .95rem; }
+.dmFormTitle { font-weight: 700; color: var(--navy); font-size: clamp(1.6rem, 6vw, 2rem); margin: .3rem 0 .6rem; }
+.dmFormIntro { color: var(--muted); max-width: 48ch; margin: 0 0 1.75rem; }
+
+.dmVideoList { display: flex; flex-direction: column; gap: .75rem; margin-bottom: 1.75rem; }
+.dmVideoBox { width: 100%; aspect-ratio: 16 / 9; border-radius: .9rem; overflow: hidden; background: #000; }
+.dmVideoBox iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.dmBigCard { background: var(--card-bg); border-radius: 1.5rem; box-shadow: 0 1px 2px rgba(18,48,74,.06); overflow: hidden; }
+.dmBigCard form { display: flex; flex-direction: column; }
+.dmStep { padding: 1.75rem 1.5rem; border-bottom: 1px solid var(--field-border); display: flex; flex-direction: column; gap: 1.1rem; }
+.dmStep:last-of-type { border-bottom: 0; }
+
+.dmStepHead { display: flex; gap: .9rem; align-items: flex-start; margin-bottom: .2rem; }
+.dmStepNum { width: 34px; height: 34px; border-radius: 999px; flex: none; border: 2px solid var(--navy); color: var(--navy); display: flex; align-items: center; justify-content: center; font-weight: 700; }
+.dmStepHead h2 { color: var(--navy); font-size: 1.2rem; margin: 0; }
+.dmStepHead p { color: var(--muted); font-size: .85rem; margin: .2rem 0 0; }
+
+.dmFieldLabel { font-weight: 700; font-size: .92rem; color: var(--ink); }
+.dmSubLabel { color: var(--muted); font-weight: 600; font-size: .78rem; margin-left: .35rem; }
+.dmReq { color: #c23b3b; }
+
+.dmInput {
+  width: 100%; font-size: .92rem; background: var(--field-bg); border: 1px solid var(--field-border);
+  border-radius: .85rem; padding: .8rem .95rem; color: var(--ink); margin-top: .5rem;
+}
+.dmInput::placeholder { color: #9AA8B2; }
+.dmInput:focus { outline: 2px solid var(--teal); outline-offset: 1px; }
+
+.dmHint { display: block; color: var(--muted); font-size: .8rem; margin-top: .15rem; }
+
+.dmOptGrid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .65rem; margin-top: .6rem; }
+@media (max-width: 420px) { .dmOptGrid { grid-template-columns: 1fr; } }
+.dmOpt {
+  font: inherit; font-weight: 700; font-size: .88rem; background: var(--field-bg); border: 1px solid var(--field-border);
+  border-radius: .85rem; padding: .85rem .9rem; color: var(--ink); text-align: left; cursor: pointer; min-width: 0;
+}
+.dmOpt:hover { border-color: var(--teal); }
+.dmOptSelected { background: var(--navy); border-color: var(--navy); color: #fff; }
+
+.dmProgressBar { background: var(--page-bg); padding: 1rem 1.5rem; color: var(--muted); font-size: .85rem; }
+.dmSubmitWrap { padding: 0 1.5rem 1.75rem; background: var(--page-bg); }
+.dmSubmitBtn {
+  width: 100%; font: inherit; font-weight: 700; font-size: 1rem; background: var(--navy); color: #fff;
+  border: 0; border-radius: .9rem; padding: 1rem; cursor: pointer;
+}
+.dmSubmitBtn:hover { background: var(--navy-deep); }
+.dmSubmitBtn:disabled { opacity: .6; cursor: default; }
+
+.dmErrorText { color: #c23b3b; font-size: .85rem; padding: 0 1.5rem; }
+
+.dmFooterBar { max-width: 640px; margin: 0 auto; padding: 1.5rem 0 2.5rem; display: flex; justify-content: space-between; color: var(--muted); font-size: .85rem; }
+
+.dmSuccessWrap { max-width: 640px; margin: 0 auto; padding: 3rem 1rem; }
+.dmSuccessCard { background: var(--card-bg); border-radius: 1.5rem; padding: 2.5rem 1.5rem; text-align: center; display: flex; flex-direction: column; gap: .9rem; align-items: center; }
+.dmSuccessIcon { width: 3.2rem; height: 3.2rem; border-radius: 999px; background: var(--navy); color: var(--gold); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; }
+.dmSuccessCard h2 { color: var(--navy); margin: 0; font-size: 1.3rem; }
+.dmSuccessCard p { color: var(--muted); margin: 0; max-width: 34ch; }
+.dmWaBtn { display: inline-flex; align-items: center; gap: .4rem; background: var(--navy); color: #fff; font-weight: 700; text-decoration: none; border-radius: .8rem; padding: .8rem 1.2rem; font-size: .92rem; }
+
+.dev-note { max-width: 640px; margin: 0 auto 1.5rem; padding: 0 1rem; font-size: .78rem; color: var(--hint, #9ca3af); text-align: center; }
 </style>
 </head>
 <body>
 
-<div class="page">
+<div class="dmRoot">
   <div id="formView">
-    <form id="mockForm">
-      <div>
-        <h1>Daftar Kelas Membaca Minda Optima Sekarang!</h1>
-        <p class="intro">Sejak 1995, kami mengamalkan <strong>Teknik Artikulasi</strong> untuk membantu anak anda mula membaca <strong>seawal 22 hari</strong>.</p>
-      </div>
+    <div class="dmHero dmSidePad">
+      <div class="dmHeroInner">
+        <div class="dmBrand">
+          <div class="dmBrandIcon"><span class="fredoka">MO</span></div>
+          <div>
+            <div class="dmBrandName fredoka">Minda Optima</div>
+            <div class="dmBrandSub">Kelas Bacaan Kanak-Kanak</div>
+          </div>
+        </div>
 
-      <div style="display:flex;flex-direction:column;gap:.75rem">
-        <div class="video-box"><iframe src="https://www.youtube.com/embed/g2EV4_4sNT0" title="Testimoni Minda Optima 1" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="video-box"><iframe src="https://www.youtube.com/embed/Y5BXWtewBB0" title="Testimoni Minda Optima 2" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-        <div class="video-box"><iframe src="https://www.youtube.com/embed/HMdVfIsjZEc" title="Testimoni Minda Optima 3" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
-      </div>
+        <span class="dmEyebrow">Pendaftaran kini dibuka</span>
+        <h1 class="dmHeadline fredoka">Daftar Kelas Membaca Minda Optima Sekarang!</h1>
+        <p class="dmHeroCopy">Sejak 1995, kami mengamalkan <strong>Teknik Artikulasi</strong> untuk membantu anak anda mula membaca <strong>seawal 22 hari</strong>.</p>
 
-      <div>
-        <span class="field-label">Cawangan<span class="req"> *</span></span>
-        <div class="radio-group" style="margin-top:.5rem">
-          <label class="radio-row"><input type="radio" name="branch" required>Sri Gombak</label>
-          <label class="radio-row"><input type="radio" name="branch">Selayang</label>
-          <label class="radio-row"><input type="radio" name="branch">Bandar Sri Damansara</label>
-          <label class="radio-row"><input type="radio" name="branch">Melawati</label>
-          <label class="radio-row"><input type="radio" name="branch">KL Traders</label>
-          <label class="radio-row"><input type="radio" name="branch">Maxim, Sentul</label>
-          <label class="radio-row"><input type="radio" name="branch">Wangsa Maju (Seksyen 5)</label>
-          <label class="radio-row"><input type="radio" name="branch">Jalan Genting Klang, Setapak</label>
-          <label class="radio-row"><input type="radio" name="branch">Setiawangsa</label>
-          <label class="radio-row"><input type="radio" name="branch">Ampang</label>
-          <label class="radio-row"><input type="radio" name="branch">Seri Kembangan</label>
-          <label class="radio-row"><input type="radio" name="branch">Bandar Seri Putra</label>
-          <label class="radio-row"><input type="radio" name="branch">Bangi (Seksyen 9)</label>
-          <label class="radio-row"><input type="radio" name="branch">Prima Saujana Kajang</label>
-          <label class="radio-row"><input type="radio" name="branch">Putrajaya (Presint 15)</label>
-          <label class="radio-row"><input type="radio" name="branch">Shah Alam (Seksyen 7)</label>
-          <label class="radio-row"><input type="radio" name="branch">Kelas Online</label>
+        <div class="dmStats">
+          <div><div class="dmStatLabel">Sejak</div><div class="dmStatValue">1995</div></div>
+          <div><div class="dmStatLabel">Mula Baca</div><div class="dmStatValue">Seawal 22 hari</div></div>
+          <div><div class="dmStatLabel">Cawangan</div><div class="dmStatValue">17 lokasi</div></div>
+        </div>
+
+        <a class="dmCta fredoka" href="#borang">Daftar sekarang</a>
+      </div>
+    </div>
+
+    <div class="dmCardWrap dmSidePad">
+      <div class="dmProgramCard">
+        <div class="dmBanner fredoka"><span>Kad Program</span><span>Membaca</span></div>
+        <div class="dmBody">
+          <div class="dmBaca"><span class="dmBaBlock fredoka">ba</span><span class="dmCaBlock fredoka">ca</span></div>
+          <div class="dmKicker">Teknik Artikulasi</div>
+          <div class="dmDays fredoka">Bacaan seawal</div>
+          <div class="dmDays dmTeal fredoka">22 hari</div>
+          <div class="dmMetaRow"><span>Bersemuka + Online</span><span>17 cawangan</span></div>
+          <div class="dmRingDeco"></div>
         </div>
       </div>
+    </div>
 
-      <label>
-        <span class="field-label">Umur Anak<span class="req"> *</span></span>
-        <input class="input" type="number" min="1" max="18" required>
-      </label>
+    <div id="borang" class="dmFormSection dmSidePad">
+      <span class="dmStepTag">01–03</span>
+      <h2 class="dmFormTitle fredoka">Daftar tempat anak</h2>
+      <p class="dmFormIntro">Isi maklumat ringkas di bawah. Selepas hantar, WhatsApp akan terbuka untuk Puan/Encik teruskan perbualan dengan team kami.</p>
 
-      <label>
-        <span class="field-label">Tarikh Lahir Anak<span class="req"> *</span></span>
-        <span class="hint">Contoh: 1/1/2020</span>
-        <input class="input" type="text" placeholder="1/1/2020" required>
-      </label>
-
-      <label>
-        <span class="field-label">Tahap Bacaan Anak<span class="req"> *</span></span>
-        <span class="hint">Contoh: Gagap, Tak Lancar, Tak Kenal Huruf, Masalah Mengeja dll</span>
-        <input class="input" type="text" required>
-      </label>
-
-      <label>
-        <span class="field-label">Masalah Kesihatan / Pembelajaran<span class="req"> *</span></span>
-        <span class="hint">Contoh: Speech Delay, Slow Learner, Dyslexia, Autism, ADHD dll</span>
-        <input class="input" type="text" required>
-      </label>
-
-      <div>
-        <span class="field-label">Pilih Kelas Membaca</span>
-        <div class="radio-group" style="margin-top:.5rem">
-          <label class="radio-row"><input type="radio" name="classLanguage">Bahasa Melayu</label>
-          <label class="radio-row"><input type="radio" name="classLanguage">Bahasa Inggeris</label>
-        </div>
+      <div class="dmVideoList">
+        <div class="dmVideoBox"><iframe src="https://www.youtube.com/embed/g2EV4_4sNT0" title="Testimoni Minda Optima 1" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="dmVideoBox"><iframe src="https://www.youtube.com/embed/Y5BXWtewBB0" title="Testimoni Minda Optima 2" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="dmVideoBox"><iframe src="https://www.youtube.com/embed/HMdVfIsjZEc" title="Testimoni Minda Optima 3" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
       </div>
 
-      <label>
-        <span class="field-label">Bila Nak Mula Kelas Anak?<span class="req"> *</span></span>
-        <span class="hint">Contoh: Mei 2026</span>
-        <input class="input" type="text" required>
-      </label>
+      <div class="dmBigCard">
+        <form id="mockForm">
+          <div class="dmStep">
+            <div class="dmStepHead">
+              <span class="dmStepNum fredoka">1</span>
+              <div><h2 class="fredoka">Cawangan</h2><p>Pilih lokasi berdekatan anda.</p></div>
+            </div>
+            <div>
+              <span class="dmFieldLabel">Cawangan<span class="dmReq"> *</span></span>
+              <div class="dmOptGrid" data-group="branch">
+                <button type="button" class="dmOpt">Sri Gombak</button>
+                <button type="button" class="dmOpt">Selayang</button>
+                <button type="button" class="dmOpt">Bandar Sri Damansara</button>
+                <button type="button" class="dmOpt">Melawati</button>
+                <button type="button" class="dmOpt">KL Traders</button>
+                <button type="button" class="dmOpt">Maxim, Sentul</button>
+                <button type="button" class="dmOpt">Wangsa Maju (Seksyen 5)</button>
+                <button type="button" class="dmOpt">Jalan Genting Klang, Setapak</button>
+                <button type="button" class="dmOpt">Setiawangsa</button>
+                <button type="button" class="dmOpt">Ampang</button>
+                <button type="button" class="dmOpt">Seri Kembangan</button>
+                <button type="button" class="dmOpt">Bandar Seri Putra</button>
+                <button type="button" class="dmOpt">Bangi (Seksyen 9)</button>
+                <button type="button" class="dmOpt">Prima Saujana Kajang</button>
+                <button type="button" class="dmOpt">Putrajaya (Presint 15)</button>
+                <button type="button" class="dmOpt">Shah Alam (Seksyen 7)</button>
+                <button type="button" class="dmOpt">Kelas Online</button>
+              </div>
+            </div>
+          </div>
 
-      <label>
-        <span class="field-label">No. Telefon<span class="req"> *</span></span>
-        <input class="input" type="tel" placeholder="01X-XXXXXXX" required>
-      </label>
+          <div class="dmStep">
+            <div class="dmStepHead">
+              <span class="dmStepNum fredoka">2</span>
+              <div><h2 class="fredoka">Tentang anak</h2><p>Bantu tutor faham keperluan anak.</p></div>
+            </div>
 
-      <button type="submit" class="submit">Submit on WhatsApp</button>
-    </form>
-    <p class="dev-note">Pratonton layout /daftar-mo — fail HTML berdiri sendiri, bukan live site (submit cuma mock, tak simpan ke Firestore).</p>
+            <label>
+              <span class="dmFieldLabel">Umur Anak<span class="dmReq"> *</span></span>
+              <input type="number" min="1" max="18" required class="dmInput">
+            </label>
+            <label>
+              <span class="dmFieldLabel">Tarikh Lahir Anak<span class="dmReq"> *</span></span>
+              <span class="dmHint">Contoh: 1/1/2020</span>
+              <input type="text" placeholder="1/1/2020" required class="dmInput">
+            </label>
+            <label>
+              <span class="dmFieldLabel">Tahap Bacaan Anak<span class="dmReq"> *</span></span>
+              <span class="dmHint">Contoh: Gagap, Tak Lancar, Tak Kenal Huruf, Masalah Mengeja dll</span>
+              <input type="text" required class="dmInput">
+            </label>
+            <label>
+              <span class="dmFieldLabel">Masalah Kesihatan / Pembelajaran<span class="dmReq"> *</span></span>
+              <span class="dmHint">Contoh: Speech Delay, Slow Learner, Dyslexia, Autism, ADHD dll</span>
+              <input type="text" required class="dmInput">
+            </label>
+            <div>
+              <span class="dmFieldLabel">Pilih Kelas Membaca</span>
+              <span class="dmSubLabel">Pilihan</span>
+              <div class="dmOptGrid" data-group="lang">
+                <button type="button" class="dmOpt">Bahasa Melayu</button>
+                <button type="button" class="dmOpt">Bahasa Inggeris</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="dmStep" style="border-bottom:0">
+            <div class="dmStepHead">
+              <span class="dmStepNum fredoka">3</span>
+              <div><h2 class="fredoka">Bila &amp; Hubungi</h2><p>Untuk team hubungi selepas pendaftaran.</p></div>
+            </div>
+            <label>
+              <span class="dmFieldLabel">Bila Nak Mula Kelas Anak?<span class="dmReq"> *</span></span>
+              <span class="dmHint">Contoh: Mei 2026</span>
+              <input type="text" required class="dmInput">
+            </label>
+            <label>
+              <span class="dmFieldLabel">No. WhatsApp<span class="dmReq"> *</span></span>
+              <input type="tel" placeholder="01X-XXXXXXX" required class="dmInput">
+            </label>
+            <p class="dmHint">Team kami akan WhatsApp nombor ini untuk teruskan perbualan.</p>
+          </div>
+
+          <div class="dmProgressBar" id="progressText">Pilih cawangan untuk teruskan</div>
+          <div class="dmSubmitWrap">
+            <button type="submit" class="dmSubmitBtn fredoka" id="submitBtn" disabled>Hantar pendaftaran</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="dmFooterBar dmSidePad">
+      <span>Minda Optima</span>
+      <span>Kelas Bacaan Kanak-Kanak</span>
+    </div>
   </div>
 
   <div id="successView" hidden>
-    <div class="success-card">
-      <h2>Pendaftaran berjaya dihantar!</h2>
-      <p>WhatsApp sudah terbuka untuk teruskan perbualan dengan team kami.</p>
-      <a class="wa-btn" href="#" onclick="return false">Submit on WhatsApp sekali lagi</a>
+    <div class="dmSuccessWrap">
+      <div class="dmSuccessCard">
+        <div class="dmSuccessIcon">✓</div>
+        <h2 class="fredoka">Pendaftaran berjaya dihantar!</h2>
+        <p>WhatsApp sudah terbuka untuk teruskan perbualan dengan team kami.</p>
+        <a class="dmWaBtn fredoka" href="#" onclick="return false">WhatsApp team kami sekali lagi</a>
+      </div>
     </div>
   </div>
 </div>
 
+<p class="dev-note">Pratonton layout /daftar-mo — fail HTML berdiri sendiri. Video YouTube hanya main bila dibuka melalui local server (http://), bukan double-click terus (file://).</p>
+
 <script>
+var selectedBranch = '';
+document.querySelector('[data-group="branch"]').addEventListener('click', function (e) {
+  var btn = e.target.closest('.dmOpt');
+  if (!btn) return;
+  this.querySelectorAll('.dmOpt').forEach(function (o) { o.classList.remove('dmOptSelected'); });
+  btn.classList.add('dmOptSelected');
+  selectedBranch = btn.textContent;
+  document.getElementById('progressText').textContent = 'Cawangan dipilih';
+  document.getElementById('submitBtn').disabled = false;
+});
+document.querySelector('[data-group="lang"]').addEventListener('click', function (e) {
+  var btn = e.target.closest('.dmOpt');
+  if (!btn) return;
+  var already = btn.classList.contains('dmOptSelected');
+  this.querySelectorAll('.dmOpt').forEach(function (o) { o.classList.remove('dmOptSelected'); });
+  if (!already) btn.classList.add('dmOptSelected');
+});
+
 document.getElementById('mockForm').addEventListener('submit', function (e) {
   e.preventDefault();
   document.getElementById('formView').hidden = true;
   document.getElementById('successView').hidden = false;
+  window.scrollTo({ top: 0 });
 });
 </script>
 </body>
