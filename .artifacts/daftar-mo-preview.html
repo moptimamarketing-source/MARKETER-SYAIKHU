@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Borang Lead Minda Optima — Preview</title>
+<style>
+:root {
+  --bg: #f8fafc;
+  --surface: #ffffff;
+  --border: #e5e7eb;
+  --ink: #171717;
+  --muted: #6b7280;
+  --hint: #9ca3af;
+  --accent: #10b981;
+  --whatsapp: #25D366;
+  --danger: #dc2626;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: Arial, Helvetica, sans-serif; line-height: 1.5; }
+
+.page { max-width: 560px; margin: 0 auto; padding: 2.5rem 1rem 4rem; }
+
+form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  box-shadow: 0 1px 2px rgba(0,0,0,.04);
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+h1 { font-size: 1.25rem; font-weight: 700; margin: 0; }
+.intro { font-size: .875rem; color: var(--muted); margin: .25rem 0 0; }
+
+.field-label { display: block; font-size: .875rem; font-weight: 500; color: #374151; }
+.req { color: var(--danger); }
+.hint { display: block; font-size: .75rem; color: var(--hint); margin-top: .1rem; }
+
+.radio-group { display: flex; flex-direction: column; gap: .4rem; }
+.radio-row { display: flex; align-items: center; gap: .5rem; font-size: .875rem; color: #374151; }
+.radio-row input { accent-color: var(--accent); }
+
+.input {
+  width: 100%;
+  border-radius: .5rem;
+  border: 1px solid #d1d5db;
+  padding: .5rem .75rem;
+  font-size: .95rem;
+  background: #fff;
+  color: var(--ink);
+  margin-top: .3rem;
+}
+.input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+button.submit {
+  width: 100%;
+  font: inherit; font-weight: 500;
+  background: var(--whatsapp);
+  color: #fff;
+  border: 0;
+  border-radius: .5rem;
+  padding: .65rem 1rem;
+  cursor: pointer;
+}
+button.submit:hover { filter: brightness(.95); }
+
+[hidden] { display: none !important; }
+
+.success-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: .75rem;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  display: flex; flex-direction: column; gap: .8rem; align-items: center;
+}
+.success-card h2 { color: #047857; font-size: 1.3rem; margin: 0; }
+.success-card p { color: var(--muted); margin: 0; max-width: 32ch; }
+.wa-btn {
+  display: inline-flex; align-items: center; gap: .4rem;
+  background: var(--whatsapp); color: #fff; font-weight: 500;
+  text-decoration: none; border-radius: .5rem; padding: .65rem 1.1rem; font-size: .9rem;
+}
+
+.video-box { width: 100%; aspect-ratio: 16 / 9; border-radius: .5rem; overflow: hidden; background: #000; }
+.video-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+.dev-note {
+  margin-top: 1rem;
+  font-size: .78rem;
+  color: var(--hint);
+  text-align: center;
+}
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div id="formView">
+    <form id="mockForm">
+      <div>
+        <h1>Daftar Kelas Membaca Minda Optima Sekarang!</h1>
+        <p class="intro">Sejak 1995, kami mengamalkan <strong>Teknik Artikulasi</strong> untuk membantu anak anda mula membaca <strong>seawal 22 hari</strong>.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:.75rem">
+        <div class="video-box"><iframe src="https://www.youtube.com/embed/g2EV4_4sNT0" title="Testimoni Minda Optima 1" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="video-box"><iframe src="https://www.youtube.com/embed/Y5BXWtewBB0" title="Testimoni Minda Optima 2" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="video-box"><iframe src="https://www.youtube.com/embed/HMdVfIsjZEc" title="Testimoni Minda Optima 3" allow="encrypted-media; fullscreen" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+      </div>
+
+      <div>
+        <span class="field-label">Cawangan<span class="req"> *</span></span>
+        <div class="radio-group" style="margin-top:.5rem">
+          <label class="radio-row"><input type="radio" name="branch" required>Sri Gombak</label>
+          <label class="radio-row"><input type="radio" name="branch">Selayang</label>
+          <label class="radio-row"><input type="radio" name="branch">Bandar Sri Damansara</label>
+          <label class="radio-row"><input type="radio" name="branch">Melawati</label>
+          <label class="radio-row"><input type="radio" name="branch">KL Traders</label>
+          <label class="radio-row"><input type="radio" name="branch">Maxim, Sentul</label>
+          <label class="radio-row"><input type="radio" name="branch">Wangsa Maju (Seksyen 5)</label>
+          <label class="radio-row"><input type="radio" name="branch">Jalan Genting Klang, Setapak</label>
+          <label class="radio-row"><input type="radio" name="branch">Setiawangsa</label>
+          <label class="radio-row"><input type="radio" name="branch">Ampang</label>
+          <label class="radio-row"><input type="radio" name="branch">Seri Kembangan</label>
+          <label class="radio-row"><input type="radio" name="branch">Bandar Seri Putra</label>
+          <label class="radio-row"><input type="radio" name="branch">Bangi (Seksyen 9)</label>
+          <label class="radio-row"><input type="radio" name="branch">Prima Saujana Kajang</label>
+          <label class="radio-row"><input type="radio" name="branch">Putrajaya (Presint 15)</label>
+          <label class="radio-row"><input type="radio" name="branch">Shah Alam (Seksyen 7)</label>
+          <label class="radio-row"><input type="radio" name="branch">Kelas Online</label>
+        </div>
+      </div>
+
+      <label>
+        <span class="field-label">Umur Anak<span class="req"> *</span></span>
+        <input class="input" type="number" min="1" max="18" required>
+      </label>
+
+      <label>
+        <span class="field-label">Tarikh Lahir Anak<span class="req"> *</span></span>
+        <span class="hint">Contoh: 1/1/2020</span>
+        <input class="input" type="text" placeholder="1/1/2020" required>
+      </label>
+
+      <label>
+        <span class="field-label">Tahap Bacaan Anak<span class="req"> *</span></span>
+        <span class="hint">Contoh: Gagap, Tak Lancar, Tak Kenal Huruf, Masalah Mengeja dll</span>
+        <input class="input" type="text" required>
+      </label>
+
+      <label>
+        <span class="field-label">Masalah Kesihatan / Pembelajaran<span class="req"> *</span></span>
+        <span class="hint">Contoh: Speech Delay, Slow Learner, Dyslexia, Autism, ADHD dll</span>
+        <input class="input" type="text" required>
+      </label>
+
+      <div>
+        <span class="field-label">Pilih Kelas Membaca</span>
+        <div class="radio-group" style="margin-top:.5rem">
+          <label class="radio-row"><input type="radio" name="classLanguage">Bahasa Melayu</label>
+          <label class="radio-row"><input type="radio" name="classLanguage">Bahasa Inggeris</label>
+        </div>
+      </div>
+
+      <label>
+        <span class="field-label">Bila Nak Mula Kelas Anak?<span class="req"> *</span></span>
+        <span class="hint">Contoh: Mei 2026</span>
+        <input class="input" type="text" required>
+      </label>
+
+      <label>
+        <span class="field-label">No. Telefon<span class="req"> *</span></span>
+        <input class="input" type="tel" placeholder="01X-XXXXXXX" required>
+      </label>
+
+      <button type="submit" class="submit">Submit on WhatsApp</button>
+    </form>
+    <p class="dev-note">Pratonton layout /daftar-mo — fail HTML berdiri sendiri, bukan live site (submit cuma mock, tak simpan ke Firestore).</p>
+  </div>
+
+  <div id="successView" hidden>
+    <div class="success-card">
+      <h2>Pendaftaran berjaya dihantar!</h2>
+      <p>WhatsApp sudah terbuka untuk teruskan perbualan dengan team kami.</p>
+      <a class="wa-btn" href="#" onclick="return false">Submit on WhatsApp sekali lagi</a>
+    </div>
+  </div>
+</div>
+
+<script>
+document.getElementById('mockForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('formView').hidden = true;
+  document.getElementById('successView').hidden = false;
+});
+</script>
+</body>
+</html>
