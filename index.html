@@ -625,7 +625,7 @@ details.more textarea{margin-top:8px}
     <div class="foot-grid">
       <div data-prune><h4>Minda Optima</h4><p>Pusat pembelajaran membaca kanak-kanak sejak 1995.</p></div>
       <div data-prune><h4>Cawangan</h4><p id="footBranch"></p></div>
-      <div data-prune><h4>Hubungi</h4><p><span id="footWa" class="ph">[Nombor WhatsApp pasukan]</span><br><span class="ph">[Waktu operasi]</span></p></div>
+      <div data-prune><h4>Hubungi</h4><p><span id="footWa" class="ph">[Nombor telefon dan WhatsApp]</span></p></div>
       <div data-prune><h4>Maklumat</h4><p><span class="ph">[Pautan Dasar Privasi dan Terma]</span></p></div>
     </div>
     <p class="disclaimer">Tempoh dan perkembangan berbeza bagi setiap anak. Maklumat yuran, jadual dan kekosongan tertakluk pada pengesahan pasukan kami. © Minda Optima.</p>
@@ -734,25 +734,41 @@ details.more textarea{margin-top:8px}
     waDisplay: '+6012 542 6056',
     logo: '',                 // [PERLU DISEDIAKAN] URL fail logo rasmi
     privacyUrl: '',
-    // Senarai outlet daripada tangkapan skrin operasi. 'zone' ialah data dalaman dan tidak dipaparkan.
-    // 'hold: true' = tidak dipaparkan dalam borang sehingga alamat dan waktu disahkan.
+    // Senarai outlet daripada senarai rasmi operasi (telefon semua outlet: 012-542 6056).
+    // 'zone' ialah data dalaman dan tidak dipaparkan. 'hours' dipaparkan sebagai waktu operasi di footer.
     outlets: [
-      { id: 'sri-gombak', name: 'Sri Gombak', zone: 'A', address: '1A, Jln SG 3/4, Taman Sri Gombak, 68100 Batu Caves, Selangor' },
-      { id: 'maxim', name: 'Maxim', zone: 'A', address: '', hold: true },
-      { id: 'taman-melawati', name: 'Taman Melawati', zone: 'A', address: 'Level 1, 251A, Jalan Bandar 12, Taman Melawati, 53100 Kuala Lumpur' },
-      { id: 'setapak', name: 'Setapak', zone: 'A', address: '70-1, Jalan 2/23A, off Jalan Genting Kelang, 53300 Kuala Lumpur' },
-      { id: 'kl-traders-square', name: 'KL Traders Square', zone: 'A', address: 'No. 13A-1, Plaza KLTS, 99 Jln Gombak, Setapak, 53000 Kuala Lumpur' },
-      { id: 'setiawangsa', name: 'Setiawangsa', zone: 'A', address: 'No. 11-1, Jalan AU 1A/4B, Taman Keramat Permai, 54200 Kuala Lumpur' },
-      { id: 'wangsa-maju', name: 'Wangsa Maju', zone: 'A', address: 'No. 15, Jalan Wangsa Delima 5, Seksyen 5, Wangsa Maju, 53300 Kuala Lumpur' },
-      { id: 'selayang', name: 'Selayang', zone: 'A', address: '1-1, Jalan Paragon Utama 1, Taman Paragon Utama, 68100 Batu Caves, Selangor' },
-      { id: 'ampang', name: 'Ampang', zone: 'A', address: 'Jalan Dagang 1/1A, Taman Dagang, 68000 Ampang, Selangor' },
-      { id: 'sri-damansara', name: 'Sri Damansara', zone: 'A', address: 'Jalan Tanjung SD 13/1, Bandar Sri Damansara, 52200 Kuala Lumpur' },
-      { id: 'putrajaya-presint-15', name: 'Putrajaya (Presint 15)', zone: 'B', address: '20-A, Jalan Perak P15, Presint 15, 62050 Putrajaya' },
-      { id: 'bandar-baru-bangi', name: 'Bandar Baru Bangi', zone: 'B', address: '8A, Jalan Medan PB 1, Seksyen 9, 43650 Bandar Baru Bangi, Selangor' },
-      { id: 'seri-kembangan', name: 'Seri Kembangan', zone: 'B', address: 'A-8-1, Putra Walk, Jalan PP 25, Taman Pinggiran Putra, 43300 Seri Kembangan, Selangor' },
-      { id: 'kajang-prima-saujana', name: 'Kajang (Prima Saujana)', zone: 'B', address: '6-A, Jalan Prima Saujana 1/1A, Prima Saujana, 43000 Kajang, Selangor' },
-      { id: 'bandar-seri-putra', name: 'Bandar Seri Putra', zone: 'B', address: 'Jalan Seri Putra 1/5, Bandar Seri Putra, 43000 Kajang, Selangor' },
-      { id: 'shah-alam-seksyen-7', name: 'Shah Alam (Seksyen 7)', zone: 'Luar zon', address: '19A, Jalan Plumbum Q7/Q, Seksyen 7, 40000 Shah Alam, Selangor' }
+      { id: 'sri-gombak', name: 'Sri Gombak', zone: 'A', address: '1A, Jln SG 3/4, Taman Sri Gombak, 68100 Batu Caves, Selangor',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '8:00 pg–12:30 tgh', sun: '8:00 pg–12:30 tgh' } },
+      { id: 'maxim', name: 'Maxim', zone: 'A', address: 'S-01-15, Maxim Citylights Sentul, 25, Jln Sentul Pasar, Sentul, 51100 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '8:00 pg–12:30 tgh', sun: '8:00 pg–12:30 tgh' } },
+      { id: 'taman-melawati', name: 'Taman Melawati', zone: 'A', address: 'Level 1, 251A, Jalan Bandar 12, Taman Melawati, 53100 Kuala Lumpur',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'setapak', name: 'Setapak', zone: 'A', address: '70-1, Jalan 2/23A, off Jalan Genting Kelang, 53300 Kuala Lumpur',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:00 tgh', sun: '9:00 pg–12:00 tgh' } },
+      { id: 'kl-traders-square', name: 'KL Traders Square', zone: 'A', address: 'No. 13A-1, Plaza KLTS, 99 Jln Gombak, Setapak, 53000 Kuala Lumpur',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'setiawangsa', name: 'Setiawangsa', zone: 'A', address: 'No. 11-1, Jalan AU 1A/4B, Taman Keramat Permai, 54200 Kuala Lumpur',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'wangsa-maju', name: 'Wangsa Maju', zone: 'A', address: 'No. 15, Jalan Wangsa Delima 5, Seksyen 5, Wangsa Maju, 53300 Kuala Lumpur',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'selayang', name: 'Selayang', zone: 'A', address: '1-1, Jalan Paragon Utama 1, Taman Paragon Utama, 68100 Batu Caves, Selangor',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'ampang', name: 'Ampang', zone: 'A', address: 'Jalan Dagang 1/1A, Taman Dagang, 68000 Ampang, Selangor',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '8:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'sri-damansara', name: 'Sri Damansara', zone: 'A', address: 'Jalan Tanjung SD 13/1, Bandar Sri Damansara, 52200 Kuala Lumpur',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'putrajaya-presint-15', name: 'Putrajaya (Presint 15)', zone: 'B', address: '20-A, Jalan Perak P15, Presint 15, 62050 Putrajaya',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'bandar-baru-bangi', name: 'Bandar Baru Bangi', zone: 'B', address: '8A, Jalan Medan PB 1, Seksyen 9, 43650 Bandar Baru Bangi, Selangor',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'seri-kembangan', name: 'Seri Kembangan', zone: 'B', address: 'A-8-1, Putra Walk, Jalan PP 25, Taman Pinggiran Putra, 43300 Seri Kembangan, Selangor',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'kajang-prima-saujana', name: 'Kajang (Prima Saujana)', zone: 'B', address: '6-A, Jalan Prima Saujana 1/1A, Taman Prima Saujana, 43000 Kajang, Selangor',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'bandar-seri-putra', name: 'Bandar Seri Putra', zone: 'B', address: 'Jalan Seri Putra 1/5, Bandar Seri Putra, 43000 Kajang, Selangor',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } },
+      { id: 'shah-alam-seksyen-7', name: 'Shah Alam (Seksyen 7)', zone: 'Luar zon', address: '19A, Jalan Plumbum Q7/Q, Seksyen 7, 40000 Shah Alam, Selangor',
+        hours: { weekdays: '8:00–9:30 mlm', fri: 'Tutup', sat: '9:00 pg–12:30 tgh', sun: '9:00 pg–12:30 tgh' } }
     ],
     // Foto sebenar yang diluluskan. Biarkan kosong jika belum ada (jangan guna foto rekaan).
     photos: {
@@ -838,6 +854,13 @@ details.more textarea{margin-top:8px}
     if(o){
       fb.appendChild(el('b', '', o.name)); fb.appendChild(document.createElement('br'));
       fb.appendChild(document.createTextNode(o.address)); fb.appendChild(document.createElement('br'));
+      var h = o.hours;
+      if(h){
+        var hl = ['Isnin–Khamis: ' + h.weekdays, 'Jumaat: ' + h.fri];
+        if(h.sat === h.sun) hl.push('Sabtu & Ahad: ' + h.sat); else { hl.push('Sabtu: ' + h.sat); hl.push('Ahad: ' + h.sun); }
+        fb.appendChild(el('b', '', 'Waktu operasi')); fb.appendChild(document.createElement('br'));
+        hl.forEach(function(t){ fb.appendChild(document.createTextNode(t)); fb.appendChild(document.createElement('br')); });
+      }
       var a = el('a', '', 'Lihat di peta');
       a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Minda Optima ' + o.name + ' ' + o.address);
       a.target = '_blank'; a.rel = 'noopener';
@@ -1129,7 +1152,7 @@ details.more textarea{margin-top:8px}
   var pv = $('#pvBranch'); if(pv) pv.addEventListener('change', function(){ applyBranch(pv.value); });
 
   /* ---------- Mula ---------- */
-  if(CONFIG.waNumber){ var fw = $('#footWa'); fw.className = ''; fw.textContent = 'WhatsApp: ' + (CONFIG.waDisplay || ('+' + CONFIG.waNumber)); }
+  if(CONFIG.waNumber){ var fw = $('#footWa'); fw.className = ''; fw.textContent = 'Telefon dan WhatsApp: ' + (CONFIG.waDisplay || ('+' + CONFIG.waNumber)); }
   applyLogo(); applyPhotos(); renderTesti(); renderPkgs();
   buildBranchOptions();
   applyVariant(state.variant); applyBranch(state.branch);
