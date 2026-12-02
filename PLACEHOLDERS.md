@@ -22,12 +22,11 @@ Semua nilai yang belum disahkan diisi dalam objek `CONFIG` di hujung `index.html
 | Logo rasmi | `CONFIG.logo` | Wordmark sementara digunakan |
 
 ## Perlu disahkan dalaman
-- 1 jam 30 minit, 3 pusingan dan sekitar 12 minit (kelas online): ditanda "sahkan" dalam mod draf.
-- Tempoh sesi fizikal, kekerapan seminggu dan tempoh giliran individu fizikal: baris disembunyikan dalam versi terbit.
+- Maklumat masa sengaja tidak dipaparkan di halaman (waktu operasi, tempoh sesi, 12 minit, 3 pusingan, 1 jam 30 minit), kerana laman rasmi Minda Optima juga tidak memaparkannya. Data waktu outlet boleh diminta semula jika perlu.
 - Julat umur 4 tahun 6 bulan hingga 10 tahun.
 - Anggaran tempoh pakej (6–7, 3–4 dan 1–2 bulan).
 - Kelayakan dan latihan guru, masa respons pasukan di WhatsApp.
-- Waktu outlet disahkan sebagai waktu operasi dan waktu kelas. Dipaparkan di footer ("Waktu operasi dan kelas") dan dalam baris "Waktu kelas" pada kad kelas fizikal. "Tempoh sesi" fizikal masih placeholder: Isnin–Khamis ialah 1 jam 30 minit, tetapi Sabtu dan Ahad lebih panjang, jadi sahkan bagaimana sesi hujung minggu disusun.
+- "Bilangan sesi" dan "Kekerapan kelas" dalam perbandingan pakej masih diperlukan untuk memahami pakej. Jika laman rasmi tidak memaparkannya, beritahu saya dan saya buang daripada kad pakej.
 - Zon A / Zon B / Luar zon ialah data dalaman syarikat dan sudah dibuang daripada halaman.
 - Alamat Maxim: perkataan "One-Bedroom Apartment" daripada senarai dibuang kerana ia nampak seperti tajuk penyenaraian peta. Sahkan alamat paparan yang betul.
 - Telefon semua outlet ialah 012-542 6056 (sama dengan nombor WhatsApp). Footer memaparkan "Telefon dan WhatsApp".
