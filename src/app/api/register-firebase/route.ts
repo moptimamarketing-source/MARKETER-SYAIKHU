@@ -1,7 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
-import { Timestamp } from "firebase-admin/firestore";
 import { registrationSchemaFirebase } from "@/lib/registration-schema-firebase";
-import { getFirestoreDb } from "@/lib/firebase-admin";
+import { createFirestoreDocument } from "@/lib/firestore-rest";
 
 /**
  * Learning demo route: same form data as /api/register, but written to
@@ -29,9 +28,8 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const db = getFirestoreDb();
   try {
-    const docRef = await db.collection("leads").add({
+    const doc = await createFirestoreDocument("leads", {
       parentName: data.parentName,
       parentPhone: data.parentPhone,
       parentEmail: data.parentEmail || null,
@@ -41,10 +39,10 @@ export async function POST(req: NextRequest) {
       preferredProgram: data.preferredProgram || null,
       notes: data.notes || null,
       status: "new",
-      createdAt: Timestamp.now(),
+      createdAt: new Date(),
     });
 
-    return NextResponse.json({ ok: true, id: docRef.id });
+    return NextResponse.json({ ok: true, id: doc.id });
   } catch (err) {
     console.error("Firestore write failed", err);
     return NextResponse.json({ error: "Failed to save registration" }, { status: 500 });

@@ -1,9 +1,10 @@
 import { NextRequest, NextResponse } from "next/server";
 import { randomUUID } from "node:crypto";
-import { Timestamp } from "firebase-admin/firestore";
 import { mindaOptimaRegistrationSchema } from "@/lib/registration-schema-mo";
-import { getFirestoreDb } from "@/lib/firebase-admin";
+import { createFirestoreDocument, updateFirestoreDocument } from "@/lib/firestore-rest";
 import { sendMetaLeadEvent } from "@/lib/meta-capi";
+
+const COLLECTION = "mo_registrations";
 
 export async function POST(req: NextRequest) {
   const json = await req.json().catch(() => null);
@@ -32,10 +33,9 @@ export async function POST(req: NextRequest) {
   const userAgent = req.headers.get("user-agent") || undefined;
   const landingUrl = req.headers.get("referer") || undefined;
 
-  const db = getFirestoreDb();
-  let docRef;
+  let docId: string;
   try {
-    docRef = await db.collection("mo_registrations").add({
+    const doc = await createFirestoreDocument(COLLECTION, {
       branch: data.branch,
       childAge: data.childAge,
       childDob: data.childDob,
@@ -46,8 +46,9 @@ export async function POST(req: NextRequest) {
       phone: data.phone,
       status: "new",
       eventId,
-      createdAt: Timestamp.now(),
+      createdAt: new Date(),
     });
+    docId = doc.id;
   } catch (err) {
     console.error("Firestore write failed", err);
     return NextResponse.json({ error: "Failed to save registration" }, { status: 500 });
@@ -62,11 +63,13 @@ export async function POST(req: NextRequest) {
       userAgent,
       landingUrl,
     });
-    await docRef.update({ metaCapiStatus: result.skipped ? "skipped" : "sent" });
+    await updateFirestoreDocument(COLLECTION, docId, {
+      metaCapiStatus: result.skipped ? "skipped" : "sent",
+    });
   } catch (err) {
     console.error("Meta CAPI failed", err);
-    await docRef.update({ metaCapiStatus: "failed" });
+    await updateFirestoreDocument(COLLECTION, docId, { metaCapiStatus: "failed" }).catch(() => {});
   }
 
-  return NextResponse.json({ ok: true, id: docRef.id, eventId });
+  return NextResponse.json({ ok: true, id: docId, eventId });
 }
