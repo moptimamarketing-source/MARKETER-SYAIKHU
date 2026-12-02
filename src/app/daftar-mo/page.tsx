@@ -13,6 +13,12 @@ const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"] });
 // Testimonial videos from the reference lead form (whatsform.com/fmo11)
 const TESTIMONIAL_VIDEO_IDS = ["g2EV4_4sNT0", "Y5BXWtewBB0", "HMdVfIsjZEc"];
 
+declare global {
+  interface Window {
+    fbq?: (...args: unknown[]) => void;
+  }
+}
+
 type Status = "idle" | "submitting" | "success" | "error";
 
 export default function DaftarMoPage() {
@@ -80,6 +86,10 @@ export default function DaftarMoPage() {
       setBranch("");
       setClassLanguage("");
 
+      // Lead counted here (form submitted) and again if the user explicitly
+      // clicks the WhatsApp button on the success screen.
+      window.fbq?.("track", "Lead");
+
       if (link) {
         window.open(link, "_blank");
       }
@@ -105,6 +115,7 @@ export default function DaftarMoPage() {
                 href={whatsappLink}
                 target="_blank"
                 rel="noopener noreferrer"
+                onClick={() => window.fbq?.("track", "Lead")}
               >
                 WhatsApp team kami sekali lagi
               </a>
