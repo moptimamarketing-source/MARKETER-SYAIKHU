@@ -1,16 +1,15 @@
 // Prisma schema for the Minda Optima Link Hub.
 //
-// Dev default: SQLite (zero setup, file-based).
-// Production (Vercel/serverless): switch provider to "postgresql" and point
-// DATABASE_URL at a persistent database (e.g. Supabase, Neon, Railway) —
-// a SQLite file does not persist across serverless invocations.
+// Uses PostgreSQL (Supabase) — required for production since this app runs
+// on serverless hosting, where a SQLite file would not persist across
+// invocations. See LINK_HUB_README.md for local dev setup notes.
 
 generator client {
   provider = "prisma-client-js"
 }
 
 datasource db {
-  provider = "sqlite"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
