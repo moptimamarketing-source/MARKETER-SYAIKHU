@@ -11,8 +11,9 @@ Semua nilai yang belum disahkan diisi dalam objek `CONFIG` di hujung `index.html
 ## Wajib sebelum pelancaran awam
 | Item | Di mana | Jika kosong dalam versi terbit |
 |---|---|---|
-| Nombor WhatsApp pasukan | `CONFIG.waNumber` | Butang masih guna nombor sementara. Jangan terbit tanpa ini |
-| Nama dan alamat cawangan pertama | `CONFIG.branches`, dropdown cawangan dalam borang | Guna nama sementara "Cawangan Pertama" |
+| Nombor WhatsApp pasukan | `CONFIG.waNumber` | Sudah diisi: +6012 542 6056 |
+| Senarai cawangan | `CONFIG.outlets` (15 outlet + Maxim ditahan) | Sudah diisi daripada tangkapan skrin. Waktu operasi belum dipaparkan |
+| Cawangan untuk setiap iklan | Parameter URL `?cawangan=<id>`, contohnya `seri-kembangan` | Tanpa parameter, pengunjung memilih sendiri dalam borang |
 | Foto sebenar (guru bersama anak, suasana kelas, aktiviti menunggu, kelas fizikal, sesi online) | `CONFIG.photos` | Slot foto disembunyikan. Hero menjadi satu lajur jika foto utama tiada |
 | Video testimoni dan petikan sebenar | `CONFIG.video`, `CONFIG.testimonials` | Seksyen testimoni disembunyikan |
 | Yuran bulanan, bilangan sesi, kekerapan kelas setiap pakej | `CONFIG.packages` | Perbandingan pakej diganti ayat ringkas dan CTA |
@@ -26,6 +27,10 @@ Semua nilai yang belum disahkan diisi dalam objek `CONFIG` di hujung `index.html
 - Julat umur 4 tahun 6 bulan hingga 10 tahun.
 - Anggaran tempoh pakej (6–7, 3–4 dan 1–2 bulan).
 - Kelayakan dan latihan guru, masa respons pasukan di WhatsApp.
+- Jadual outlet: tajuk lajur waktu (hari apa bagi setiap lajur) dan sama ada ia waktu kelas atau waktu pejabat. Waktu belum dipaparkan di halaman.
+- Maksud "Zon A / Zon B / Luar zon" dan sama ada ia mempengaruhi yuran. Medan `zone` hanya disimpan dalaman.
+- Maxim: tiada alamat dan waktu dalam jadual. Ditahan daripada borang sehingga dilengkapkan (`hold: true`).
+- Kod cawangan untuk URL iklan: `sri-gombak`, `taman-melawati`, `setapak`, `kl-traders-square`, `setiawangsa`, `wangsa-maju`, `selayang`, `ampang`, `sri-damansara`, `putrajaya-presint-15`, `bandar-baru-bangi`, `seri-kembangan`, `kajang-prima-saujana`, `bandar-seri-putra`, `shah-alam-seksyen-7`, dan `online`.
 
 ## Teknikal
 - Sambungkan fungsi `track()` kepada GTM atau Meta Pixel.

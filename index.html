@@ -341,10 +341,7 @@ details.more textarea{margin-top:8px}
       <button type="button" data-set-variant="darjah1" aria-pressed="false">Iklan Darjah 1</button>
     </span>
     <label>Cawangan iklan
-      <select id="pvBranch">
-        <option value="pertama">Cawangan Pertama (sementara)</option>
-        <option value="online">Kelas Online</option>
-      </select>
+      <select id="pvBranch"></select>
     </label>
   </div>
 </div>
@@ -378,7 +375,7 @@ details.more textarea{margin-top:8px}
           <svg aria-hidden="true"><use href="#i-chat"/></svg>Semak Kelas untuk Anak Saya
         </button>
         <p class="cta-support">Dapatkan info yuran, jadual dan pilihan kelas melalui WhatsApp.</p>
-        <p class="loc-pill">Kelas di: <b data-bind="branchName">Cawangan Pertama</b> <button type="button" data-open-form data-edit="class">Tukar</button></p>
+        <p class="loc-pill">Kelas di: <b data-bind="branchName">belum dipilih</b> <button type="button" id="pillBtn" data-open-form data-edit="class">Pilih</button></p>
       </div>
 
       <ul class="trust-strip">
@@ -482,7 +479,7 @@ details.more textarea{margin-top:8px}
         <h3>Kelas fizikal</h3>
         <ul class="facts">
           <li><span>Murid dalam satu kelas</span><b>Maksimum 8</b></li>
-          <li><span>Lokasi</span><b data-bind="branchName">Cawangan Pertama</b></li>
+          <li><span>Lokasi</span><b data-bind="branchFact">Mengikut cawangan pilihan</b></li>
           <li class="ph-row"><span>Tempoh sesi</span><b class="ph">[sahkan]</b></li>
           <li class="ph-row"><span>Kekerapan seminggu</span><b class="ph">[sahkan]</b></li>
           <li class="ph-row"><span>Tempoh giliran individu</span><b class="ph">[sahkan]</b></li>
@@ -627,7 +624,7 @@ details.more textarea{margin-top:8px}
   <div class="wrap">
     <div class="foot-grid">
       <div data-prune><h4>Minda Optima</h4><p>Pusat pembelajaran membaca kanak-kanak sejak 1995.</p></div>
-      <div data-prune><h4>Cawangan</h4><p><b data-bind="branchName">Cawangan Pertama</b><br><span class="ph">[Alamat dan peta cawangan]</span></p></div>
+      <div data-prune><h4>Cawangan</h4><p id="footBranch"></p></div>
       <div data-prune><h4>Hubungi</h4><p><span id="footWa" class="ph">[Nombor WhatsApp pasukan]</span><br><span class="ph">[Waktu operasi]</span></p></div>
       <div data-prune><h4>Maklumat</h4><p><span class="ph">[Pautan Dasar Privasi dan Terma]</span></p></div>
     </div>
@@ -704,10 +701,8 @@ details.more textarea{margin-top:8px}
       </fieldset>
       <div class="field" id="branchField" style="margin-top:12px">
         <label for="fBranch">Cawangan</label>
-        <select id="fBranch">
-          <option value="Cawangan Pertama">Cawangan Pertama (nama sementara)</option>
-          <option value="Cawangan lain">Cawangan lain [senarai 16 cawangan perlu disediakan]</option>
-        </select>
+        <select id="fBranch"></select>
+        <p class="err" id="e-fBranch"></p>
       </div>
     </div>
 
@@ -739,10 +734,26 @@ details.more textarea{margin-top:8px}
     waDisplay: '+6012 542 6056',
     logo: '',                 // [PERLU DISEDIAKAN] URL fail logo rasmi
     privacyUrl: '',
-    branches: {
-      pertama: { name: 'Cawangan Pertama', mode: 'Kelas fizikal', select: 'Cawangan Pertama' }, // [PERLU DISAHKAN]
-      online:  { name: 'Kelas Online',     mode: 'Kelas online',  select: '' }
-    },
+    // Senarai outlet daripada tangkapan skrin operasi. 'zone' ialah data dalaman dan tidak dipaparkan.
+    // 'hold: true' = tidak dipaparkan dalam borang sehingga alamat dan waktu disahkan.
+    outlets: [
+      { id: 'sri-gombak', name: 'Sri Gombak', zone: 'A', address: '1A, Jln SG 3/4, Taman Sri Gombak, 68100 Batu Caves, Selangor' },
+      { id: 'maxim', name: 'Maxim', zone: 'A', address: '', hold: true },
+      { id: 'taman-melawati', name: 'Taman Melawati', zone: 'A', address: 'Level 1, 251A, Jalan Bandar 12, Taman Melawati, 53100 Kuala Lumpur' },
+      { id: 'setapak', name: 'Setapak', zone: 'A', address: '70-1, Jalan 2/23A, off Jalan Genting Kelang, 53300 Kuala Lumpur' },
+      { id: 'kl-traders-square', name: 'KL Traders Square', zone: 'A', address: 'No. 13A-1, Plaza KLTS, 99 Jln Gombak, Setapak, 53000 Kuala Lumpur' },
+      { id: 'setiawangsa', name: 'Setiawangsa', zone: 'A', address: 'No. 11-1, Jalan AU 1A/4B, Taman Keramat Permai, 54200 Kuala Lumpur' },
+      { id: 'wangsa-maju', name: 'Wangsa Maju', zone: 'A', address: 'No. 15, Jalan Wangsa Delima 5, Seksyen 5, Wangsa Maju, 53300 Kuala Lumpur' },
+      { id: 'selayang', name: 'Selayang', zone: 'A', address: '1-1, Jalan Paragon Utama 1, Taman Paragon Utama, 68100 Batu Caves, Selangor' },
+      { id: 'ampang', name: 'Ampang', zone: 'A', address: 'Jalan Dagang 1/1A, Taman Dagang, 68000 Ampang, Selangor' },
+      { id: 'sri-damansara', name: 'Sri Damansara', zone: 'A', address: 'Jalan Tanjung SD 13/1, Bandar Sri Damansara, 52200 Kuala Lumpur' },
+      { id: 'putrajaya-presint-15', name: 'Putrajaya (Presint 15)', zone: 'B', address: '20-A, Jalan Perak P15, Presint 15, 62050 Putrajaya' },
+      { id: 'bandar-baru-bangi', name: 'Bandar Baru Bangi', zone: 'B', address: '8A, Jalan Medan PB 1, Seksyen 9, 43650 Bandar Baru Bangi, Selangor' },
+      { id: 'seri-kembangan', name: 'Seri Kembangan', zone: 'B', address: 'A-8-1, Putra Walk, Jalan PP 25, Taman Pinggiran Putra, 43300 Seri Kembangan, Selangor' },
+      { id: 'kajang-prima-saujana', name: 'Kajang (Prima Saujana)', zone: 'B', address: '6-A, Jalan Prima Saujana 1/1A, Prima Saujana, 43000 Kajang, Selangor' },
+      { id: 'bandar-seri-putra', name: 'Bandar Seri Putra', zone: 'B', address: 'Jalan Seri Putra 1/5, Bandar Seri Putra, 43000 Kajang, Selangor' },
+      { id: 'shah-alam-seksyen-7', name: 'Shah Alam (Seksyen 7)', zone: 'Luar zon', address: '19A, Jalan Plumbum Q7/Q, Seksyen 7, 40000 Shah Alam, Selangor' }
+    ],
     // Foto sebenar yang diluluskan. Biarkan kosong jika belum ada (jangan guna foto rekaan).
     photos: {
       'hero-main':     { src: '', alt: 'Guru membimbing seorang anak membaca di kelas Minda Optima' },
@@ -783,7 +794,7 @@ details.more textarea{margin-top:8px}
   var v0 = params.get('v');
   var state = {
     variant: (v0 === 'darjah1' || v0 === 'tahun1') ? 'darjah1' : 'umum',
-    branch: params.get('cawangan') === 'online' ? 'online' : 'pertama',
+    branch: params.get('cawangan') || '',
     level: '', classEdit: false, mode: params.get('mode') === 'publish' ? 'publish' : CONFIG.mode
   };
 
@@ -808,15 +819,42 @@ details.more textarea{margin-top:8px}
     $$('[data-v]').forEach(function(e){ e.hidden = e.getAttribute('data-v') !== v; });
     $$('[data-set-variant]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.getAttribute('data-set-variant') === v)); });
   }
+  function outletById(id){ return CONFIG.outlets.filter(function(o){ return o.id === id && !o.hold; })[0]; }
+  function currentBranch(){ return $('#modeO').checked ? 'online' : $('#fBranch').value; }
   function applyBranch(b){
-    state.branch = b;
-    var cfg = CONFIG.branches[b];
-    $$('[data-bind="branchName"]').forEach(function(e){ e.textContent = cfg.name; });
-    (cfg.mode === 'Kelas online' ? $('#modeO') : $('#modeF')).checked = true;
-    if(cfg.select) $('#fBranch').value = cfg.select;
-    syncClassUI();
+    if(b === 'online'){ $('#modeO').checked = true; }
+    else { $('#modeF').checked = true; $('#fBranch').value = outletById(b) ? b : ''; }
+    state.classEdit = !currentBranch();
+    refreshBranchUI();
+  }
+  function refreshBranchUI(){
+    var b = currentBranch(); state.branch = b;
+    var o = b && b !== 'online' ? outletById(b) : null;
+    var name = b === 'online' ? 'Kelas Online' : (o ? o.name : 'belum dipilih');
+    $$('[data-bind="branchName"]').forEach(function(e){ e.textContent = name; });
+    $$('[data-bind="branchFact"]').forEach(function(e){ e.textContent = o ? o.name : 'Mengikut cawangan pilihan'; });
+    $('#pillBtn').textContent = b ? 'Tukar' : 'Pilih';
+    var fb = $('#footBranch'); fb.innerHTML = '';
+    if(o){
+      fb.appendChild(el('b', '', o.name)); fb.appendChild(document.createElement('br'));
+      fb.appendChild(document.createTextNode(o.address)); fb.appendChild(document.createElement('br'));
+      var a = el('a', '', 'Lihat di peta');
+      a.href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Minda Optima ' + o.name + ' ' + o.address);
+      a.target = '_blank'; a.rel = 'noopener';
+      fb.appendChild(a);
+    } else if(b === 'online'){ fb.textContent = 'Kelas online.'; }
+    else { fb.textContent = 'Kelas fizikal di beberapa cawangan sekitar Lembah Klang, dan kelas online.'; }
     var pv = $('#pvBranch'); if(pv) pv.value = b;
     $('#askFirst').href = waUrl('Salam, saya ingin bertanya mengenai kelas Pantas Baca untuk anak saya. [Ref: ' + refCode() + ']');
+    syncClassUI();
+  }
+  function buildBranchOptions(){
+    var fs = $('#fBranch'), pv = $('#pvBranch');
+    function opt(sel, v, t){ var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
+    opt(fs, '', 'Pilih cawangan');
+    opt(pv, '', 'Tiada (trafik umum)');
+    CONFIG.outlets.forEach(function(o){ if(!o.hold){ opt(fs, o.id, o.name); opt(pv, o.id, o.name); } });
+    opt(pv, 'online', 'Kelas Online');
   }
 
   /* ---------- Foto, logo, video, testimoni, pakej ---------- */
@@ -993,7 +1031,12 @@ details.more textarea{margin-top:8px}
   function val(sel){ return $(sel).value.trim(); }
   function chosen(name){ var e = $('input[name="' + name + '"]:checked'); return e ? e.value : ''; }
   function levelText(){ var r = state.level ? $('#lvl' + state.level) : null; return r ? r.value : ''; }
-  function classText(){ return $('#modeO').checked ? 'Kelas online' : ('Kelas fizikal, ' + $('#fBranch').value); }
+  function classText(){
+    var b = currentBranch();
+    if(b === 'online') return 'Kelas online';
+    var o = outletById(b);
+    return o ? 'Kelas fizikal, ' + o.name : 'Kelas fizikal (cawangan belum dipilih)';
+  }
   function syncLevelUI(){
     var has = !!state.level;
     if(has){ $('#lvl' + state.level).checked = true; $('#sumLevelText').textContent = levelText(); }
@@ -1003,8 +1046,9 @@ details.more textarea{margin-top:8px}
   function syncClassUI(){
     $('#branchField').hidden = $('#modeO').checked;
     $('#sumClassText').textContent = classText();
-    $('#sumClass').hidden = state.classEdit;
-    $('#classGroup').hidden = !state.classEdit;
+    var showSummary = !!currentBranch() && !state.classEdit;
+    $('#sumClass').hidden = !showSummary;
+    $('#classGroup').hidden = showSummary;
   }
   function buildMessage(){
     return [
@@ -1023,10 +1067,11 @@ details.more textarea{margin-top:8px}
   function validate(){
     var ok = true, first = null;
     function fail(id, msg, sel){ setErr(id, msg); ok = false; if(!first) first = $(sel || ('#' + id)); }
-    setErr('fParent'); setErr('fAge'); setErr('level');
+    setErr('fParent'); setErr('fAge'); setErr('level'); setErr('fBranch');
     if(val('#fParent').length < 2) fail('fParent', 'Sila isi nama anda.');
     if(!$('#fAge').value) fail('fAge', 'Sila pilih umur anak.');
     if(!state.level && !chosen('level')) fail('level', 'Sila pilih keadaan bacaan anak.', '#lvl1');
+    if(!currentBranch()) fail('fBranch', 'Sila pilih cawangan atau kelas online.');
     if(first) first.focus();
     return ok;
   }
@@ -1051,8 +1096,8 @@ details.more textarea{margin-top:8px}
   dlg.addEventListener('click', function(e){ if(e.target === dlg) closeForm(); });
   $('#chgLevel').addEventListener('click', function(){ state.level = ''; $$('input[name="level"]').forEach(function(r){ r.checked = false; }); syncLevelUI(); $('#lvl1').focus(); });
   $('#chgClass').addEventListener('click', function(){ state.classEdit = true; syncClassUI(); $('#modeF').focus(); });
-  $$('input[name="mode"]').forEach(function(r){ r.addEventListener('change', syncClassUI); });
-  $('#fBranch').addEventListener('change', syncClassUI);
+  $$('input[name="mode"]').forEach(function(r){ r.addEventListener('change', refreshBranchUI); });
+  $('#fBranch').addEventListener('change', refreshBranchUI);
   $$('input[name="level"]').forEach(function(r){ r.addEventListener('change', function(){ state.level = r.id.replace('lvl', ''); }); });
   $('#fAge').addEventListener('change', function(){ var v = $('#fAge').value; $('#ageNote').hidden = !(v === 'Bawah 4 tahun 6 bulan' || v === 'Lebih 10 tahun'); });
   $('#enquiryForm').addEventListener('submit', function(e){ e.preventDefault(); });
@@ -1081,11 +1126,12 @@ details.more textarea{margin-top:8px}
   if(CONFIG.previewBar) $('#previewBar').hidden = false;
   $$('[data-set-variant]').forEach(function(b){ b.addEventListener('click', function(){ applyVariant(b.getAttribute('data-set-variant')); }); });
   $$('[data-set-mode]').forEach(function(b){ b.addEventListener('click', function(){ applyMode(b.getAttribute('data-set-mode')); }); });
-  var pv = $('#pvBranch'); if(pv) pv.addEventListener('change', function(){ state.classEdit = false; applyBranch(pv.value); });
+  var pv = $('#pvBranch'); if(pv) pv.addEventListener('change', function(){ applyBranch(pv.value); });
 
   /* ---------- Mula ---------- */
   if(CONFIG.waNumber){ var fw = $('#footWa'); fw.className = ''; fw.textContent = 'WhatsApp: ' + (CONFIG.waDisplay || ('+' + CONFIG.waNumber)); }
   applyLogo(); applyPhotos(); renderTesti(); renderPkgs();
+  buildBranchOptions();
   applyVariant(state.variant); applyBranch(state.branch);
   applyMode(state.mode);
   track('page_view');
