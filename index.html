@@ -227,10 +227,12 @@ a{color:var(--blue)}
 .tile{background:var(--page);border-radius:12px;padding:10px 12px;min-width:0}
 .tile small{display:block;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);line-height:1.25;margin-bottom:2px}
 .tile b{font-family:var(--font-display);font-size:1.2rem;line-height:1.2;font-weight:800}
-.fees{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));margin-top:22px}
-.fee{background:var(--sky);border-radius:var(--radius);padding:18px 20px;display:flex;flex-direction:column;gap:6px}
-.fee h3{font-size:1.15rem}
-.fee .amt{font-family:var(--font-display);font-weight:800;font-size:1.5rem;line-height:1.1}
+.first-month{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:6px}
+.first-month h4{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.first-month ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.first-month li{display:flex;justify-content:space-between;gap:12px;font-size:.98rem}
+.first-month li span{color:var(--ink-soft)}
+.pkg-once{margin-top:20px;background:var(--sky);border-radius:var(--radius);padding:16px 20px;font-weight:600}
 .pkg-fallback{background:var(--paper);border-radius:var(--radius);padding:24px;box-shadow:var(--shadow);flex-direction:column;gap:14px;align-items:flex-start}
 .publish .pkg-fallback.pub-only{display:flex}
 
@@ -533,15 +535,17 @@ details.more textarea{margin-top:8px}
 <section class="band" id="pakej">
   <div class="wrap">
     <div class="sec-head">
-      <p class="eyebrow">Pakej dan yuran</p>
+      <p class="eyebrow">Pakej dan yuran kelas fizikal</p>
       <h2>Fahami kos dan tempoh sebelum anda membuat keputusan.</h2>
-      <p class="ph-note">[HARGA: jangan terbitkan sehingga semua nilai dalam CONFIG.packages dan CONFIG.fees disahkan. Dalam versi terbit, jika ada nilai yang belum lengkap, seksyen ini bertukar kepada ayat ringkas dan CTA.]</p>
+      <p class="ph-note">[HARGA: daripada laman rasmi Minda Optima, dikemas kini 2 Disember 2026. Jika harga berubah, kemas kini CONFIG.packages, CONFIG.registration dan CONFIG.book. Jika ada nilai yang kosong dalam versi terbit, seksyen ini bertukar kepada ayat ringkas dan CTA.]</p>
     </div>
 
     <div id="pkgCompare">
       <p class="pkg-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Anggaran tempoh bergantung pada perkembangan anak, termasuk tahap awal, penguasaan teknik, kehadiran dan keperluan anak.</span></p>
       <div class="pkgs" id="pkgGrid"></div>
-      <div class="fees" id="feeGrid"></div>
+      <p class="pkg-once"><b>Dibayar sekali sahaja seumur hidup:</b> yuran pendaftaran, buku dan penghantaran. Bulan seterusnya, hanya yuran pakej bulanan.</p>
+      <p class="fine" style="margin-top:12px">Harga di atas untuk kelas fizikal. Untuk kelas online, tanya pasukan kami melalui WhatsApp.</p>
+      <p class="ph-note" style="margin-top:12px">[Kos penghantaran: laman rasmi menyebut penghantaran tetapi tidak menunjukkan harga. Sahkan sama ada ada caj berasingan dan jumlahnya.]</p>
     </div>
 
     <div class="pkg-fallback pub-only" id="pkgFallback">
@@ -593,7 +597,7 @@ details.more textarea{margin-top:8px}
       <details><summary>Berapa lama sehingga anak boleh membaca?</summary><div class="ans"><p>Tempoh berbeza bagi setiap anak. Ia bergantung pada tahap awal, penguasaan teknik, kehadiran dan keperluan anak. Pasukan kami akan menerangkan anggaran tempoh pakej, bukan jaminan.</p></div></details>
       <details><summary>Bagaimana kelas berjalan?</summary><div class="ans"><p>Guru membimbing seorang anak pada satu masa secara bergilir, kemudian bertukar kepada murid seterusnya. Semasa menunggu, anak boleh melihat rakan membaca atau melakukan aktiviti seperti mewarna, melukis dan puzzle.</p></div></details>
       <details><summary>Berapa murid dalam satu kelas?</summary><div class="ans"><p>Maksimum 8 murid untuk kelas fizikal dan 7 murid untuk kelas online.</p></div></details>
-      <details><summary>Berapa yuran?</summary><div class="ans"><p>Yuran bergantung pada pakej. Bulan pertama melibatkan yuran pakej, buku dan pendaftaran. Bulan seterusnya melibatkan yuran bulanan. Pasukan kami akan memberikan butiran semasa melalui WhatsApp. <span class="ph">[Sahkan semua harga sebelum diterbitkan]</span></p></div></details>
+      <details><summary>Berapa yuran?</summary><div class="ans"><p><span id="faqFee">Yuran bergantung pada pakej. Bulan pertama melibatkan yuran pakej, buku dan pendaftaran. Bulan seterusnya melibatkan yuran bulanan. Pasukan kami akan memberikan butiran semasa melalui WhatsApp.</span> <span class="ph" id="faqFeePh">[Sahkan semua harga sebelum diterbitkan]</span></p></div></details>
       <details><summary>Apa bezanya Pantas Baca dan The Victoria Readers?</summary><div class="ans"><p>Pantas Baca ialah program membaca Bahasa Melayu menggunakan Teknik Artikulasi. The Victoria Readers ialah program membaca Bahasa Inggeris menggunakan kaedah phonics. Anak mengikuti satu bahasa dalam satu tempoh pembelajaran. Jika anak belum lancar membaca Bahasa Melayu, kami biasanya mencadangkan Bahasa Melayu dahulu.</p></div></details>
       <details><summary>Anak saya mempunyai keperluan khas.</summary><div class="ans"><p>Sila nyatakan dalam ruang catatan pada borang. Pasukan kami akan merujuk kes yang memerlukan penilaian kesesuaian sebelum sebarang sesi dijadualkan.</p></div></details>
       <details><summary>Bagaimana dengan bimbingan guru?</summary><div class="ans"><p>Kami mempunyai proses bimbingan mentor dan pemantauan pengajaran. <span class="ph">[Kelayakan minimum, kandungan dan tempoh latihan guru: perlu disahkan]</span></p></div></details>
@@ -763,13 +767,15 @@ details.more textarea{margin-top:8px}
     testimonials: [
       // { quote: '...', name: 'Puan A', age: '7 tahun', duration: '3 bulan' }
     ],
-    // Pakej. Anggaran tempoh daripada maklumat operasi. Yuran, bilangan sesi dan kekerapan MESTI disahkan.
+    // Harga kelas fizikal daripada laman rasmi Minda Optima, dikemas kini 2 Disember 2026.
+    // 'estimate' ialah anggaran tempoh, bukan jaminan. Harga kelas online tidak dipaparkan.
+    registration: 'RM100',
+    book: 'RM120',
     packages: [
-      { name: 'Basic',       estimate: '6–7 bulan', fee: '', sessions: '', frequency: '' },
-      { name: 'Fast',        estimate: '3–4 bulan', fee: '', sessions: '', frequency: '' },
-      { name: 'Super Duper', estimate: '1–2 bulan', fee: '', sessions: '', frequency: '' }
-    ],
-    fees: { first: '', ongoing: '', firstDetail: 'Yuran pakej, buku dan pendaftaran', ongoingDetail: 'Yuran bulanan sahaja' }
+      { name: 'Basic',       fee: 'RM190', estimate: '6–8 bulan' },
+      { name: 'Fast',        fee: 'RM360', estimate: '5–6 bulan' },
+      { name: 'Super Duper', fee: 'RM540', estimate: '3–4 bulan' }
+    ]
   };
   var STAGES = [
     { t: 'Belum kenal huruf', k: 'Mulakan dari asas', h: 'Anak belum kenal huruf pun boleh mula.',
@@ -921,27 +927,32 @@ details.more textarea{margin-top:8px}
     $('#testi').dataset.has = (hasVideo || CONFIG.testimonials.length) ? '1' : '';
   }
   function pkgComplete(){
-    var F = CONFIG.fees;
-    return CONFIG.packages.every(function(p){ return p.fee && p.sessions && p.frequency && p.estimate; }) && F.first && F.ongoing;
+    return !!(CONFIG.registration && CONFIG.book) && CONFIG.packages.every(function(p){ return p.fee && p.estimate; });
   }
   function renderPkgs(){
     var g = $('#pkgGrid'); g.innerHTML = '';
     CONFIG.packages.forEach(function(p){
       var a = el('article', 'pkg'); a.appendChild(el('h3', '', p.name));
       var tiles = el('div', 'tiles');
-      [['Yuran bulanan', p.fee], ['Bilangan sesi', p.sessions], ['Kekerapan kelas', p.frequency], ['Anggaran tempoh', p.estimate]].forEach(function(r){
+      [['Yuran bulanan', p.fee], ['Anggaran tempoh', p.estimate]].forEach(function(r){
         var t = el('div', 'tile'); t.appendChild(el('small', '', r[0]));
         t.appendChild(el('b', r[1] ? '' : 'ph', r[1] || '[sahkan]'));
         tiles.appendChild(t);
       });
-      a.appendChild(tiles); g.appendChild(a);
+      a.appendChild(tiles);
+      var fm = el('div', 'first-month'); fm.appendChild(el('h4', '', 'Bulan pertama sahaja'));
+      var ul = el('ul');
+      [['Pendaftaran', CONFIG.registration], ['Yuran pakej ' + p.name, p.fee], ['Buku Bahasa Melayu', CONFIG.book]].forEach(function(r){
+        var li = el('li'); li.appendChild(el('span', '', r[0])); li.appendChild(el('b', r[1] ? '' : 'ph', r[1] || '[sahkan]')); ul.appendChild(li);
+      });
+      fm.appendChild(ul); a.appendChild(fm); g.appendChild(a);
     });
-    var fg = $('#feeGrid'); fg.innerHTML = '';
-    [['Bulan pertama', CONFIG.fees.first, CONFIG.fees.firstDetail], ['Bulan seterusnya', CONFIG.fees.ongoing, CONFIG.fees.ongoingDetail]].forEach(function(r){
-      var f = el('div', 'fee'); f.appendChild(el('h3', '', r[0]));
-      f.appendChild(el('p', 'amt' + (r[1] ? '' : ' ph'), r[1] || '[RM sahkan]'));
-      f.appendChild(el('p', 'fine', r[2])); fg.appendChild(f);
-    });
+    if(pkgComplete()){
+      $('#faqFee').textContent = 'Yuran bulanan: ' + CONFIG.packages.map(function(p){ return p.name + ' ' + p.fee; }).join(', ') +
+        '. Bulan pertama termasuk pendaftaran ' + CONFIG.registration + ' dan buku Bahasa Melayu ' + CONFIG.book +
+        '. Bulan seterusnya, hanya yuran pakej bulanan. Harga ini untuk kelas fizikal.';
+      var ph = $('#faqFeePh'); if(ph) ph.remove();
+    }
   }
 
   /* ---------- Sembunyikan bahagian kosong dalam mod terbit ---------- */

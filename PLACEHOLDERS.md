@@ -16,8 +16,8 @@ Semua nilai yang belum disahkan diisi dalam objek `CONFIG` di hujung `index.html
 | Cawangan untuk setiap iklan | Parameter URL `?cawangan=<id>`, contohnya `seri-kembangan` | Tanpa parameter, pengunjung memilih sendiri dalam borang |
 | Foto sebenar (guru bersama anak, suasana kelas, aktiviti menunggu, kelas fizikal, sesi online) | `CONFIG.photos` | Slot foto disembunyikan. Hero menjadi satu lajur jika foto utama tiada |
 | Video testimoni dan petikan sebenar | `CONFIG.video`, `CONFIG.testimonials` | Seksyen testimoni disembunyikan |
-| Yuran bulanan, bilangan sesi, kekerapan kelas setiap pakej | `CONFIG.packages` | Perbandingan pakej diganti ayat ringkas dan CTA |
-| Kos bulan pertama dan bulan seterusnya | `CONFIG.fees` | Sama seperti di atas |
+| Harga kelas fizikal (yuran pakej, pendaftaran RM100, buku RM120, anggaran tempoh) | `CONFIG.packages`, `CONFIG.registration`, `CONFIG.book` | Sudah diisi daripada laman rasmi, 2 Disember 2026. Jika ada nilai kosong dalam versi terbit, perbandingan diganti ayat ringkas dan CTA |
+| Kos penghantaran buku | Tiada dalam `CONFIG` | Laman rasmi menyebut penghantaran tetapi tiada harga. Sahkan sama ada ada caj berasingan |
 | Teks persetujuan PDPA dan pautan Dasar Privasi | Dalam borang dan footer | Nota disembunyikan. Teks asas kekal |
 | Logo rasmi | `CONFIG.logo` | Wordmark sementara digunakan |
 
@@ -26,7 +26,10 @@ Semua nilai yang belum disahkan diisi dalam objek `CONFIG` di hujung `index.html
 - Julat umur 4 tahun 6 bulan hingga 10 tahun.
 - Anggaran tempoh pakej (6–7, 3–4 dan 1–2 bulan).
 - Kelayakan dan latihan guru, masa respons pasukan di WhatsApp.
-- "Bilangan sesi" dan "Kekerapan kelas" dalam perbandingan pakej masih diperlukan untuk memahami pakej. Jika laman rasmi tidak memaparkannya, beritahu saya dan saya buang daripada kad pakej.
+- Kad pakej tidak memaparkan bilangan sesi dan kekerapan kelas kerana laman rasmi tidak memaparkannya.
+- Anggaran tempoh ditulis sebagai "Anggaran tempoh" (Basic 6–8, Fast 5–6, Super Duper 3–4 bulan) dengan nota bahawa ia bergantung pada perkembangan anak. Laman rasmi menulis "Lancar Membaca 6-8 bulan", yang bunyinya seperti janji hasil.
+- Laman rasmi menulis "Yuran Pakej Fast" pada kad Super Duper. Halaman ini guna "Super Duper". Betulkan di laman rasmi.
+- Harga kelas online tidak dipaparkan. Halaman menyatakan "Untuk kelas online, tanya pasukan kami melalui WhatsApp".
 - Zon A / Zon B / Luar zon ialah data dalaman syarikat dan sudah dibuang daripada halaman.
 - Alamat Maxim: perkataan "One-Bedroom Apartment" daripada senarai dibuang kerana ia nampak seperti tajuk penyenaraian peta. Sahkan alamat paparan yang betul.
 - Telefon semua outlet ialah 012-542 6056 (sama dengan nombor WhatsApp). Footer memaparkan "Telefon dan WhatsApp".
