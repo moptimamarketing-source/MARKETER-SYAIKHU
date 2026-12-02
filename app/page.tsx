@@ -28,9 +28,7 @@ export default async function LinkHubPage() {
         ))}
       </div>
 
-      <div className="footer">
-        <a href="/dashboard">Analitik klik →</a>
-      </div>
+      <div className="footer">Minda Optima</div>
     </main>
   );
 }
