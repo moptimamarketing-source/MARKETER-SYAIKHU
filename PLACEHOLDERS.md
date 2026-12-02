@@ -27,8 +27,8 @@ Semua nilai yang belum disahkan diisi dalam objek `CONFIG` di hujung `index.html
 - Julat umur 4 tahun 6 bulan hingga 10 tahun.
 - Anggaran tempoh pakej (6–7, 3–4 dan 1–2 bulan).
 - Kelayakan dan latihan guru, masa respons pasukan di WhatsApp.
-- Waktu outlet (Isnin–Khamis, Jumaat, Sabtu, Ahad) dipaparkan di footer sebagai "Waktu operasi". Sahkan sama ada ia waktu kelas atau waktu pejabat, dan ubah label jika perlu. Jika ia waktu kelas fizikal, ia juga menjawab "tempoh sesi" dan "kekerapan" kelas fizikal.
-- Maksud "Zon A / Zon B / Luar zon" dan sama ada ia mempengaruhi yuran. Medan `zone` hanya disimpan dalaman.
+- Waktu outlet disahkan sebagai waktu operasi dan waktu kelas. Dipaparkan di footer ("Waktu operasi dan kelas") dan dalam baris "Waktu kelas" pada kad kelas fizikal. "Tempoh sesi" fizikal masih placeholder: Isnin–Khamis ialah 1 jam 30 minit, tetapi Sabtu dan Ahad lebih panjang, jadi sahkan bagaimana sesi hhujung minggu disusun.
+- Zon A / Zon B / Luar zon ialah data dalaman syarikat dan sudah dibuang daripada halaman.
 - Alamat Maxim: perkataan "One-Bedroom Apartment" daripada senarai dibuang kerana ia nampak seperti tajuk penyenaraian peta. Sahkan alamat paparan yang betul.
 - Telefon semua outlet ialah 012-542 6056 (sama dengan nombor WhatsApp). Footer memaparkan "Telefon dan WhatsApp".
 - Kod cawangan untuk URL iklan: `sri-gombak`, `taman-melawati`, `setapak`, `kl-traders-square`, `setiawangsa`, `wangsa-maju`, `selayang`, `ampang`, `sri-damansara`, `putrajaya-presint-15`, `bandar-baru-bangi`, `seri-kembangan`, `kajang-prima-saujana`, `bandar-seri-putra`, `shah-alam-seksyen-7`, dan `online`.
