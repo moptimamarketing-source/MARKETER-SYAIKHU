@@ -28,16 +28,13 @@ export async function POST(req: NextRequest) {
   try {
     const docRef = await db.collection("mo_registrations").add({
       branch: data.branch,
-      slot: data.slot,
-      childNickname: data.childNickname,
       childAge: data.childAge,
-      readingLevels: data.readingLevels,
-      languages: data.languages,
-      specialNeeds: data.specialNeeds || null,
-      guardianName: data.guardianName,
-      guardianWhatsapp: data.guardianWhatsapp,
-      consentPhotos: data.consentPhotos ?? false,
-      consentMarketing: data.consentMarketing ?? false,
+      childDob: data.childDob,
+      readingLevel: data.readingLevel,
+      healthIssues: data.healthIssues,
+      classLanguage: data.classLanguage || null,
+      startMonth: data.startMonth,
+      phone: data.phone,
       status: "new",
       createdAt: Timestamp.now(),
     });

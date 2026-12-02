@@ -1,11 +1,20 @@
-// TODO: replace with the real list of Minda Optima branches.
+// Real Minda Optima branch list (source: whatsform.com/fmo11)
 export const BRANCHES = [
-  "Cheras",
-  "Shah Alam",
-  "Puchong",
-  "Klang",
+  "Sri Gombak",
+  "Selayang",
+  "Bandar Sri Damansara",
+  "Melawati",
+  "KL Traders",
+  "Maxim, Sentul",
+  "Wangsa Maju (Seksyen 5)",
+  "Jalan Genting Klang, Setapak",
+  "Setiawangsa",
   "Ampang",
-  "Kajang",
-  "Setapak",
-  "Lain-lain / belum pasti",
+  "Seri Kembangan",
+  "Bandar Seri Putra",
+  "Bangi (Seksyen 9)",
+  "Prima Saujana Kajang",
+  "Putrajaya (Presint 15)",
+  "Shah Alam (Seksyen 7)",
+  "Kelas Online",
 ] as const;
