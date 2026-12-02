@@ -1,0 +1,377 @@
+<title>Borang Daftar Minda Optima</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* layout: centered hero band + single-card form, stacked sections, sticky-free single column at every width */
+:root {
+  --bg: #f4f7f5;
+  --surface: #ffffff;
+  --border: #e3e8e5;
+  --ink: #16241d;
+  --muted: #5b6b63;
+  --accent: #0d7a4f;
+  --accent-ink: #ffffff;
+  --accent-soft: #e4f3ea;
+  --danger: #c23b3b;
+  --font-display: "Space Grotesk", "Segoe UI", sans-serif;
+  --font-body: "Inter", "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f1613;
+    --surface: #161f1b;
+    --border: #253029;
+    --ink: #eef3f0;
+    --muted: #9fb0a7;
+    --accent: #34c285;
+    --accent-ink: #06130d;
+    --accent-soft: #15301f;
+    --danger: #e9837e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f1613;
+  --surface: #161f1b;
+  --border: #253029;
+  --ink: #eef3f0;
+  --muted: #9fb0a7;
+  --accent: #34c285;
+  --accent-ink: #06130d;
+  --accent-soft: #15301f;
+  --danger: #e9837e;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 2.5rem 4rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--accent-soft);
+  padding: .3rem .75rem;
+  border-radius: 999px;
+}
+.badge::before { content: "●"; font-size: .55rem; }
+
+.hero { text-align: center; margin-bottom: 1.75rem; }
+h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 5vw, 2.1rem);
+  margin: .6rem 0 .4rem;
+  text-wrap: balance;
+}
+.hero p { color: var(--muted); margin: 0 auto; max-width: 42ch; }
+
+.facts {
+  display: flex;
+  gap: .5rem;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin-top: 1rem;
+}
+.fact {
+  font-size: .78rem;
+  color: var(--muted);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: .3rem .7rem;
+}
+
+form {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  min-width: 0;
+}
+legend {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: .95rem;
+  padding-bottom: .5rem;
+  border-bottom: 1px solid var(--border);
+  width: 100%;
+  margin-bottom: .25rem;
+}
+
+label.field { display: flex; flex-direction: column; gap: .35rem; min-width: 0; }
+.field-label { font-size: .85rem; font-weight: 600; }
+.field-label .req { color: var(--danger); font-weight: 600; }
+.hint { font-size: .78rem; color: var(--muted); margin-top: -.2rem; }
+
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: .55rem;
+  padding: .6rem .75rem;
+}
+textarea { resize: vertical; min-height: 4.5rem; }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  gap: .5rem .75rem;
+}
+@media (max-width: 420px) { .check-grid { grid-template-columns: 1fr; } }
+.check {
+  display: flex;
+  align-items: flex-start;
+  gap: .5rem;
+  font-size: .85rem;
+  min-width: 0;
+}
+.check input { margin-top: .2rem; accent-color: var(--accent); flex: none; }
+
+.consent-list { display: flex; flex-direction: column; gap: .85rem; }
+.consent { display: flex; gap: .6rem; align-items: flex-start; font-size: .85rem; }
+.consent input { margin-top: .2rem; accent-color: var(--accent); flex: none; }
+.consent strong { font-weight: 700; }
+
+button[type="submit"] {
+  font: inherit;
+  font-weight: 600;
+  background: var(--accent);
+  color: var(--accent-ink);
+  border: 0;
+  border-radius: .6rem;
+  padding: .8rem 1rem;
+  cursor: pointer;
+}
+button[type="submit"]:hover { filter: brightness(1.05); }
+
+.layout-note {
+  text-align: center;
+  font-size: .78rem;
+  color: var(--muted);
+  margin-top: 1.25rem;
+}
+.layout-note button {
+  font: inherit;
+  color: var(--accent);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  cursor: pointer;
+  padding: 0;
+}
+
+[hidden] { display: none !important; }
+
+.success-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  padding: 2.25rem 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: .9rem;
+  align-items: center;
+}
+.success-icon {
+  width: 3rem; height: 3rem;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.4rem;
+}
+.success-card h2 { font-family: var(--font-display); margin: 0; font-size: 1.3rem; }
+.success-card p { color: var(--muted); margin: 0; max-width: 34ch; }
+.wa-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 600;
+  text-decoration: none;
+  border-radius: .6rem;
+  padding: .7rem 1.1rem;
+  font-size: .9rem;
+}
+</style>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+<div class="page">
+  <div id="formView">
+    <div class="hero">
+      <span class="badge">Pendaftaran kini dibuka</span>
+      <h1>Daftar Tempat Anak — Minda Optima</h1>
+      <p>Kelas Bacaan Intensif, bersemuka di cawangan berhampiran.</p>
+      <div class="facts">
+        <span class="fact">5–31 Dis 2026</span>
+        <span class="fact">24 sesi</span>
+        <span class="fact">8 cawangan</span>
+      </div>
+    </div>
+
+    <form id="mockForm">
+      <fieldset>
+        <legend>Cawangan &amp; Masa</legend>
+        <label class="field">
+          <span class="field-label">Cawangan <span class="req">*</span></span>
+          <select required>
+            <option value="" disabled selected>Pilih cawangan</option>
+            <option>Cheras</option>
+            <option>Shah Alam</option>
+            <option>Puchong</option>
+            <option>Klang</option>
+            <option>Ampang</option>
+            <option>Kajang</option>
+            <option>Setapak</option>
+            <option>Lain-lain / belum pasti</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="field-label">Slot Kelas <span class="req">*</span></span>
+          <select required>
+            <option value="" disabled selected>Pilih slot</option>
+            <option>Slot 1 (9:00 – 10:30 pagi)</option>
+            <option>Slot 2 (11:00 pagi – 12:30 tengahari)</option>
+          </select>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Tentang Anak</legend>
+        <label class="field">
+          <span class="field-label">Nama Panggilan Anak <span class="req">*</span></span>
+          <input type="text" placeholder="Contoh: Danial" required>
+        </label>
+        <label class="field">
+          <span class="field-label">Umur Anak <span class="req">*</span></span>
+          <input type="number" min="3" max="18" required>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Tahap Bacaan Anak <span class="req">*</span></span>
+          <div class="check-grid">
+            <label class="check"><input type="checkbox"> Belum mengenal huruf</label>
+            <label class="check"><input type="checkbox"> Mengenal huruf</label>
+            <label class="check"><input type="checkbox"> Boleh mengeja</label>
+            <label class="check"><input type="checkbox"> Boleh membaca ayat mudah</label>
+            <label class="check"><input type="checkbox"> Lancar membaca</label>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="field-label">Bahasa Pilihan <span class="req">*</span></span>
+          <div class="check-grid">
+            <label class="check"><input type="checkbox"> Bahasa Malaysia</label>
+            <label class="check"><input type="checkbox"> Bahasa Inggeris</label>
+            <label class="check"><input type="checkbox"> Bahasa Cina</label>
+          </div>
+        </div>
+
+        <label class="field">
+          <span class="field-label">Masalah Kesihatan / Keperluan Khas (pilihan)</span>
+          <textarea placeholder="Nyatakan secara ringkas supaya kami boleh semak kesesuaian"></textarea>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Ibu, Bapa atau Penjaga</legend>
+        <label class="field">
+          <span class="field-label">Nama Penjaga <span class="req">*</span></span>
+          <input type="text" required>
+        </label>
+        <label class="field">
+          <span class="field-label">No. WhatsApp <span class="req">*</span></span>
+          <input type="tel" placeholder="01X-XXXXXXX" required>
+        </label>
+      </fieldset>
+
+      <fieldset>
+        <legend>Persetujuan</legend>
+        <div class="consent-list">
+          <label class="consent">
+            <input type="checkbox" required>
+            <span><strong>Wajib.</strong> Saya bersetuju Minda Optima menyimpan dan menggunakan maklumat ini untuk menjalankan pendaftaran dan menghubungi saya.</span>
+          </label>
+          <label class="consent">
+            <input type="checkbox">
+            <span><strong>Pilihan.</strong> Gambar semasa kelas untuk laporan kemajuan anak.</span>
+          </label>
+          <label class="consent">
+            <input type="checkbox">
+            <span><strong>Pilihan.</strong> Gambar/video digunakan untuk media sosial dan iklan.</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <button type="submit">Hantar Pendaftaran</button>
+    </form>
+
+    <p class="layout-note">Pratonton layout sahaja — <button type="button" id="showSuccess">lihat skrin lepas submit →</button></p>
+  </div>
+
+  <div id="successView" hidden>
+    <div class="success-card">
+      <div class="success-icon">✓</div>
+      <h2>Pendaftaran berjaya dihantar!</h2>
+      <p>Pihak kami akan hubungi anda melalui WhatsApp dalam masa 24 jam untuk sahkan tempat.</p>
+      <a class="wa-btn" href="#" onclick="return false">WhatsApp team kami sekali lagi</a>
+    </div>
+    <p class="layout-note"><button type="button" id="backToForm">← balik ke borang</button></p>
+  </div>
+</div>
+
+<script>
+document.getElementById('mockForm').addEventListener('submit', function (e) {
+  e.preventDefault();
+  document.getElementById('formView').hidden = true;
+  document.getElementById('successView').hidden = false;
+});
+document.getElementById('showSuccess').addEventListener('click', function () {
+  document.getElementById('formView').hidden = true;
+  document.getElementById('successView').hidden = false;
+});
+document.getElementById('backToForm').addEventListener('click', function () {
+  document.getElementById('successView').hidden = true;
+  document.getElementById('formView').hidden = false;
+});
+</script>
