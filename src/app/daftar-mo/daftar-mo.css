@@ -29,14 +29,7 @@
 .dmHeroInner { max-width: 640px; margin: 0 auto; }
 
 .dmBrand { display: flex; align-items: center; gap: .9rem; }
-.dmBrandIcon {
-  width: 56px; height: 56px; border-radius: 16px; flex: none;
-  background: radial-gradient(circle at 30% 20%, #1c4566, var(--navy-deep));
-  display: flex; align-items: center; justify-content: center;
-}
-.dmBrandIcon span {
-  font-weight: 700; color: var(--gold); font-size: 1.4rem; letter-spacing: .02em;
-}
+.dmBrandLogo { flex: none; border-radius: 12px; }
 .dmBrandName { font-weight: 700; color: #fff; font-size: 1.2rem; line-height: 1.1; }
 .dmBrandSub { color: var(--hero-muted-2); font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; }
 

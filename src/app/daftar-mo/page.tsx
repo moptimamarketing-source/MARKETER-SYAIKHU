@@ -120,9 +120,14 @@ export default function DaftarMoPage() {
       <div className={`dmHero dmSidePad`}>
         <div className="dmHeroInner">
           <div className="dmBrand">
-            <div className="dmBrandIcon">
-              <span className={fredoka.className}>MO</span>
-            </div>
+            <Image
+              src="/minda-optima-logo.webp"
+              alt="Minda Optima"
+              width={56}
+              height={56}
+              className="dmBrandLogo"
+              priority
+            />
             <div>
               <div className={`dmBrandName ${fredoka.className}`}>Minda Optima</div>
               <div className="dmBrandSub">Kelas Bacaan Kanak-Kanak</div>
