@@ -1,9 +1,13 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { Fredoka } from "next/font/google";
 import { BRANCHES } from "@/lib/branches";
 import { CLASS_LANGUAGES } from "@/lib/registration-schema-mo";
 import { buildWhatsappLink } from "@/lib/whatsapp";
+import "./daftar-mo.css";
+
+const fredoka = Fredoka({ subsets: ["latin"], weight: ["500", "600", "700"] });
 
 // Testimonial videos from the reference lead form (whatsform.com/fmo11)
 const TESTIMONIAL_VIDEO_IDS = ["g2EV4_4sNT0", "Y5BXWtewBB0", "HMdVfIsjZEc"];
@@ -14,6 +18,8 @@ export default function DaftarMoPage() {
   const [status, setStatus] = useState<Status>("idle");
   const [errorMessage, setErrorMessage] = useState("");
   const [whatsappLink, setWhatsappLink] = useState<string | null>(null);
+  const [branch, setBranch] = useState("");
+  const [classLanguage, setClassLanguage] = useState("");
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -23,12 +29,10 @@ export default function DaftarMoPage() {
     const form = e.currentTarget;
     const formData = new FormData(form);
 
-    const branch = String(formData.get("branch") || "");
     const childAge = String(formData.get("childAge") || "");
     const childDob = String(formData.get("childDob") || "");
     const readingLevel = String(formData.get("readingLevel") || "");
     const healthIssues = String(formData.get("healthIssues") || "");
-    const classLanguage = String(formData.get("classLanguage") || "");
     const startMonth = String(formData.get("startMonth") || "");
     const phone = String(formData.get("phone") || "");
 
@@ -72,6 +76,8 @@ export default function DaftarMoPage() {
       setWhatsappLink(link);
       setStatus("success");
       form.reset();
+      setBranch("");
+      setClassLanguage("");
 
       if (link) {
         window.open(link, "_blank");
@@ -84,52 +90,111 @@ export default function DaftarMoPage() {
 
   if (status === "success") {
     return (
-      <main className="flex-1 flex items-center justify-center p-6">
-        <div className="max-w-md text-center space-y-4">
-          <h1 className="text-2xl font-semibold text-emerald-700">
-            Pendaftaran berjaya dihantar!
-          </h1>
-          <p className="text-gray-600">
-            WhatsApp sudah terbuka untuk teruskan perbualan dengan team kami.
-          </p>
-          {whatsappLink && (
-            <a
-              href={whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-lg bg-[#25D366] text-white font-medium px-5 py-2.5 hover:brightness-95 transition"
-            >
-              Submit on WhatsApp sekali lagi
-            </a>
-          )}
+      <main className={`flex-1 dmRoot ${fredoka.className}`}>
+        <div className="dmSuccessWrap">
+          <div className="dmSuccessCard">
+            <div className="dmSuccessIcon">✓</div>
+            <h2>Pendaftaran berjaya dihantar!</h2>
+            <p style={{ fontFamily: "Arial, sans-serif", fontWeight: 400 }}>
+              WhatsApp sudah terbuka untuk teruskan perbualan dengan team kami.
+            </p>
+            {whatsappLink && (
+              <a
+                className="dmWaBtn"
+                href={whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                WhatsApp team kami sekali lagi
+              </a>
+            )}
+          </div>
         </div>
       </main>
     );
   }
 
   return (
-    <main className="flex-1 flex justify-center p-6">
-      <form
-        onSubmit={handleSubmit}
-        className="w-full max-w-lg space-y-5 bg-white p-6 rounded-xl shadow-sm border border-gray-100"
-      >
-        <div className="space-y-1">
-          <h1 className="text-xl font-bold text-gray-900">
+    <main className={`flex-1 dmRoot`}>
+      <div className={`dmHero dmSidePad`}>
+        <div className="dmHeroInner">
+          <div className="dmBrand">
+            <div className="dmBrandIcon">
+              <span className={fredoka.className}>MO</span>
+            </div>
+            <div>
+              <div className={`dmBrandName ${fredoka.className}`}>Minda Optima</div>
+              <div className="dmBrandSub">Kelas Bacaan Kanak-Kanak</div>
+            </div>
+          </div>
+
+          <span className="dmEyebrow">Pendaftaran kini dibuka</span>
+          <h1 className={`dmHeadline ${fredoka.className}`}>
             Daftar Kelas Membaca Minda Optima Sekarang!
           </h1>
-          <p className="text-sm text-gray-500">
-            Sejak 1995, kami mengamalkan <strong>Teknik Artikulasi</strong>{" "}
-            untuk membantu anak anda mula membaca <strong>seawal 22 hari</strong>.
+          <p className="dmHeroCopy">
+            Sejak 1995, kami mengamalkan <strong>Teknik Artikulasi</strong> untuk
+            membantu anak anda mula membaca <strong>seawal 22 hari</strong>.
           </p>
-        </div>
 
-        <div className="space-y-3">
+          <div className="dmStats">
+            <div>
+              <div className="dmStatLabel">Sejak</div>
+              <div className="dmStatValue">1995</div>
+            </div>
+            <div>
+              <div className="dmStatLabel">Mula Baca</div>
+              <div className="dmStatValue">Seawal 22 hari</div>
+            </div>
+            <div>
+              <div className="dmStatLabel">Cawangan</div>
+              <div className="dmStatValue">17 lokasi</div>
+            </div>
+          </div>
+
+          <a className={`dmCta ${fredoka.className}`} href="#borang">
+            Daftar sekarang
+          </a>
+        </div>
+      </div>
+
+      <div className={`dmCardWrap dmSidePad`}>
+        <div className="dmProgramCard">
+          <div className={`dmBanner ${fredoka.className}`}>
+            <span>Kad Program</span>
+            <span>Membaca</span>
+          </div>
+          <div className="dmBody">
+            <div className="dmBaca">
+              <span className={`dmBaBlock ${fredoka.className}`}>ba</span>
+              <span className={`dmCaBlock ${fredoka.className}`}>ca</span>
+            </div>
+            <div className="dmKicker">Teknik Artikulasi</div>
+            <div className={`dmDays ${fredoka.className}`}>Bacaan seawal</div>
+            <div className={`dmDays dmTeal ${fredoka.className}`}>22 hari</div>
+            <div className="dmMetaRow">
+              <span>Bersemuka + Online</span>
+              <span>17 cawangan</span>
+            </div>
+            <div className="dmRingDeco" />
+          </div>
+        </div>
+      </div>
+
+      <div id="borang" className={`dmFormSection dmSidePad`}>
+        <span className="dmStepTag">01–03</span>
+        <h2 className={`dmFormTitle ${fredoka.className}`}>Daftar tempat anak</h2>
+        <p className="dmFormIntro">
+          Isi maklumat ringkas di bawah. Selepas hantar, WhatsApp akan terbuka
+          untuk Puan/Encik teruskan perbualan dengan team kami.
+        </p>
+
+        <div className="dmVideoList">
           {TESTIMONIAL_VIDEO_IDS.map((id) => (
-            <div key={id} className="aspect-video w-full overflow-hidden rounded-lg">
+            <div key={id} className="dmVideoBox">
               <iframe
                 src={`https://www.youtube.com/embed/${id}`}
                 title="Testimoni Minda Optima"
-                className="h-full w-full"
                 allow="encrypted-media; fullscreen"
                 referrerPolicy="strict-origin-when-cross-origin"
               />
@@ -137,106 +202,148 @@ export default function DaftarMoPage() {
           ))}
         </div>
 
-        {/* honeypot field, hidden from real users */}
-        <input
-          type="text"
-          name="company"
-          tabIndex={-1}
-          autoComplete="off"
-          className="hidden"
-        />
+        <div className="dmBigCard">
+          <form onSubmit={handleSubmit}>
+            <input type="text" name="company" tabIndex={-1} autoComplete="off" className="hidden" />
 
-        <div className="space-y-2">
-          <span className="field-label">
-            Cawangan<span className="text-red-500"> *</span>
-          </span>
-          <div className="flex flex-col gap-1.5">
-            {BRANCHES.map((b) => (
-              <label key={b} className="flex items-center gap-2 text-sm text-gray-700">
-                <input type="radio" name="branch" value={b} required />
-                {b}
+            <div className="dmStep">
+              <div className="dmStepHead">
+                <span className={`dmStepNum ${fredoka.className}`}>1</span>
+                <div>
+                  <h2 className={fredoka.className}>Cawangan</h2>
+                  <p>Pilih lokasi berdekatan anda.</p>
+                </div>
+              </div>
+
+              <div>
+                <span className="dmFieldLabel">
+                  Cawangan<span className="dmReq"> *</span>
+                </span>
+                <div className="dmOptGrid">
+                  {BRANCHES.map((b) => (
+                    <button
+                      key={b}
+                      type="button"
+                      className={`dmOpt ${branch === b ? "dmOptSelected" : ""}`}
+                      onClick={() => setBranch(b)}
+                    >
+                      {b}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="dmStep">
+              <div className="dmStepHead">
+                <span className={`dmStepNum ${fredoka.className}`}>2</span>
+                <div>
+                  <h2 className={fredoka.className}>Tentang anak</h2>
+                  <p>Bantu tutor faham keperluan anak.</p>
+                </div>
+              </div>
+
+              <label>
+                <span className="dmFieldLabel">
+                  Umur Anak<span className="dmReq"> *</span>
+                </span>
+                <input name="childAge" type="number" min={1} max={18} required className="dmInput" />
               </label>
-            ))}
-          </div>
-        </div>
 
-        <Field label="Umur Anak" required>
-          <input name="childAge" type="number" min={1} max={18} required className="input" />
-        </Field>
-
-        <Field label="Tarikh Lahir Anak" required hint="Contoh: 1/1/2020">
-          <input name="childDob" type="text" placeholder="1/1/2020" required className="input" />
-        </Field>
-
-        <Field
-          label="Tahap Bacaan Anak"
-          required
-          hint="Contoh: Gagap, Tak Lancar, Tak Kenal Huruf, Masalah Mengeja dll"
-        >
-          <input name="readingLevel" type="text" required className="input" />
-        </Field>
-
-        <Field
-          label="Masalah Kesihatan / Pembelajaran"
-          required
-          hint="Contoh: Speech Delay, Slow Learner, Dyslexia, Autism, ADHD dll"
-        >
-          <input name="healthIssues" type="text" required className="input" />
-        </Field>
-
-        <div className="space-y-2">
-          <span className="field-label">Pilih Kelas Membaca</span>
-          <div className="flex flex-col gap-1.5">
-            {CLASS_LANGUAGES.map((lang) => (
-              <label key={lang} className="flex items-center gap-2 text-sm text-gray-700">
-                <input type="radio" name="classLanguage" value={lang} />
-                {lang}
+              <label>
+                <span className="dmFieldLabel">
+                  Tarikh Lahir Anak<span className="dmReq"> *</span>
+                </span>
+                <span className="dmHint">Contoh: 1/1/2020</span>
+                <input name="childDob" type="text" placeholder="1/1/2020" required className="dmInput" />
               </label>
-            ))}
-          </div>
+
+              <label>
+                <span className="dmFieldLabel">
+                  Tahap Bacaan Anak<span className="dmReq"> *</span>
+                </span>
+                <span className="dmHint">
+                  Contoh: Gagap, Tak Lancar, Tak Kenal Huruf, Masalah Mengeja dll
+                </span>
+                <input name="readingLevel" type="text" required className="dmInput" />
+              </label>
+
+              <label>
+                <span className="dmFieldLabel">
+                  Masalah Kesihatan / Pembelajaran<span className="dmReq"> *</span>
+                </span>
+                <span className="dmHint">
+                  Contoh: Speech Delay, Slow Learner, Dyslexia, Autism, ADHD dll
+                </span>
+                <input name="healthIssues" type="text" required className="dmInput" />
+              </label>
+
+              <div>
+                <span className="dmFieldLabel">Pilih Kelas Membaca</span>
+                <span className="dmSubLabel">Pilihan</span>
+                <div className="dmOptGrid">
+                  {CLASS_LANGUAGES.map((lang) => (
+                    <button
+                      key={lang}
+                      type="button"
+                      className={`dmOpt ${classLanguage === lang ? "dmOptSelected" : ""}`}
+                      onClick={() => setClassLanguage(classLanguage === lang ? "" : lang)}
+                    >
+                      {lang}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            <div className="dmStep">
+              <div className="dmStepHead">
+                <span className={`dmStepNum ${fredoka.className}`}>3</span>
+                <div>
+                  <h2 className={fredoka.className}>Bila &amp; Hubungi</h2>
+                  <p>Untuk team hubungi selepas pendaftaran.</p>
+                </div>
+              </div>
+
+              <label>
+                <span className="dmFieldLabel">
+                  Bila Nak Mula Kelas Anak?<span className="dmReq"> *</span>
+                </span>
+                <span className="dmHint">Contoh: Mei 2026</span>
+                <input name="startMonth" type="text" required className="dmInput" />
+              </label>
+
+              <label>
+                <span className="dmFieldLabel">
+                  No. WhatsApp<span className="dmReq"> *</span>
+                </span>
+                <input name="phone" type="tel" placeholder="01X-XXXXXXX" required className="dmInput" />
+              </label>
+              <p className="dmHint">Team kami akan WhatsApp nombor ini untuk teruskan perbualan.</p>
+            </div>
+
+            {status === "error" && <p className="dmErrorText">{errorMessage}</p>}
+
+            <div className="dmProgressBar">
+              {branch ? "Cawangan dipilih" : "Pilih cawangan untuk teruskan"}
+            </div>
+            <div className="dmSubmitWrap">
+              <button
+                type="submit"
+                disabled={status === "submitting" || !branch}
+                className={`dmSubmitBtn ${fredoka.className}`}
+              >
+                {status === "submitting" ? "Menghantar..." : "Hantar pendaftaran"}
+              </button>
+            </div>
+          </form>
         </div>
+      </div>
 
-        <Field label="Bila Nak Mula Kelas Anak?" required hint="Contoh: Mei 2026">
-          <input name="startMonth" type="text" required className="input" />
-        </Field>
-
-        <Field label="No. Telefon" required>
-          <input name="phone" type="tel" placeholder="01X-XXXXXXX" required className="input" />
-        </Field>
-
-        {status === "error" && <p className="text-sm text-red-600">{errorMessage}</p>}
-
-        <button
-          type="submit"
-          disabled={status === "submitting"}
-          className="w-full rounded-lg bg-[#25D366] text-white font-medium py-2.5 hover:brightness-95 disabled:opacity-60 transition"
-        >
-          {status === "submitting" ? "Menghantar..." : "Submit on WhatsApp"}
-        </button>
-      </form>
+      <div className={`dmFooterBar dmSidePad`}>
+        <span>Minda Optima</span>
+        <span>Kelas Bacaan Kanak-Kanak</span>
+      </div>
     </main>
-  );
-}
-
-function Field({
-  label,
-  required,
-  hint,
-  children,
-}: {
-  label: string;
-  required?: boolean;
-  hint?: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <label className="block space-y-1">
-      <span className="field-label">
-        {label}
-        {required && <span className="text-red-500"> *</span>}
-      </span>
-      {hint && <span className="block text-xs text-gray-400">{hint}</span>}
-      {children}
-    </label>
   );
 }
