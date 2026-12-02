@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { prisma } from "@/lib/prisma";
-import { requireAdmin } from "@/lib/session";
+import { requireStaff } from "@/lib/session";
 
 function slugify(input: string): string {
   return input
@@ -14,7 +14,7 @@ function slugify(input: string): string {
 }
 
 export async function createLinkAction(formData: FormData) {
-  await requireAdmin();
+  await requireStaff();
 
   const title = String(formData.get("title") ?? "").trim();
   const url = String(formData.get("url") ?? "").trim();
@@ -39,7 +39,7 @@ export async function createLinkAction(formData: FormData) {
 }
 
 export async function updateLinkAction(formData: FormData) {
-  await requireAdmin();
+  await requireStaff();
 
   const id = String(formData.get("id") ?? "");
   const title = String(formData.get("title") ?? "").trim();
@@ -62,7 +62,7 @@ export async function updateLinkAction(formData: FormData) {
 }
 
 export async function deleteLinkAction(formData: FormData) {
-  await requireAdmin();
+  await requireStaff();
 
   const id = String(formData.get("id") ?? "");
   if (!id) throw new Error("Missing link id.");

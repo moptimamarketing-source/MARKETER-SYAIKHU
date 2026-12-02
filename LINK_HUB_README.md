@@ -10,80 +10,69 @@ and an admin panel to manage links without touching code.
 - `/r/[slug]` — every link on the page actually points here first. It logs
   the click (timestamp, referrer, user agent, a hashed IP) then redirects
   to the real destination.
-- `/login` — staff login.
-- `/dashboard` — **staff-only** analytics: clicks per link, filterable by
-  3/7/14/30 days, this month, last month, a specific month, a custom date
-  range, or all-time ("Maksimum"). Requires login.
-- `/admin` — **admin-only**: add, edit, reorder, activate/deactivate, and
-  delete links. Requires an ADMIN account (STAFF accounts can view
-  `/dashboard` but not `/admin`).
+- `/login` — staff login with a single shared password (no accounts/emails).
+- `/dashboard` — analytics: clicks per link, filterable by 3/7/14/30 days,
+  this month, last month, a specific month, a custom date range, or
+  all-time ("Maksimum").
+- `/admin` — add, edit, reorder, activate/deactivate, and delete links.
 
-All link content, click data, and staff accounts live in a database
+Both `/dashboard` and `/admin` require the same staff login.
+
+Link content and click data live in a Postgres database (Supabase)
 managed with Prisma.
 
-## Getting started (local dev)
+## Getting started
 
-```bash
-npm install
-cp .env.example .env
-```
+1. Copy `.env.example` to `.env` and fill in:
+   - `DATABASE_URL` — your Supabase Postgres connection string (use the
+     "Transaction pooler" one, port 6543).
+   - `AUTH_SECRET` — generate with
+     `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
+   - `STAFF_PASSWORD` — the shared password staff use to log in.
+2. Create the tables: open your Supabase project → **SQL Editor** → paste
+   the contents of `prisma/setup.sql` → run it once. (This container's
+   network can't reach Postgres directly, so this step can't be automated
+   from here — see "Why a SQL file?" below.)
+3. Install and run:
+   ```bash
+   npm install
+   npm run db:seed   # adds example links
+   npm run dev
+   ```
+4. Open `http://localhost:3000` for the public link hub, `/login` to sign
+   in, then `/dashboard` or `/admin`.
 
-Edit `.env`:
-- `AUTH_SECRET` — generate one with
-  `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`
-- `ADMIN_EMAIL` / `ADMIN_PASSWORD` — your first admin login (only used the
-  first time you seed).
+### Why a SQL file instead of `prisma db push`?
 
-```bash
-npm run db:push
-npm run db:seed
-npm run dev
-```
-
-Then open `http://localhost:3000` for the public link hub,
-`http://localhost:3000/login` to sign in, and from there
-`/dashboard` (analytics) or `/admin` (manage links).
+`prisma db push`/`migrate` need a direct Postgres (TCP) connection, which
+isn't reachable from this sandboxed environment. `prisma/setup.sql` was
+generated once with `npx prisma migrate diff --from-empty --to-schema-datamodel prisma/schema.prisma --script`
+(no DB connection needed) and checked in so it can be run manually in the
+Supabase SQL Editor. If your own machine or CI *can* reach the database
+directly, you can just run `npm run db:push` instead and skip the SQL file.
 
 ## Managing links
 
-Day-to-day, admins manage links themselves at `/admin` — no code or
-redeploy needed. `prisma/seed.ts` is only for the initial example links
-and is safe to re-run (it upserts by slug).
+Admins manage links themselves at `/admin` — no code or redeploy needed.
+`prisma/seed.ts` is only for the initial example links and is safe to
+re-run (it upserts by slug).
 
-## Managing staff accounts
+## Staff access
 
-The first account comes from `ADMIN_EMAIL` / `ADMIN_PASSWORD` in `.env`
-via `npm run db:seed`. To add more staff or admins afterwards:
+There are no individual accounts — every staff member uses the same
+`STAFF_PASSWORD` to log in at `/login`, which unlocks both `/dashboard`
+and `/admin`. To change it, update `STAFF_PASSWORD` wherever the app is
+deployed (and tell staff the new password) — everyone's existing login
+session stays valid until it expires (7 days) or they log out.
 
-```bash
-npm run create-user -- someone@mindaoptima.com "their-password" STAFF
-npm run create-user -- another-admin@mindaoptima.com "their-password" ADMIN
-```
+## Deploying to production (e.g. Vercel)
 
-(Omit the role, or pass anything other than `ADMIN`, to create a STAFF
-account — STAFF can view `/dashboard` but not `/admin`.)
-
-## Deploying to production
-
-The dev setup uses SQLite (a local file), which is fine locally but
-**will not persist** on serverless hosts like Vercel (each request can run
-in a fresh, ephemeral filesystem). Before deploying:
-
-1. Create a persistent Postgres database (e.g. [Neon](https://neon.tech),
-   [Supabase](https://supabase.com), or Railway — all have free tiers).
-2. In `prisma/schema.prisma`, change:
-   ```prisma
-   datasource db {
-     provider = "postgresql"
-     url      = env("DATABASE_URL")
-   }
-   ```
-3. Set these as environment variables on your hosting provider (never
-   commit them): `DATABASE_URL` (Postgres connection string), `AUTH_SECRET`,
-   `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
-4. Run `npx prisma db push` once against that database, then
-   `npm run db:seed` to create the first admin and example links.
-5. Deploy (e.g. `vercel`).
+1. Push this repo to GitHub (already done) and import it in Vercel.
+2. Set environment variables in Vercel: `DATABASE_URL`, `AUTH_SECRET`,
+   `STAFF_PASSWORD` (same values as your `.env`, or rotate them for prod).
+3. Deploy. Since the tables were already created via `prisma/setup.sql`,
+   no extra migration step is needed at deploy time.
+4. Visit `/admin` on the live URL to add your real links.
 
 ## Security & privacy notes
 
@@ -91,10 +80,11 @@ in a fresh, ephemeral filesystem). Before deploying:
   one-way SHA-256 hash truncated to 16 hex characters (`lib/hash.ts`),
   kept only to roughly distinguish repeat visits, not identify anyone.
 - Staff sessions are a signed, httpOnly cookie (JWT via `jose`), verified
-  on every request to `/dashboard` and `/admin` by `proxy.ts`. Passwords
-  are hashed with scrypt (`lib/password.ts`) — never stored in plain text.
-- Change `ADMIN_PASSWORD` to something strong before deploying, and treat
-  `AUTH_SECRET` like any other secret.
+  on every request to `/dashboard` and `/admin` by `proxy.ts`.
+  `STAFF_PASSWORD` is compared with a constant-time hash comparison
+  (`lib/password.ts`), not stored anywhere in the database.
+- Treat `STAFF_PASSWORD`, `AUTH_SECRET`, and `DATABASE_URL` as secrets —
+  never commit them (`.env` is gitignored).
 
 ## Branding
 

@@ -16,18 +16,9 @@ datasource db {
 // Table names are prefixed with linkhub_ so this app can safely share a
 // database/project with other apps (e.g. an existing Supabase project)
 // without colliding with their tables.
-
-// SQLite has no native enum type, so role is a plain string ("ADMIN" | "STAFF"),
-// validated in application code (see lib/auth.ts).
-model User {
-  id           String   @id @default(cuid())
-  email        String   @unique
-  passwordHash String
-  role         String   @default("STAFF")
-  createdAt    DateTime @default(now())
-
-  @@map("linkhub_user")
-}
+//
+// Staff access is a single shared password (STAFF_PASSWORD env var,
+// see lib/auth.ts) rather than per-user accounts, so there is no User table.
 
 model Link {
   id        String   @id @default(cuid())

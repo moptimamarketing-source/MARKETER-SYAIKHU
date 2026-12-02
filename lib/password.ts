@@ -1,18 +1,16 @@
-// Node-only (uses `crypto`'s scrypt) — never import this from middleware/proxy
+// Node-only (uses `crypto`) — never import this from proxy.ts / middleware
 // or any other code that runs on the Edge runtime.
-import { randomBytes, scryptSync, timingSafeEqual } from "crypto";
+import { createHash, timingSafeEqual } from "crypto";
 
-export function hashPassword(password: string): string {
-  const salt = randomBytes(16).toString("hex");
-  const hash = scryptSync(password, salt, 64).toString("hex");
-  return `${salt}:${hash}`;
-}
-
-export function verifyPassword(password: string, stored: string): boolean {
-  const [salt, hash] = stored.split(":");
-  if (!salt || !hash) return false;
-  const candidate = scryptSync(password, salt, 64);
-  const expected = Buffer.from(hash, "hex");
-  if (candidate.length !== expected.length) return false;
-  return timingSafeEqual(candidate, expected);
+// Constant-time comparison against the single shared staff password, so a
+// slow string === doesn't leak timing information about how much of the
+// password matched.
+export function verifyStaffPassword(input: string): boolean {
+  const expected = process.env.STAFF_PASSWORD;
+  if (!expected) {
+    throw new Error("STAFF_PASSWORD env var is not set. Add one in .env.");
+  }
+  const a = createHash("sha256").update(input).digest();
+  const b = createHash("sha256").update(expected).digest();
+  return timingSafeEqual(a, b);
 }

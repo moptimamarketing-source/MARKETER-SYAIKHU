@@ -11,19 +11,15 @@ export default async function LoginPage({
     <main className="page">
       <div className="avatar">MO</div>
       <div className="brand-name">Minda Optima</div>
-      <div className="brand-tagline">Log masuk staf — akses analitik &amp; admin link</div>
+      <div className="brand-tagline">Log masuk staf — akses analitik &amp; urus link</div>
 
       <form action={loginAction} className="login-form">
         <input type="hidden" name="next" value={next ?? "/dashboard"} />
         <label>
-          Emel
-          <input type="email" name="email" required autoFocus />
-        </label>
-        <label>
           Kata laluan
-          <input type="password" name="password" required />
+          <input type="password" name="password" required autoFocus />
         </label>
-        {error && <p className="form-error">Emel atau kata laluan salah.</p>}
+        {error && <p className="form-error">Kata laluan salah.</p>}
         <button type="submit">Log masuk</button>
       </form>
     </main>

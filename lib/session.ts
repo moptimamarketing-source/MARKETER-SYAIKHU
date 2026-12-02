@@ -1,21 +1,13 @@
 import { cookies } from "next/headers";
-import { SESSION_COOKIE, verifySession, type SessionPayload } from "@/lib/auth";
+import { SESSION_COOKIE, verifySession } from "@/lib/auth";
 
-export async function getSession(): Promise<SessionPayload | null> {
+export async function isStaff(): Promise<boolean> {
   const cookieStore = await cookies();
   const token = cookieStore.get(SESSION_COOKIE)?.value;
-  if (!token) return null;
+  if (!token) return false;
   return verifySession(token);
 }
 
-export async function requireStaff(): Promise<SessionPayload> {
-  const session = await getSession();
-  if (!session) throw new Error("UNAUTHENTICATED");
-  return session;
-}
-
-export async function requireAdmin(): Promise<SessionPayload> {
-  const session = await requireStaff();
-  if (session.role !== "ADMIN") throw new Error("FORBIDDEN");
-  return session;
+export async function requireStaff(): Promise<void> {
+  if (!(await isStaff())) throw new Error("UNAUTHENTICATED");
 }

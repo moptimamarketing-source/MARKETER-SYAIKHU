@@ -1,13 +1,11 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/session";
 import { logoutAction } from "@/app/actions/auth";
 import { createLinkAction, updateLinkAction, deleteLinkAction } from "@/app/actions/links";
 
 export const dynamic = "force-dynamic";
 
 export default async function AdminPage() {
-  const session = await getSession();
   const links = await prisma.link.findMany({ orderBy: { order: "asc" } });
 
   return (
@@ -15,9 +13,6 @@ export default async function AdminPage() {
       <div className="dash-header">
         <div>
           <h1>Urus Link — Minda Optima</h1>
-          <p className="sub">
-            Log masuk sebagai <strong>{session?.email}</strong> (ADMIN)
-          </p>
         </div>
         <div className="dash-header-actions">
           <Link href="/dashboard">Analitik →</Link>

@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { prisma } from "@/lib/prisma";
-import { getSession } from "@/lib/session";
 import { logoutAction } from "@/app/actions/auth";
 import { resolveRange, RANGE_PRESETS, recentMonths } from "@/lib/date-range";
 
@@ -28,7 +27,6 @@ export default async function DashboardPage({
 }: {
   searchParams: Promise<SearchParams>;
 }) {
-  const session = await getSession();
   const sp = await searchParams;
   const { start, end, label } = resolveRange(sp);
   const activePreset = !sp.month && !sp.from && !sp.to ? sp.range || "7d" : null;
@@ -54,12 +52,9 @@ export default async function DashboardPage({
       <div className="dash-header">
         <div>
           <h1>Analitik Link Hub — Minda Optima</h1>
-          <p className="sub">
-            Log masuk sebagai <strong>{session?.email}</strong> ({session?.role})
-          </p>
         </div>
         <div className="dash-header-actions">
-          {session?.role === "ADMIN" && <Link href="/admin">Urus link →</Link>}
+          <Link href="/admin">Urus link →</Link>
           <form action={logoutAction}>
             <button type="submit" className="btn-ghost">
               Log keluar
@@ -119,8 +114,7 @@ export default async function DashboardPage({
 
       {stats.length === 0 ? (
         <div className="empty">
-          Tiada link lagi.{" "}
-          {session?.role === "ADMIN" && <Link href="/admin">Tambah link di sini.</Link>}
+          Tiada link lagi. <Link href="/admin">Tambah link di sini.</Link>
         </div>
       ) : (
         <table className="dash-table">

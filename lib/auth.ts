@@ -2,12 +2,6 @@
 // from proxy.ts (Edge runtime) as well as server components/actions.
 import { SignJWT, jwtVerify } from "jose";
 
-export type SessionPayload = {
-  sub: string;
-  email: string;
-  role: "ADMIN" | "STAFF";
-};
-
 const SESSION_COOKIE = "mo_session";
 const SESSION_TTL_SECONDS = 60 * 60 * 24 * 7; // 7 days
 
@@ -19,22 +13,20 @@ function getSecretKey() {
   return new TextEncoder().encode(secret);
 }
 
-export async function signSession(payload: SessionPayload): Promise<string> {
-  return new SignJWT(payload)
+export async function signSession(): Promise<string> {
+  return new SignJWT({ staff: true })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${SESSION_TTL_SECONDS}s`)
     .sign(getSecretKey());
 }
 
-export async function verifySession(token: string): Promise<SessionPayload | null> {
+export async function verifySession(token: string): Promise<boolean> {
   try {
     const { payload } = await jwtVerify(token, getSecretKey());
-    if (typeof payload.sub !== "string" || typeof payload.email !== "string") return null;
-    if (payload.role !== "ADMIN" && payload.role !== "STAFF") return null;
-    return { sub: payload.sub, email: payload.email, role: payload.role };
+    return payload.staff === true;
   } catch {
-    return null;
+    return false;
   }
 }
 
