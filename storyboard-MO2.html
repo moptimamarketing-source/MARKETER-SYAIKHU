@@ -582,7 +582,7 @@ function viewV(v){
 const nAd=n=>n.hook+"\n\n"+BODY_STD+"\n\n"+K5;
 const kwd=n=>n.code.replace("N","NB");
 const vOf=k=>V.find(v=>v.id===k);
-const NFOR=k=>N.filter(n=>n.src===k);
+const NFOR=k=>N.filter(n=>n.src===k).map(n=>effN(n));
 const capLine=s=>(s.cap||[]).map(c=>c[0]).filter(Boolean).join(" ");
 const mini=s=>`<div class="mini il" title="${esc(secs(s.t)+' · '+s.vis)}">${illus(s)}</div>`;
 function segSummary(v){
@@ -607,10 +607,10 @@ function nPlain(n){
   return `${n.code} · ${n.name} (${n.dur} s, 9:16)\nGaya: ${n.style} · ${n.target} · umur ${n.age}\nDari video winning: ${v?v.code+" "+v.kw+" · "+v.name:""}\n\n`+n.sh.map(s=>`[${secs(s.t)}] ${SEGN[s.seg].toUpperCase()} · ${s.who}\n   ${/^\(/.test(s.say)?"Tiada suara "+s.say:s.inst?s.say:`"${s.say}"`}${capLine(s)?`\n   Teks skrin: ${capLine(s)}`:""}\n   Aksi: ${s.vis}`).join("\n")+`\n\nTEKS IKLAN\n${nAd(n)}\nHeadline: ${n.headline}\nButang: Contact us\nKeyword / link: whatsform.com/${kwd(n).toLowerCase()}`;
 }
 function viewN(n){
-  const L=NFOR(n.src),i=L.indexOf(n),prev=L[i-1],next=L[i+1],v=vOf(n.src),src=SRC[n.src]||{};
+  const L=NFOR(n.src),i=L.findIndex(x=>x.id===n.id),prev=L[i-1],next=L[i+1],v=vOf(n.src),src=SRC[n.src]||{};
   let h=`<div class="sbhead"><a class="back" href="#${n.src}">← Storyboard asal ${v?v.code+" · "+esc(v.name):""}</a><div class="eyebrow">Storyboard baru ${i+1}/5 · dari winning ${esc(src.kw||"")}</div><h1>${n.code} · ${esc(n.name)}</h1>
   <div class="pills"><span class="pill">${esc(n.style)}</span><span class="pill">${esc(n.target)}</span><span class="pill">${n.dur} s · 9:16</span><span class="pill">Umur ${esc(n.age)}</span><span class="pill ok">Patuh brand</span></div>
-  <div class="why"><b>Kenapa idea ni:</b> ${esc(n.why)}</div></div>`;
+  <div class="why"><b>Kenapa idea ni:</b> ${esc(n.why)}</div>${editBar(n)}</div>`;
   if(v){
     const vh=v.shots.filter(s=>s.seg==="hook");
     h+=`<section><h2>Hook asal vs hook baru</h2><div class="orig"><div class="panel"><span class="code">ASAL · ${esc(v.code)} ${esc(v.kw)} · ${v.enrol} enrol</span><div class="fstrip" style="grid-auto-columns:minmax(120px,140px)">${vh.map((s,k)=>`<div class="fshot">${fphone(s)}<div class="fmeta"><div class="say">“${esc(s.say)}”</div></div></div>`).join("")}</div><a href="#${v.id}">Lihat storyboard asal penuh →</a></div>
@@ -686,7 +686,7 @@ function nav(){
   if(R.tab==="baru") h+=`<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><span class="grp">Storyboard baru ${esc((V.find(v=>v.id===R.v)||{}).code||"")}</span>${NFOR(R.v).map(n=>chip(n.id,`${n.code} · ${esc(n.name)}`,R.n===n.id)).join("")}</div>`;
   document.getElementById("nav").innerHTML=h;
 }
-function render(){
+function render(keep){
   const id=(location.hash||"").replace("#","");let R;
   if(/^v\d$/.test(id)&&V.find(v=>v.id===id)) R={tab:"asal",v:id};
   else if(id==="asal") R={tab:"asal",v:V[0].id};
@@ -696,15 +696,114 @@ function render(){
   else R={tab:"rumusan"};
   ROUTE=R;
   const app=document.getElementById("app");
-  app.innerHTML=R.tab==="asal"?viewV(V.find(v=>v.id===R.v)):R.tab==="baru"?viewN(N.find(n=>n.id===R.n)):viewRumusan();
-  nav();window.scrollTo(0,0);
+  app.innerHTML=R.tab==="asal"?viewV(V.find(v=>v.id===R.v)):R.tab==="baru"?(EDIT===R.n?viewEditor(effN(N.find(n=>n.id===R.n))):viewN(effN(N.find(n=>n.id===R.n)))):viewRumusan();
+  nav();if(!keep)window.scrollTo(0,0);
 }
 document.addEventListener("change",e=>{const t=e.target;if(!t.dataset||!t.dataset.key)return;try{const st=JSON.parse(localStorage.getItem(t.dataset.key)||"{}");st[t.dataset.i]=t.checked;localStorage.setItem(t.dataset.key,JSON.stringify(st));}catch(err){}});
 document.addEventListener("click",e=>{const b=e.target.closest(".copy");if(!b)return;if(b.dataset.n){const n=N.find(x=>x.id===b.dataset.n);if(!n)return;const lab=b.textContent;try{navigator.clipboard.writeText(nPlain(n)).then(()=>{b.textContent="Disalin ✓";setTimeout(()=>{b.textContent=lab},2500);},()=>{});}catch(err){}return;}const v=V.find(x=>x.id===b.dataset.v);if(!v)return;
   const done=t=>{b.textContent=t;setTimeout(()=>{b.textContent="Salin skrip"},2500);};
   const fb=()=>{const el=document.getElementById("script-"+v.id);const r=document.createRange();r.selectNodeContents(el);const sel=getSelection();sel.removeAllRanges();sel.addRange(r);done("Dipilih: tekan Ctrl/⌘+C");};
   try{navigator.clipboard.writeText(scriptPlain(v)).then(()=>done("Disalin ✓"),fb);}catch(err){fb();}});
-window.addEventListener("hashchange",render);
+
+/* ---------- Edit storyboard baru (disimpan dalam db artifact) ---------- */
+let DB=null, CANW=null, UID=null, EDITS={}, EDIT=null, DRAFT=null, EDMSG="", DBLOAD="";
+const SCENES=[["class","Kelas"],["card","Close-up meja / kad"],["night","Rumah (malam)"],["street","Depan centre"],["school","Sekolah"],["road","Jalan"],["shop","Kedai makan"],["car","Kereta"],["end","Kad akhir (logo)"]];
+const toDraft=s=>{const c=s.cap||[];return {t0:s.t[0],t1:s.t[1],seg:s.seg,who:s.who||"",scene:s.scene||"class",loc:s.loc||"",c1:(c[0]||[""])[0]||"",c2:(c[1]||[""])[0]||"",hl:c[1]&&c[1][1]==="y"?2:c[0]&&c[0][1]==="y"?1:0,say:s.say||"",vis:s.vis||""};};
+const toShot=d=>({t:[+d.t0||0,+d.t1||0],seg:d.seg,who:d.who,scene:d.scene,loc:d.loc,cap:[[d.c1,d.hl===1?"y":""],[d.c2,d.hl===2?"y":""]].filter(c=>String(c[0]).trim()),vis:d.vis,say:d.say,logo:d.seg==="cta",btn:d.seg==="cta",inst:/^Arahan:/.test(d.say)});
+function effN(n){
+  const e=EDITS[n.id];if(!e||!Array.isArray(e.shots)||!e.shots.length)return n;
+  const sh=e.shots.map(toShot);
+  return Object.assign({},n,{name:String(e.name||n.name),hook:String(e.hook||n.hook),headline:String(e.headline||n.headline),sh,dur:Math.max(...sh.map(s=>s.t[1])),edited:e.updatedAt||true});
+}
+function editBar(n){
+  if(!DB) return DBLOAD?`<div class="muted" style="margin-top:8px;font-size:.84rem">${esc(DBLOAD)}</div>`:"";
+  const e=n.edited?`<span class="pill ok">✏️ Diedit${typeof n.edited==="string"?" · "+esc(new Date(n.edited).toLocaleString("ms-MY",{dateStyle:"medium",timeStyle:"short"})):""}</span>`:"";
+  if(CANW===false) return `<div class="pills" style="margin-top:8px">${e}<span class="pill">Lihat sahaja (tiada akses edit)</span></div>`;
+  return `<div class="pills" style="margin-top:8px">${e}<button type="button" class="copy" data-act="edit" data-n="${n.id}">✏️ Edit storyboard</button></div>`;
+}
+const fld=(i,k,v,ph,w)=>`<input type="text" id="ed-${i}-${k}" data-i="${i}" data-k="${k}" value="${esc(v)}" placeholder="${esc(ph||"")}" style="width:${w||"100%"};font:inherit;font-size:16px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)">`;
+const area=(i,k,v,rows)=>`<textarea id="ed-${i}-${k}" data-i="${i}" data-k="${k}" rows="${rows||2}" style="width:100%;font:inherit;font-size:16px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);resize:vertical">${esc(v)}</textarea>`;
+const sel=(i,k,v,opts)=>`<select id="ed-${i}-${k}" data-i="${i}" data-k="${k}" style="font:inherit;font-size:16px;padding:7px 9px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink)">${opts.map(([a,b])=>`<option value="${a}" ${String(v)===String(a)?"selected":""}>${esc(b)}</option>`).join("")}</select>`;
+const lab=(t,x)=>`<label style="display:grid;gap:4px;font-size:.8rem;font-weight:700;color:var(--muted)">${t}${x}</label>`;
+function shotEditor(d,i,last){
+  return `<div class="panel" style="display:grid;grid-template-columns:150px minmax(0,1fr);gap:14px;align-items:start" id="ed-shot-${i}">
+  <div style="display:grid;gap:6px"><div id="pv${i}" style="width:150px">${ophone(toShot(d))}</div>
+  <div style="display:flex;gap:4px;flex-wrap:wrap"><button type="button" class="chip" data-act="up" data-i="${i}" ${i===0?"disabled":""} aria-label="Naik">↑</button><button type="button" class="chip" data-act="down" data-i="${i}" ${last?"disabled":""} aria-label="Turun">↓</button><button type="button" class="chip" data-act="del" data-i="${i}" aria-label="Buang shot">🗑</button></div></div>
+  <div style="display:grid;gap:8px;min-width:0">
+   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end"><b>Shot ${i+1}</b>${lab("Mula (s)",fld(i,"t0",d.t0,"0","70px"))}${lab("Tamat (s)",fld(i,"t1",d.t1,"3","70px"))}${lab("Bahagian",sel(i,"seg",d.seg,[["hook","Hook"],["body","Body"],["cta","CTA"]]))}${lab("Latar",sel(i,"scene",d.scene,SCENES))}</div>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">${lab("Siapa",fld(i,"who",d.who,"Cikgu / Anak / VO"))}${lab("Lokasi",fld(i,"loc",d.loc,"Dalam kelas"))}</div>
+   <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px">${lab("Teks skrin baris 1",fld(i,"c1",d.c1,"TEKS BESAR"))}${lab("Teks skrin baris 2",fld(i,"c2",d.c2,""))}${lab("Warna kuning",sel(i,"hl",d.hl,[[0,"Tiada"],[1,"Baris 1"],[2,"Baris 2"]]))}</div>
+   ${lab("Dialog / VO (tulis \"(muzik)\" jika tiada suara)",area(i,"say",d.say,2))}
+   ${lab("Aksi / visual",area(i,"vis",d.vis,2))}
+  </div></div>`;
+}
+function viewEditor(n){
+  const D=DRAFT;
+  return `<div class="sbhead"><div class="eyebrow">Mod edit · ${esc(n.code)}</div><h1>Edit: ${esc(D.name)}</h1>
+  <p class="muted" style="max-width:68ch">Perubahan disimpan dalam artifact dan dilihat oleh semua orang yang buka. Gambar ilustrasi berubah ikut latar, siapa dan aksi yang ditulis.</p>
+  <div class="pills" style="margin-top:8px"><button type="button" class="copy" data-act="save">💾 Simpan</button><button type="button" class="chip" data-act="cancel">Batal</button>${EDITS[n.id]?`<button type="button" class="chip" data-act="reset">↺ Reset ke asal</button>`:""}</div>
+  <div id="edmsg" class="muted" style="margin-top:6px" role="status">${esc(EDMSG)}</div></div>
+  <section><div class="panel" style="display:grid;gap:10px">${lab("Nama storyboard",fld("m","name",D.name))}${lab("Hook (primary text baris 1)",area("m","hook",D.hook,2))}${lab("Headline",fld("m","headline",D.headline))}</div></section>
+  <section><h2>Shot</h2><div style="display:grid;gap:12px" id="editor">${D.shots.map((d,i)=>shotEditor(d,i,i===D.shots.length-1)).join("")}</div>
+  <div class="pills" style="margin-top:12px"><button type="button" class="chip" data-act="add">＋ Tambah shot</button><button type="button" class="copy" data-act="save">💾 Simpan</button><button type="button" class="chip" data-act="cancel">Batal</button></div></section>`;
+}
+function startEdit(id){
+  const n=effN(N.find(x=>x.id===id));EDIT=id;EDMSG="";
+  DRAFT={name:n.name,hook:n.hook,headline:n.headline,shots:n.sh.map(toDraft)};render(true);
+}
+async function saveEdit(){
+  const shots=DRAFT.shots.map(d=>Object.assign({},d,{t0:+d.t0||0,t1:+d.t1||0,hl:+d.hl||0}));
+  if(!shots.length){EDMSG="Sekurang-kurangnya satu shot diperlukan.";render(true);return;}
+  if(shots.some(d=>d.t1<=d.t0)){EDMSG="Masa tamat mesti lebih besar daripada masa mula untuk setiap shot.";render(true);return;}
+  const body={name:String(DRAFT.name).slice(0,200),hook:String(DRAFT.hook).slice(0,600),headline:String(DRAFT.headline).slice(0,200),shots,updatedAt:new Date().toISOString(),by:UID||""};
+  const m=document.getElementById("edmsg");if(m)m.textContent="Menyimpan…";
+  try{await DB.collection("edits").doc(EDIT).set(body);EDITS[EDIT]=body;EDIT=null;DRAFT=null;EDMSG="";render(true);}
+  catch(e){const c=e&&e.code;if(c==="invalid_argument"){CANW=false;EDMSG="Tak dapat simpan: akaun ini tiada akses edit pada artifact ini.";}else EDMSG="Tak dapat simpan sekarang ("+(c||"ralat")+"). Cuba lagi sebentar.";render(true);}
+}
+async function resetEdit(btn){
+  if(btn.dataset.confirm!=="1"){btn.dataset.confirm="1";btn.textContent="Klik lagi untuk sahkan reset";return;}
+  try{await DB.collection("edits").doc(EDIT).delete();delete EDITS[EDIT];EDIT=null;DRAFT=null;render(true);}
+  catch(e){EDMSG="Tak dapat reset ("+((e&&e.code)||"ralat")+").";render(true);}
+}
+document.addEventListener("input",e=>{
+  const t=e.target;if(!DRAFT||!t.dataset||t.dataset.k===undefined)return;
+  if(t.dataset.i==="m"){DRAFT[t.dataset.k]=t.value;return;}
+  const i=+t.dataset.i,d=DRAFT.shots[i];if(!d)return;d[t.dataset.k]=t.dataset.k==="hl"?+t.value:t.value;
+  const pv=document.getElementById("pv"+i);if(pv)pv.innerHTML=ophone(toShot(d));
+});
+document.addEventListener("change",e=>{const t=e.target;if(t.tagName==="SELECT"&&DRAFT&&t.dataset.k!==undefined)t.dispatchEvent(new Event("input",{bubbles:true}));});
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-act]");if(!b)return;e.preventDefault();e.stopImmediatePropagation();
+  const a=b.dataset.act,i=+b.dataset.i;
+  if(a==="edit")return startEdit(b.dataset.n);
+  if(!DRAFT)return;
+  if(a==="cancel"){EDIT=null;DRAFT=null;EDMSG="";return render(true);}
+  if(a==="save")return saveEdit();
+  if(a==="reset")return resetEdit(b);
+  const S=DRAFT.shots;
+  if(a==="add"){const l=S[S.length-1];S.push({t0:l?l.t1:0,t1:(l?l.t1:0)+3,seg:"body",who:"Cikgu",scene:"class",loc:"Dalam kelas",c1:"",c2:"",hl:0,say:"",vis:""});}
+  else if(a==="del"&&S.length>1)S.splice(i,1);
+  else if(a==="up"&&i>0)[S[i-1],S[i]]=[S[i],S[i-1]];
+  else if(a==="down"&&i<S.length-1)[S[i+1],S[i]]=[S[i],S[i+1]];
+  render(true);
+},true);
+(async()=>{
+  const c=window.claude;if(!c||!c.use)return;
+  DBLOAD="Memuatkan suntingan…";
+  const db=await c.use("db");
+  if(!db){DBLOAD="";render(true);return;}
+  DB=db;
+  try{const u=await c.use("user");if(u){UID=await u.id();CANW=await u.can("data.write");}}catch(err){}
+  const timer=setTimeout(()=>{DBLOAD="Suntingan belum dapat dimuatkan; storyboard asal ditunjukkan.";if(!EDIT)render(true);},10000);
+  db.collection("edits").onSnapshot(s=>{
+    if(!s.metadata.fromCache){clearTimeout(timer);DBLOAD="";}
+    const m={};s.docs.forEach(d=>{if(d.exists)m[d.id]=d.data();});EDITS=m;
+    if(!EDIT)render(true);
+  },err=>{clearTimeout(timer);DBLOAD="";if(!EDIT)render(true);});
+  render(true);
+})();
+
+window.addEventListener("hashchange",()=>{EDIT=null;DRAFT=null;render();});
 render();
 }
 
