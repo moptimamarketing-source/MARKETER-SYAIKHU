@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
+import { randomUUID } from "node:crypto";
 import { Timestamp } from "firebase-admin/firestore";
 import { mindaOptimaRegistrationSchema } from "@/lib/registration-schema-mo";
 import { getFirestoreDb } from "@/lib/firebase-admin";
+import { sendMetaLeadEvent } from "@/lib/meta-capi";
 
 export async function POST(req: NextRequest) {
   const json = await req.json().catch(() => null);
@@ -24,9 +26,16 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
+  const eventId = randomUUID();
+  const clientIp =
+    req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || undefined;
+  const userAgent = req.headers.get("user-agent") || undefined;
+  const landingUrl = req.headers.get("referer") || undefined;
+
   const db = getFirestoreDb();
+  let docRef;
   try {
-    const docRef = await db.collection("mo_registrations").add({
+    docRef = await db.collection("mo_registrations").add({
       branch: data.branch,
       childAge: data.childAge,
       childDob: data.childDob,
@@ -36,12 +45,28 @@ export async function POST(req: NextRequest) {
       startMonth: data.startMonth,
       phone: data.phone,
       status: "new",
+      eventId,
       createdAt: Timestamp.now(),
     });
-
-    return NextResponse.json({ ok: true, id: docRef.id });
   } catch (err) {
     console.error("Firestore write failed", err);
     return NextResponse.json({ error: "Failed to save registration" }, { status: 500 });
   }
+
+  // The lead is already saved — a Meta CAPI failure here must not fail the request.
+  try {
+    const result = await sendMetaLeadEvent({
+      eventId,
+      parentPhone: data.phone,
+      clientIp,
+      userAgent,
+      landingUrl,
+    });
+    await docRef.update({ metaCapiStatus: result.skipped ? "skipped" : "sent" });
+  } catch (err) {
+    console.error("Meta CAPI failed", err);
+    await docRef.update({ metaCapiStatus: "failed" });
+  }
+
+  return NextResponse.json({ ok: true, id: docRef.id, eventId });
 }

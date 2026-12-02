@@ -67,6 +67,8 @@ export default function DaftarMoPage() {
         throw new Error(body.error || "Pendaftaran gagal, sila cuba lagi.");
       }
 
+      const { eventId } = await res.json();
+
       const lines = [
         "Hi Minda Optima, saya nak daftar kelas membaca:",
         `Cawangan: ${branch}`,
@@ -87,8 +89,9 @@ export default function DaftarMoPage() {
       setClassLanguage("");
 
       // Lead counted here (form submitted) and again if the user explicitly
-      // clicks the WhatsApp button on the success screen.
-      window.fbq?.("track", "Lead");
+      // clicks the WhatsApp button on the success screen. Shares eventId with
+      // the server-side Meta CAPI call so Meta can dedupe the two signals.
+      window.fbq?.("track", "Lead", {}, { eventID: eventId });
 
       if (link) {
         window.open(link, "_blank");
