@@ -20,6 +20,9 @@ Semua nilai yang belum disahkan diisi dalam objek `CONFIG` di hujung `index.html
 | Kos penghantaran buku | Tiada dalam `CONFIG` | Laman rasmi menyebut penghantaran tetapi tiada harga. Sahkan sama ada ada caj berasingan |
 | Teks persetujuan PDPA dan pautan Dasar Privasi | Dalam borang dan footer | Nota disembunyikan. Teks asas kekal |
 | Logo rasmi | `CONFIG.logo` | Wordmark sementara digunakan |
+| Supabase Project URL dan anon key | `CONFIG.supabase` | Lead TIDAK disimpan. Hanya WhatsApp berfungsi. Lihat `DEPLOY.md` |
+| ID Meta Pixel | `CONFIG.pixelId` | Pixel tidak dimuatkan |
+| Teks preface mesej WhatsApp (luluskan) | `CONFIG.waMessage`, `CONFIG.waAsk` | Guna teks lalai dalam fail |
 
 ## Perlu disahkan dalaman
 - Maklumat masa sengaja tidak dipaparkan di halaman (waktu operasi, tempoh sesi, 12 minit, 3 pusingan, 1 jam 30 minit), kerana laman rasmi Minda Optima juga tidak memaparkannya. Data waktu outlet boleh diminta semula jika perlu.

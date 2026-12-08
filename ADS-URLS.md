@@ -28,4 +28,4 @@ Jika iklan menggunakan platform lain (contohnya TikTok), tukar `utm_source` kepa
 
 ## Kod Ref yang akan muncul dalam mesej WhatsApp
 
-`meta/pb-sri-damansara/umum`, `meta/pb-ampang/darjah1`, dan seterusnya. Catat kod ini dalam rekod pertanyaan bersama status: pertanyaan diterima, booking, kehadiran intro dan enrolment.
+`[Ref: meta/pb-ampang/darjah1 · 7K2M9A]`. Bahagian pertama ialah iklan (sumber/kempen/varian), bahagian kedua ialah kod pendek yang sama dengan lajur `lead_code` dalam Supabase. Padankan kod ini dengan baris di Supabase dan kemas kini `status`: message_received, booked, intro_attended, enrolled. Lihat `DEPLOY.md`.
