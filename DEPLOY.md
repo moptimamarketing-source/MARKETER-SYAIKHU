@@ -10,7 +10,7 @@ Halaman ialah satu fail statik (`index.html`). Tiada build diperlukan.
    ```js
    supabase: { url: 'https://XXXX.supabase.co', anonKey: 'eyJ...', table: 'leads' },
    ```
-   Hanya anon key. **Jangan** letak `service_role` key di mana-mana dalam halaman atau repo.
+   Gunakan kunci awam sahaja: anon key (bermula `eyJ`) atau publishable key (bermula `sb_publishable_`). Kedua-duanya berfungsi. **Jangan** letak `service_role` atau `secret` key di mana-mana dalam halaman atau repo.
 5. Setiap pertanyaan yang sah disimpan sebagai satu baris, termasuk cawangan, tahap bacaan, UTM dan kod pendek yang sama dengan `[Ref: ...]` dalam mesej WhatsApp. Pasukan boleh mengemas kini `status` dan `team_notes` di dashboard (form_submitted, message_received, booked, intro_attended, enrolled).
 6. Jika Supabase tidak dapat dicapai, halaman tetap membuka WhatsApp. Lead disimpan dalam peranti ibu bapa dan dihantar semula pada lawatan seterusnya (hanya jika mereka kembali ke halaman).
 7. **Sandaran:** semak pelan Supabase anda. Pelan percuma setahu kami tidak mempunyai sandaran automatik; pelan berbayar ada sandaran harian. Jika kekal percuma, eksport CSV (Table Editor > Export) mengikut jadual yang tetap.

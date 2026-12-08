@@ -876,9 +876,12 @@ details.more textarea{margin-top:8px}
   function sbReady(){ return !!(CONFIG.supabase && CONFIG.supabase.url && CONFIG.supabase.anonKey); }
   function sbInsert(row){
     var S = CONFIG.supabase;
+    // Kunci lama (anon, bermula 'eyJ') ialah JWT dan dihantar juga dalam Authorization.
+    // Kunci baharu (publishable, bermula 'sb_publishable_') bukan JWT, jadi hanya dihantar dalam apikey.
+    var headers = { 'Content-Type': 'application/json', apikey: S.anonKey, Prefer: 'resolution=ignore-duplicates,return=minimal' };
+    if(/^eyJ/.test(S.anonKey)) headers.Authorization = 'Bearer ' + S.anonKey;
     return fetch(S.url.replace(/\/$/, '') + '/rest/v1/' + (S.table || 'leads') + '?on_conflict=id', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', apikey: S.anonKey, Authorization: 'Bearer ' + S.anonKey, Prefer: 'resolution=ignore-duplicates,return=minimal' },
+      method: 'POST', headers: headers,
       body: JSON.stringify(row), keepalive: true
     }).then(function(r){ if(!r.ok) throw new Error('HTTP ' + r.status); return r.status; });
   }
