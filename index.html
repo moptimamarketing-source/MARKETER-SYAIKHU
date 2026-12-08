@@ -10,6 +10,9 @@
 <meta name="theme-color" content="#2E6BD8">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="ms_MY">
+<meta property="og:site_name" content="Minda Optima">
+<meta property="og:url" content="https://kelas.pantasbaca.com/">
+<link rel="canonical" href="https://kelas.pantasbaca.com/">
 <meta property="og:title" content="Pantas Baca di Minda Optima: Kelas Membaca Bahasa Melayu">
 <meta property="og:description" content="Guru membimbing setiap anak secara individu dan bergilir dalam kumpulan kecil. Semak kelas untuk anak anda melalui WhatsApp.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%232E6BD8'/%3E%3Cpath d='M4 7c2.6-1.3 5.2-1.3 8 .2v10c-2.8-1.5-5.4-1.5-8-.2V7zm16 0c-2.6-1.3-5.2-1.3-8 .2v10c2.8-1.5 5.4-1.5 8-.2V7z' fill='white'/%3E%3C/svg%3E">
@@ -97,7 +100,7 @@ a{color:var(--blue)}
 .seg{display:inline-flex;border-radius:999px;overflow:hidden;box-shadow:inset 0 0 0 1px #666}
 .seg button{font:inherit;background:transparent;color:#fff;border:0;padding:4px 12px;cursor:pointer}
 .seg button[aria-pressed="true"]{background:var(--sun);color:#1d1d1f;font-weight:800}
-.publish .preview-bar.draft-only{display:block!important}
+.publish .preview-bar.draft-only:not([hidden]){display:block!important}
 
 /* Header */
 .site-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:rgba(255,255,255,.95);backdrop-filter:saturate(1.4) blur(8px);border-bottom:1px solid var(--line)}
@@ -231,10 +234,10 @@ a{color:var(--blue)}
 .pkgs{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .pkg{background:var(--paper);border-radius:var(--radius);padding:20px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:14px;border:2px solid var(--line)}
 .pkg h3{font-size:1.45rem}
-.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tiles{display:grid;grid-template-columns:1fr;gap:10px}
 .tile{background:var(--page);border-radius:12px;padding:10px 12px;min-width:0}
 .tile small{display:block;font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);line-height:1.25;margin-bottom:2px}
-.tile b{font-family:var(--font-display);font-size:1.2rem;line-height:1.2;font-weight:800}
+.tile b{font-family:var(--font-display);font-size:1.9rem;line-height:1.1;font-weight:800}
 .first-month{border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:6px}
 .first-month h4{margin:0;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
 .first-month ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
@@ -317,6 +320,15 @@ details.more textarea{margin-top:8px}
 .sent{background:var(--sky);border-radius:12px;padding:14px 16px;font-size:.95rem}
 .sent button{font:inherit;font-weight:800;color:var(--blue);background:none;border:0;padding:0;text-decoration:underline;cursor:pointer}
 
+.intro-box{margin-top:16px;display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--paper);border-radius:var(--radius);padding:16px 20px;box-shadow:var(--shadow)}
+.intro-box .amt{font-family:var(--font-display);font-weight:800;font-size:1.9rem;line-height:1}
+.linkbtn{background:none;border:0;padding:0;color:#fff;text-decoration:underline;font:inherit;cursor:pointer;min-height:32px}
+.cookie-bar{position:fixed;left:0;right:0;bottom:0;z-index:70;background:var(--paper);box-shadow:0 -10px 30px -12px rgba(20,34,77,.45);padding:14px max(16px,env(safe-area-inset-right,0px)) calc(14px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));display:grid;gap:12px;font-size:.92rem;line-height:1.5}
+.cookie-bar p{max-width:72ch}
+.cookie-actions{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cookie-actions .btn{min-height:48px;padding:12px 16px;font-size:1rem}
+@media(min-width:900px){.cookie-bar{grid-template-columns:1fr auto;align-items:center}.cookie-actions{min-width:300px}}
+.has-cookie-bar .sticky-cta{display:none}
 #dbgPanel{position:fixed;inset:auto auto 8px 8px;margin:0;border:0;width:auto;height:auto;max-width:min(440px,calc(100vw - 16px));overflow:hidden;background:rgba(0,0,0,.88);color:#9fffb0;font:12px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:8px 10px;border-radius:8px;pointer-events:none;white-space:pre-wrap}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -545,14 +557,16 @@ details.more textarea{margin-top:8px}
   <div class="wrap">
     <div class="sec-head">
       <p class="eyebrow">Pakej dan yuran kelas fizikal</p>
-      <h2>Fahami kos dan tempoh sebelum anda membuat keputusan.</h2>
+      <h2>Fahami kos sebelum anda membuat keputusan.</h2>
       <p class="ph-note">[HARGA: daripada laman rasmi Minda Optima, dikemas kini 2 Disember 2026. Jika harga berubah, kemas kini CONFIG.packages, CONFIG.registration dan CONFIG.book. Jika ada nilai yang kosong dalam versi terbit, seksyen ini bertukar kepada ayat ringkas dan CTA.]</p>
     </div>
 
     <div id="pkgCompare">
-      <p class="pkg-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Anggaran tempoh bergantung pada perkembangan anak, termasuk tahap awal, penguasaan teknik, kehadiran dan keperluan anak.</span></p>
+      <p class="pkg-note"><svg aria-hidden="true"><use href="#i-info"/></svg><span>Kemajuan setiap anak berbeza. Kami tidak menjanjikan tempoh anak boleh membaca.</span></p>
       <div class="pkgs" id="pkgGrid"></div>
-      <p class="pkg-once"><b>Dibayar sekali sahaja seumur hidup:</b> yuran pendaftaran, buku dan penghantaran. Bulan seterusnya, hanya yuran pakej bulanan.</p>
+      <p class="pkg-once"><b>Dibayar sekali sahaja seumur hidup:</b> yuran pendaftaran, buku dan penghantaran. Bulan seterusnya, hanya yuran pakej bulanan.<span id="bookEn" hidden> Buku English (jika anak mengikuti program The Victoria Readers): <b id="bookEnFee"></b>.</span></p>
+      <div class="intro-box" id="introBox" hidden><div><h3>Kelas intro</h3><p class="fine" id="introNote"></p></div><b class="amt" id="introFee"></b></div>
+      <p class="ph-note" style="margin-top:12px">[Kelas intro RM25 dan caj online RM1 diberikan oleh supervisor. Sahkan maksud "caj online RM1" dan sama ada kelas intro ini untuk kelas fizikal.]</p>
       <p class="fine" style="margin-top:12px">Harga di atas untuk kelas fizikal. Untuk kelas online, tanya pasukan kami melalui WhatsApp.</p>
       <p class="ph-note" style="margin-top:12px">[Kos penghantaran: laman rasmi menyebut penghantaran tetapi tidak menunjukkan harga. Sahkan sama ada ada caj berasingan dan jumlahnya.]</p>
     </div>
@@ -603,12 +617,12 @@ details.more textarea{margin-top:8px}
     <div class="faq">
       <details open><summary>Anak saya belum kenal huruf. Boleh mula?</summary><div class="ans"><p>Boleh. Anak belum kenal huruf pun boleh mula. Kongsikan keadaan bacaan anak dan pasukan kami akan membantu anda memilih langkah seterusnya.</p></div></details>
       <details><summary>Umur berapa sesuai?</summary><div class="ans"><p>Sasaran kami ialah kanak-kanak berumur 4 tahun 6 bulan hingga 10 tahun. Jika umur anak di luar julat ini, tetap hantar pertanyaan dan pasukan kami akan membantu. <span class="ph">[Sahkan julat umur]</span></p></div></details>
-      <details><summary>Berapa lama sehingga anak boleh membaca?</summary><div class="ans"><p>Tempoh berbeza bagi setiap anak. Ia bergantung pada tahap awal, penguasaan teknik, kehadiran dan keperluan anak. Pasukan kami akan menerangkan anggaran tempoh pakej, bukan jaminan.</p></div></details>
+      <details><summary>Berapa lama sehingga anak boleh membaca?</summary><div class="ans"><p>Setiap anak berbeza. Kemajuan bergantung pada tahap awal, kehadiran dan keperluan anak, jadi kami tidak menjanjikan tempoh anak boleh membaca. Pasukan kami akan menerangkan pakej dan perkembangan anak melalui WhatsApp.</p></div></details>
       <details><summary>Bagaimana kelas berjalan?</summary><div class="ans"><p>Guru membimbing seorang anak pada satu masa secara bergilir, kemudian bertukar kepada murid seterusnya. Semasa menunggu, anak boleh melihat rakan membaca atau melakukan aktiviti seperti mewarna, melukis dan puzzle.</p></div></details>
       <details><summary>Berapa murid dalam satu kelas?</summary><div class="ans"><p>Maksimum 8 murid untuk kelas fizikal dan 7 murid untuk kelas online.</p></div></details>
       <details><summary>Berapa yuran?</summary><div class="ans"><p><span id="faqFee">Yuran bergantung pada pakej. Bulan pertama melibatkan yuran pakej, buku dan pendaftaran. Bulan seterusnya melibatkan yuran bulanan. Pasukan kami akan memberikan butiran semasa melalui WhatsApp.</span> <span class="ph" id="faqFeePh">[Sahkan semua harga sebelum diterbitkan]</span></p></div></details>
       <details><summary>Apa bezanya Pantas Baca dan The Victoria Readers?</summary><div class="ans"><p>Pantas Baca ialah program membaca Bahasa Melayu menggunakan Teknik Artikulasi. The Victoria Readers ialah program membaca Bahasa Inggeris menggunakan kaedah phonics. Anak mengikuti satu bahasa dalam satu tempoh pembelajaran. Jika anak belum lancar membaca Bahasa Melayu, kami biasanya mencadangkan Bahasa Melayu dahulu.</p></div></details>
-      <details><summary>Anak saya mempunyai keperluan khas.</summary><div class="ans"><p>Sila nyatakan dalam ruang catatan pada borang. Pasukan kami akan merujuk kes yang memerlukan penilaian kesesuaian sebelum sebarang sesi dijadualkan.</p></div></details>
+      <details><summary>Anak saya mempunyai keperluan khas.</summary><div class="ans"><p>Pasukan kami akan membincangkan keperluan anak anda melalui WhatsApp dan menilai kesesuaian sebelum sebarang sesi dijadualkan.</p></div></details>
       <details><summary>Bagaimana dengan bimbingan guru?</summary><div class="ans"><p>Kami mempunyai proses bimbingan mentor dan pemantauan pengajaran. <span class="ph">[Kelayakan minimum, kandungan dan tempoh latihan guru: perlu disahkan]</span></p></div></details>
     </div>
   </div>
@@ -634,7 +648,7 @@ details.more textarea{margin-top:8px}
       <div data-prune><h4>Minda Optima</h4><p>Pusat pembelajaran membaca kanak-kanak sejak 1995.</p></div>
       <div data-prune><h4>Cawangan</h4><p id="footBranch"></p></div>
       <div data-prune><h4>Hubungi</h4><p><span id="footWa" class="ph">[Nombor telefon dan WhatsApp]</span></p></div>
-      <div data-prune><h4>Maklumat</h4><p><span class="ph">[Pautan Dasar Privasi dan Terma]</span></p></div>
+      <div data-prune><h4>Maklumat</h4><p id="footLinks"></p></div>
     </div>
     <p class="disclaimer">Tempoh dan perkembangan berbeza bagi setiap anak. Maklumat yuran, jadual dan kekosongan tertakluk pada pengesahan pasukan kami. © Minda Optima.</p>
   </div>
@@ -642,6 +656,15 @@ details.more textarea{margin-top:8px}
 
 <div class="sticky-cta" id="stickyCta">
   <button type="button" class="btn btn-sun" data-open-form>Semak Kelas untuk Anak Saya</button>
+</div>
+
+<!-- Pilihan kuki: Meta Pixel hanya dimuat selepas Terima -->
+<div class="cookie-bar" id="cookieBar" role="region" aria-label="Pilihan kuki" hidden>
+  <p>Dengan menekan Terima, anda membenarkan kuki untuk analitik dan pengukuran iklan (Meta Pixel). Tolak untuk terus menggunakan laman tanpa pengukuran ini. Maklumat borang peribadi tidak dihantar dalam acara pengukuran kami. Lihat <a data-priv href="#" target="_blank" rel="noopener">Dasar Privasi</a>.</p>
+  <div class="cookie-actions">
+    <button type="button" class="btn btn-ghost" id="cookieReject">Tolak</button>
+    <button type="button" class="btn btn-ghost" id="cookieAccept">Terima</button>
+  </div>
 </div>
 
 <!-- Borang ringkas -->
@@ -716,13 +739,14 @@ details.more textarea{margin-top:8px}
 
     <details class="more">
       <summary>Tambah catatan (pilihan)</summary>
-      <textarea id="fNotes" aria-label="Catatan" placeholder="cth. keperluan khas anak, waktu yang sesuai"></textarea>
+      <textarea id="fNotes" aria-label="Catatan" placeholder="cth. waktu kelas yang sesuai"></textarea>
+      <p class="fine" style="margin-top:6px">Jangan isi maklumat kesihatan di sini. Pasukan kami akan berbincang dengan anda melalui WhatsApp.</p>
     </details>
 
     <div class="f-actions">
       <a class="btn btn-wa btn-block" id="waBtn" href="#" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-chat"/></svg>Teruskan ke WhatsApp</a>
       <p class="fine">Selepas isi borang, tekan "Teruskan ke WhatsApp" dan hantar mesej yang tersedia. Pasukan kami akan membalas pertanyaan anda tentang yuran dan jadual.</p>
-      <p class="fine">Dengan meneruskan, anda bersetuju maklumat ini dihantar kepada Minda Optima melalui WhatsApp untuk menjawab pertanyaan anda. <span class="ph">[Teks PDPA: perlu disahkan]</span></p>
+      <p class="fine">Dengan meneruskan ke WhatsApp, saya mengesahkan maklumat yang diberikan adalah benar dan telah membaca <a data-priv href="#" target="_blank" rel="noopener">Dasar Privasi</a> serta <a data-terms href="#" target="_blank" rel="noopener">Terma &amp; Syarat</a>. Maklumat borang (nama, umur anak, keadaan bacaan, kelas) disimpan oleh Minda Optima untuk menjawab pertanyaan anda.</p>
     </div>
     <div class="sent" id="sentNote" hidden>
       WhatsApp dibuka dengan mesej yang sudah disediakan. Tekan Hantar di WhatsApp untuk menghantarnya kepada pasukan kami. Jika WhatsApp tidak terbuka, <button type="button" id="copyMsg">salin mesej</button> dan hantar sendiri. <span id="copyState"></span>
@@ -736,16 +760,19 @@ details.more textarea{margin-top:8px}
 
   /* ================= CONFIG: isi di sini apabila maklumat disahkan ================= */
   var CONFIG = {
-    mode: 'draft',            // 'draft' = tunjuk placeholder. 'publish' = sembunyikan semua nota dalaman dan bahagian kosong
-    previewBar: true,         // false pada versi terbit
+    mode: 'publish',          // 'publish' = paparan sebenar (nota dalaman disembunyikan). Tambah #draft pada URL untuk paparan draf
+    previewBar: false,        // bar semakan dalaman. Tambah #draft atau ?bar=1 pada URL untuk melihatnya
     waNumber: '60125426056',  // nombor WhatsApp pasukan (format wa.me, tanpa + dan ruang)
     waDisplay: '+6012 542 6056',
     logo: '',                 // [PERLU DISEDIAKAN] URL fail logo rasmi
-    privacyUrl: '',
-    pixelId: '',              // [PERLU DISEDIAKAN] ID Meta Pixel, cth. '123456789012345'
+    siteUrl: 'https://kelas.pantasbaca.com/',
+    privacyUrl: 'https://mindaoptima.com/dasar-privasi',
+    termsUrl: 'https://mindaoptima.com/terma-syarat',
+    consentRequired: true,    // Meta Pixel hanya dimuat selepas pengguna menekan Terima (sama seperti laman mindaoptima.com)
+    pixelId: '27598720716492714', // Pixel "pantasbaca.com 2026". Jangan guna Pixel lama
     // Supabase: Project URL dan anon (public) key sahaja. JANGAN letak service_role key di sini.
     supabase: { url: '', anonKey: '', table: 'leads' },
-    consentVersion: 'v1-draft', // tukar apabila teks PDPA disahkan
+    consentVersion: 'dasar-privasi-2026-12-07', // tarikh kemas kini Dasar Privasi yang dirujuk
     // Mesej WhatsApp yang disediakan untuk ibu bapa. Edit di sini.
     // Token: {nama} {umur} {tahap} {kelas} {catatan} {rujukan}. Baris yang tokennya kosong dibuang.
     waMessage: [
@@ -797,14 +824,16 @@ details.more textarea{margin-top:8px}
     testimonials: [
       // { quote: '...', name: 'Puan A', age: '7 tahun', duration: '3 bulan' }
     ],
-    // Harga kelas fizikal daripada laman rasmi Minda Optima, dikemas kini 2 Disember 2026.
-    // 'estimate' ialah anggaran tempoh, bukan jaminan. Harga kelas online tidak dipaparkan.
+    // Harga kelas fizikal (arahan supervisor, Disember 2026). Tiada janji tempoh atau jaminan hasil.
+    // Harga kelas online tidak dipaparkan.
     registration: 'RM100',
     book: 'RM120',
+    bookEnglish: 'RM150',
+    intro: { fee: 'RM25', note: 'Ditambah caj online RM1.' },
     packages: [
-      { name: 'Basic',       fee: 'RM190', estimate: '6–8 bulan' },
-      { name: 'Fast',        fee: 'RM360', estimate: '5–6 bulan' },
-      { name: 'Super Duper', fee: 'RM540', estimate: '3–4 bulan' }
+      { name: 'Basic',       fee: 'RM190' },
+      { name: 'Fast',        fee: 'RM360' },
+      { name: 'Super Duper', fee: 'RM540' }
     ]
   };
   var STAGES = [
@@ -826,7 +855,8 @@ details.more textarea{margin-top:8px}
   var state = {
     variant: (v0 === 'darjah1' || v0 === 'tahun1') ? 'darjah1' : 'umum',
     branch: params.get('cawangan') || '',
-    level: '', classEdit: false, lead: null, mode: params.get('mode') === 'publish' ? 'publish' : CONFIG.mode
+    level: '', classEdit: false, lead: null, consent: '',
+    mode: (params.get('mode') === 'draft' || location.hash === '#draft') ? 'draft' : (params.get('mode') === 'publish' ? 'publish' : CONFIG.mode)
   };
 
   /* ---------- Penjejakan: dataLayer, Meta Pixel, Supabase, panel debug (?debug=1) ---------- */
@@ -848,7 +878,8 @@ details.more textarea{margin-top:8px}
   }
   function initPixel(){
     if(!CONFIG.pixelId){ dbg('pixel: CONFIG.pixelId kosong, tidak dimuatkan'); return; }
-    if(window.fbq) return;
+    if(!pixelAllowed()){ dbg('pixel: menunggu persetujuan kuki (belum Terima), tidak dimuatkan'); return; }
+    if(window.fbq){ try{ window.fbq('consent', 'grant'); }catch(e){} return; }
     !function(f,b,e,v,n,t,s){ if(f.fbq) return; n = f.fbq = function(){ n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
       if(!f._fbq) f._fbq = n; n.push = n; n.loaded = true; n.version = '2.0'; n.queue = [];
       t = b.createElement(e); t.async = true; t.src = v; s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s);
@@ -858,11 +889,22 @@ details.more textarea{margin-top:8px}
     dbg('pixel: init ' + CONFIG.pixelId + ' + PageView');
   }
   function px(kind, name, data, eventId){
-    if(!CONFIG.pixelId || !window.fbq){ dbg('pixel (tidak aktif): ' + name); return; }
+    if(!CONFIG.pixelId || !window.fbq || !pixelAllowed()){ dbg('pixel (tidak aktif atau belum dipersetujui): ' + name); return; }
     try{
       if(eventId) window.fbq(kind, name, data || {}, { eventID: eventId }); else window.fbq(kind, name, data || {});
       dbg('pixel: ' + name + (eventId ? ' [' + eventId.slice(0, 8) + ']' : ''));
     }catch(e){ dbg('pixel ralat: ' + e.message); }
+  }
+  var CONSENT_KEY = 'mo_kuki';
+  function consentGet(){ try{ return localStorage.getItem(CONSENT_KEY) || ''; }catch(e){ return ''; } }
+  function consentSet(v){ state.consent = v; try{ localStorage.setItem(CONSENT_KEY, v); }catch(e){} }
+  function pixelAllowed(){ return !CONFIG.consentRequired || state.consent === 'accept'; }
+  function showCookieBar(){ $('#cookieBar').hidden = false; document.body.classList.add('has-cookie-bar'); }
+  function hideCookieBar(){ $('#cookieBar').hidden = true; document.body.classList.remove('has-cookie-bar'); }
+  function clearMetaCookies(){
+    var h = location.hostname, parts = h.split('.'), doms = ['', h];
+    if(parts.length > 2) doms.push('.' + parts.slice(-2).join('.'));
+    ['_fbp', '_fbc'].forEach(function(n){ doms.forEach(function(d){ document.cookie = n + '=; Max-Age=0; path=/' + (d ? '; domain=' + d : ''); }); });
   }
   function uuid(){
     if(window.crypto && crypto.randomUUID) return crypto.randomUUID();
@@ -1026,14 +1068,14 @@ details.more textarea{margin-top:8px}
     $('#testi').dataset.has = (hasVideo || CONFIG.testimonials.length) ? '1' : '';
   }
   function pkgComplete(){
-    return !!(CONFIG.registration && CONFIG.book) && CONFIG.packages.every(function(p){ return p.fee && p.estimate; });
+    return !!(CONFIG.registration && CONFIG.book) && CONFIG.packages.every(function(p){ return !!p.fee; });
   }
   function renderPkgs(){
     var g = $('#pkgGrid'); g.innerHTML = '';
     CONFIG.packages.forEach(function(p){
       var a = el('article', 'pkg'); a.appendChild(el('h3', '', p.name));
       var tiles = el('div', 'tiles');
-      [['Yuran bulanan', p.fee], ['Anggaran tempoh', p.estimate]].forEach(function(r){
+      [['Yuran bulanan', p.fee]].forEach(function(r){
         var t = el('div', 'tile'); t.appendChild(el('small', '', r[0]));
         t.appendChild(el('b', r[1] ? '' : 'ph', r[1] || '[sahkan]'));
         tiles.appendChild(t);
@@ -1046,10 +1088,16 @@ details.more textarea{margin-top:8px}
       });
       fm.appendChild(ul); a.appendChild(fm); g.appendChild(a);
     });
+    var be = $('#bookEn');
+    if(CONFIG.bookEnglish){ $('#bookEnFee').textContent = CONFIG.bookEnglish; be.hidden = false; } else { be.hidden = true; }
+    var ib = $('#introBox');
+    if(CONFIG.intro && CONFIG.intro.fee){ $('#introFee').textContent = CONFIG.intro.fee; $('#introNote').textContent = CONFIG.intro.note || ''; ib.hidden = false; } else { ib.hidden = true; }
     if(pkgComplete()){
       $('#faqFee').textContent = 'Yuran bulanan: ' + CONFIG.packages.map(function(p){ return p.name + ' ' + p.fee; }).join(', ') +
         '. Bulan pertama termasuk pendaftaran ' + CONFIG.registration + ' dan buku Bahasa Melayu ' + CONFIG.book +
-        '. Bulan seterusnya, hanya yuran pakej bulanan. Harga ini untuk kelas fizikal.';
+        '. Bulan seterusnya, hanya yuran pakej bulanan.' +
+        (CONFIG.intro && CONFIG.intro.fee ? ' Kelas intro: ' + CONFIG.intro.fee + '. ' + (CONFIG.intro.note || '') : '') +
+        ' Harga ini untuk kelas fizikal.';
       var ph = $('#faqFeePh'); if(ph) ph.remove();
     }
   }
@@ -1268,7 +1316,7 @@ details.more textarea{margin-top:8px}
   } else { sticky.classList.add('show'); }
 
   /* ---------- Bar semakan ---------- */
-  if(CONFIG.previewBar) $('#previewBar').hidden = false;
+  if(CONFIG.previewBar || params.get('bar') === '1' || location.hash === '#draft') $('#previewBar').hidden = false;
   $$('[data-set-variant]').forEach(function(b){ b.addEventListener('click', function(){ applyVariant(b.getAttribute('data-set-variant')); }); });
   $$('[data-set-mode]').forEach(function(b){ b.addEventListener('click', function(){ applyMode(b.getAttribute('data-set-mode')); }); });
   var pv = $('#pvBranch'); if(pv) pv.addEventListener('change', function(){ applyBranch(pv.value); });
@@ -1280,6 +1328,28 @@ details.more textarea{margin-top:8px}
   applyVariant(state.variant); applyBranch(state.branch);
   applyMode(state.mode);
   $('#askFirst').addEventListener('click', function(){ px('track', 'Contact', { content_name: 'Pantas Baca' }); track('whatsapp_ask_click'); });
+  function applyLinks(){
+    $$('[data-priv]').forEach(function(a){ a.href = CONFIG.privacyUrl || '#'; });
+    $$('[data-terms]').forEach(function(a){ a.href = CONFIG.termsUrl || '#'; });
+    var fl = $('#footLinks'); fl.innerHTML = '';
+    function link(url, text){ var a = el('a', '', text); a.href = url; a.target = '_blank'; a.rel = 'noopener'; fl.appendChild(a); fl.appendChild(document.createElement('br')); }
+    if(CONFIG.privacyUrl) link(CONFIG.privacyUrl, 'Dasar Privasi');
+    if(CONFIG.termsUrl) link(CONFIG.termsUrl, 'Terma & Syarat');
+    if(CONFIG.pixelId && CONFIG.consentRequired){
+      var b = el('button', 'linkbtn', 'Urus kuki'); b.type = 'button'; b.addEventListener('click', showCookieBar); fl.appendChild(b);
+    }
+  }
+  $('#cookieAccept').addEventListener('click', function(){ consentSet('accept'); hideCookieBar(); dbg('kuki: Terima'); track('consent', { value: 'accept' }); initPixel(); });
+  $('#cookieReject').addEventListener('click', function(){
+    consentSet('reject'); hideCookieBar(); dbg('kuki: Tolak'); track('consent', { value: 'reject' });
+    if(window.fbq){ try{ window.fbq('consent', 'revoke'); }catch(e){} }
+    clearMetaCookies();
+  });
+  var wasDraft = location.hash === '#draft';
+  window.addEventListener('hashchange', function(){ if((location.hash === '#draft') !== wasDraft) location.reload(); });
+  state.consent = consentGet();
+  applyLinks(); markEmpty();
+  if(CONFIG.consentRequired && CONFIG.pixelId && !state.consent) showCookieBar();
   initPixel(); flushQueue();
   track('page_view');
 })();
