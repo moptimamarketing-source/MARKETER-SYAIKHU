@@ -10,7 +10,7 @@ Versi kod: `60a4d57`, branch `claude/stoic-hopper-7924dp`.
 | GitHub | https://github.com/moptimamarketing-source/Testing/tree/claude/stoic-hopper-7924dp |
 | Pratonton visual | https://claude.ai/artifact/Kn9QuWkgfDpbWRF3TWVt9y (peribadi kepada pemilik melainkan dikongsi melalui menu Share). Pixel dan Supabase tidak berfungsi dalam pratonton ini. Untuk melihat rupa, teks dan harga sahaja. |
 | Link test sebenar | **Belum ada.** Wujud selepas Cloudflare Pages syarikat disambungkan ke repo (alamat `*.pages.dev`). |
-| Tangkapan skrin telefon | Tujuh fail PNG (iPhone 14) dihantar berasingan, dan juga dalam folder `screenshots/` di repo. |
+| Tangkapan skrin telefon | Lihat bahagian "Tangkapan skrin telefon" di bawah. Fail asal dalam folder `screenshots/` di repo. |
 
 ## Arahan supervisor dan status
 
@@ -27,9 +27,9 @@ Versi kod: `60a4d57`, branch `claude/stoic-hopper-7924dp`.
 ## Tambahan yang dibuat (perlu disemak)
 
 1. **Bar kuki Terima/Tolak.** Laman mindaoptima.com memuat analitik hanya selepas pengunjung menekan Terima. Pixel di halaman ini mengikut cara yang sama.
-   - Tolak: tiada Pixel, tetapi borang dan penyimpanan lead berfungsi.
-   - Kesan: pengunjung yang menolak tidak dikira dalam pengukuran Pixel.
-   - Keputusan Boss: kekalkan atau ubah (`consentRequired` dalam `CONFIG`).
+    - Tolak: tiada Pixel, tetapi borang dan penyimpanan lead berfungsi.
+    - Kesan: pengunjung yang menolak tidak dikira dalam pengukuran Pixel.
+    - Keputusan Boss: kekalkan atau ubah (`consentRequired` dalam `CONFIG`).
 2. **Pautan Dasar Privasi dan Terma & Syarat** ke mindaoptima.com. Ayat pengesahan borang diadaptasi daripada ayat borang mohon penilaian.
 3. **Catatan borang tidak lagi menggalakkan maklumat kesihatan.** Dasar Privasi menyatakan maklumat kesihatan memerlukan persetujuan jelas. FAQ keperluan khas kini merujuk perbincangan melalui WhatsApp.
 
@@ -68,6 +68,25 @@ Versi kod: `60a4d57`, branch `claude/stoic-hopper-7924dp`.
 3. Padam data ujian (`delete from public.leads where is_test;`).
 4. Kemas kini Dasar Privasi.
 5. Kelulusan supervisor dan Boss, kemudian sambungkan domain dan mulakan iklan. URL iklan ada dalam `ADS-URLS.md`.
+
+## Tangkapan skrin telefon
+
+Versi sebenar halaman pada iPhone 14, cawangan contoh Ampang. Fail asal dalam folder `screenshots/`.
+
+<table>
+<tr>
+<td align="center"><img src="screenshots/1-hero-bar-kuki.png" width="190"><br>1. Lawatan pertama, dengan bar kuki</td>
+<td align="center"><img src="screenshots/2-hero.png" width="190"><br>2. Bahagian atas halaman</td>
+<td align="center"><img src="screenshots/3-cara-kelas.png" width="190"><br>3. Cara kelas berjalan</td>
+<td align="center"><img src="screenshots/4-pakej.png" width="190"><br>4. Pakej dan yuran</td>
+</tr>
+<tr>
+<td align="center"><img src="screenshots/5-pakej-bawah-intro.png" width="190"><br>5. Bulan pertama, buku dan kelas intro</td>
+<td align="center"><img src="screenshots/6-faq.png" width="190"><br>6. Soalan lazim</td>
+<td align="center"><img src="screenshots/7-borang.png" width="190"><br>7. Borang</td>
+<td></td>
+</tr>
+</table>
 
 ## Fail dalam repo
 
